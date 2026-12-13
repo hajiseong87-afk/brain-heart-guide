@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뇌·심장·항암 치료 한눈에</title>
-<meta name="claude:search" content="뇌와 심장의 병, 그리고 항암치료 과정을 움직이는 그림으로 보여 주는 설명 페이지입니다. 인체 모형에서 뇌나 심장을 누르면 협심증, 심근경색, 뇌경색, 뇌출혈이 생기는 과정과 스텐트삽입술, 관상동맥우회술, 혈전용해술, 혈전제거술, 코일색전술을 단계별 애니메이션으로 볼 수 있습니다. 항암치료 편에서는 항암약물, 표적항암, 면역항암, CAR-T, 방사선, 세기조절, 양성자 치료가 몸 안에서 어떻게 작용하는지 세포와 몸 단면 그림으로 보여 줍니다. 어두운 의료 영상 느낌의 화면이며 치료마다 걸리는 기간, 부작용, 함께 확인할 담보와 출처가 붙어 있습니다.">
+<title>뇌·심장·암 한눈에</title>
+<meta name="claude:search" content="뇌와 심장의 병, 그리고 암의 진단과 치료 과정을 움직이는 그림으로 보여 주는 설명 페이지입니다. 인체 모형에서 뇌나 심장을 누르면 협심증, 심근경색, 뇌경색, 뇌출혈이 생기는 과정과 스텐트삽입술, 관상동맥우회술, 혈전용해술, 혈전제거술, 코일색전술을 단계별 애니메이션으로 볼 수 있습니다. 암 편에서는 암이 생기고 퍼지는 과정, 일반암과 유사암(소액암)의 차이, 암수술, 암 통원 치료 일정을 보여 주고, 항암약물, 표적항암, 면역항암, CAR-T, 방사선, 세기조절, 양성자 치료가 몸 안에서 어떻게 작용하는지 세포와 몸 단면 그림으로 보여 줍니다. 어두운 의료 영상 느낌의 화면이며 치료마다 걸리는 기간, 부작용, 함께 확인할 담보와 출처가 붙어 있습니다.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -136,7 +136,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ───── 그림 ───── */
 const IMG={};
-['body','heart','brain','chest','tumor'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
+['body','heart','brain','chest','tumor','colon','thyroid'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
 
 /* 몸 그림 위의 자리 (그림의 가로·세로를 0~1로 본 값) */
 const PT={brain:[.5,.112],heart:[.516,.30],cancer:[.45,.29]};
@@ -177,7 +177,22 @@ const SRC={
   hira_imrt:{n:'건강보험심사평가원, 세기변조 방사선치료(IMRT)의 급여기준 (고시 제2019-315호)',u:'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20191227&sno=3&mtgMtrRegSno=0023'},
   hira_proton:{n:'건강보험심사평가원, 양성자치료의 급여기준 (2024.1.1 시행)',u:'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20231229&sno=6&mtgMtrRegSno=0033'},
   ncc_proton:{n:'국립암센터 양성자치료센터, 양성자치료 원리',u:'https://www.ncc.re.kr/main.ncc?uri=proton_therapy01'},
-  ncc_pfaq:{n:'국립암센터 양성자치료센터, 자주 묻는 질문',u:'https://www.ncc.re.kr/main.ncc?uri=proton_faq'}
+  ncc_pfaq:{n:'국립암센터 양성자치료센터, 자주 묻는 질문',u:'https://www.ncc.re.kr/main.ncc?uri=proton_faq'},
+  ca_def:{n:'국가암정보센터, 암의 정의',u:'https://www.cancer.go.kr/lay1/S1T273C274/contents.do'},
+  ca_benign:{n:'국가암정보센터, 양성종양과 악성종양',u:'https://www.cancer.go.kr/lay1/S1T273C275/contents.do'},
+  ca_stage:{n:'국가암정보센터, 암의 진행단계',u:'https://www.cancer.go.kr/lay1/S1T278C281/contents.do'},
+  ca_meta:{n:'국가암정보센터, 재발 및 전이',u:'https://www.cancer.go.kr/lay1/S1T210C306/contents.do'},
+  ca_cis:{n:'국가암정보센터, 상피내암 발생률',u:'https://www.cancer.go.kr/lay1/S1T639C808/contents.do'},
+  ca_surg:{n:'국가암정보센터, 수술방법의 이해',u:'https://www.cancer.go.kr/lay1/S1T286C287/contents.do'},
+  ca_surgse:{n:'국가암정보센터, 수술의 부작용',u:'https://www.cancer.go.kr/lay1/S1T286C288/contents.do'},
+  ca_rect:{n:'국가암정보센터, 직장암 치료방법',u:'https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4997&menu_seq=5013'},
+  snuh_cis:{n:'서울대학교병원 의학정보, 제자리암',u:'https://www.snuh.org/health/nMedInfo/nView.do?medid=AA001224'},
+  amc_colon:{n:'서울아산병원 질환백과, 대장암',u:'https://www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=30461'},
+  stat23:{n:'보건복지부·중앙암등록본부 보도자료, 2023년 국가암등록통계 (2026.1.20)',u:'https://www.cancer.go.kr/download.do?uuid=60932fec-9b3c-48f8-aedc-7811aa3f1565.pdf'},
+  kcd:{n:'질병분류정보센터(KOICD), 한국표준질병·사인분류의 신생물 분류',u:'https://www.koicd.kr/kcd/kcd.do?degree=08&kcd=D00-D09'},
+  kca21:{n:'서울특별시 내 손안에 서울, 한국소비자원의 암보험 피해구제 분석 (2021.4.16)',u:'https://mediahub.seoul.go.kr/archives/2001318'},
+  bw22:{n:'비즈워치, 점점 줄어드는 유사암 보험금 (2022.8.6 보도)',u:'https://news.bizwatch.co.kr/article/finance/2022/08/05/0027'},
+  kdca_chemo:{n:'질병관리청 국가건강정보포털, 항암화학요법(항암제치료)',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5545'}
 };
 
 const RANGE_HEART=`
@@ -196,6 +211,13 @@ const RANGE_BRAIN=`
       <small>거미막밑출혈, 뇌내출혈처럼 혈관이 터진 경우만</small></div></div>
 </div>
 <p class="point">뇌출혈 진단비만 있으면 뇌경색은 보장되지 않습니다. 뇌졸중의 70~80%는 뇌경색입니다.</p>`;
+const RANGE_CANCER=`
+<div class="range"><p>악성 신생물(암) <code>C00~C97</code></p><small>기저막을 뚫고 파고든 암입니다. 보통 일반암 진단비로 봅니다.</small>
+  <div class="range"><p>갑상선암 <code>C73</code> · 기타피부암 <code>C44</code></p><small>질병코드는 C이지만 보통 유사암(소액암)으로 따로 정합니다.</small></div>
+</div>
+<div class="range" style="margin-top:10px;border-color:var(--plaque)"><p>제자리암 <code>D00~D09</code></p><small>기저막을 넘지 않은 암. 유사암으로 봅니다.</small></div>
+<div class="range" style="margin-top:10px;border-color:var(--plaque)"><p>경계성종양 <code>D37~D48</code></p><small>양성 종양과 악성 종양의 중간. 유사암으로 봅니다.</small></div>
+<p class="point">같은 암 진단이어도 진단서의 질병코드가 C인지 D인지, C73이나 C44인지에 따라 받는 진단비가 달라집니다.</p>`;
 const RANGE_NOTE='흔히 쓰는 기준입니다. 질병코드 범위는 상품마다 다르니 가입한 약관의 대상 질병 분류표를 확인하세요.';
 
 /* ───── 내용 ─────
@@ -206,6 +228,8 @@ const H_SPOT=[.60,.585], B_SPOT=[.455,.55];
 const CANCER_ZOOM={camX:.45,camY:.29,camV:.17};
 const TUM_ORG={org:1,spot:1,orgX:.5,orgY:.5,orgV:1};
 const CHEST_ZOOM={camX:.5,camY:.3,camV:.2};
+const ABD_ZOOM={camX:.5,camY:.42,camV:.2};
+const NECK_ZOOM={camX:.5,camY:.205,camV:.17};
 
 const SEQ=[
 {id:'heart-disease',organ:'heart',kind:'d',title:'협심증과 심근경색',sub:'혈관이 좁아지는 병과 막히는 병',chips:['진단비 범위 함께 보기'],
@@ -306,6 +330,56 @@ const SEQ=[
  cover:['뇌혈관 수술·치료비','질병수술비, 1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','터지지 않은 뇌동맥류 진단(I67.1)은 뇌혈관질환 진단비의 범위입니다.'],src:['an','dm']},
 
 /* ───── 항암: 약으로 하는 치료 ───── */
+{id:'cancer-disease',organ:'cancer',g:'dx',kind:'d',tag:'진단비',title:'암이 생기고 퍼지는 과정',sub:'세포 하나에서 시작해 주위를 파고들고 다른 장기로 갑니다',chips:['제자리암','침윤','전이','1~4기'],
+ scene:'tissue',img:'colon',pt:[.5,.42],spot:[.755,.47],spotR:.085,spotLabel:'대장 벽',fxCol:'#F3A3C4',
+ fx:[{p:[.5,.42],t:'처음 생긴 곳',s:-1},{p:[.43,.285],t:'폐',s:-1},{p:[.5,.105],t:'뇌',s:1},{p:[.585,.5],t:'뼈',s:1}],
+ steps:[
+  {cap:'암은 세포에서 시작합니다. 대장을 예로, 암이 생겨서 퍼지는 과정을 봅니다.',from:{camX:.5,camY:.3,camV:.5},to:ABD_ZOOM,dur:2600},
+  {cap:'대장 안쪽 벽은 세포가 줄지어 덮고 있습니다. 이 세포층을 상피라고 합니다.',to:{org:1,spot:1,orgX:.5,orgY:.5,orgV:1.05},dur:2200},
+  {cap:'벽을 크게 확대했습니다. 상피 바로 아래에 기저막이라는 얇은 막이 있고, 그 아래로 혈관과 림프관이 지나갑니다.',to:{view:1},dur:2400,labels:[{t:'상피',x:.15,y:.075,tx:.15,ty:.26},{t:'장 안쪽',x:.66,y:.075},{t:'기저막',x:.85,y:.52,tx:.8,ty:.405,c:'#F2E6C8'},{t:'림프관',x:.17,y:.64,tx:.1,ty:.565},{t:'혈관',x:.82,y:.935,tx:.82,ty:.8}]},
+  {cap:'세포 하나에 유전자 변화가 생기면, 멈추지 않고 계속 늘어나기 시작합니다.',to:{tg:.3},dur:2600,labels:[{t:'변한 세포',x:.5,y:.075,tx:.5,ty:.3,c:'#F3A3C4'}]},
+  {cap:'암세포가 상피 안에서만 늘어나고 기저막을 넘지 않은 상태가 제자리암입니다. 상피내암이라고도 합니다.',to:{tg:1},dur:3000,labels:[{t:'기저막을 넘지 않음',x:.78,y:.53,tx:.7,ty:.405,c:'#F2E6C8'}]},
+  {cap:'암세포가 기저막을 뚫고 아래 조직으로 파고듭니다. 이것을 침윤이라고 합니다.',to:{inv:1},dur:3200,labels:[{t:'기저막을 뚫고 파고듦',x:.78,y:.53,tx:.535,ty:.43,c:'#F3A3C4'}]},
+  {cap:'파고든 암세포가 혈관이나 림프관에 들어가면, 그 길을 따라 몸의 다른 곳으로 갈 수 있습니다.',to:{ves:1},dur:3400,labels:[{t:'혈관 속으로',x:.78,y:.935,tx:.72,ty:.78,c:'#F3A3C4'},{t:'림프관 속으로',x:.2,y:.64,tx:.09,ty:.55,c:'#F3A3C4'}]},
+  {cap:'암세포가 처음 생긴 장기를 떠나 다른 장기로 가는 것이 전이입니다. 폐, 뇌, 뼈로 가는 전이가 흔합니다.',from:{view:0,org:0,spot:0,camX:.5,camY:.3,camV:.5},to:{fx:1},cut:true,dur:2800},
+  {cap:'암이 얼마나 퍼졌는지는 종양의 크기와 침윤 정도, 림프절, 다른 장기 전이를 보고 1기에서 4기로 나눕니다.',to:{big:1},big:{t:'1~4기',s:'종양 · 림프절 · 전이',arc:1}}
+ ],
+ facts:[['암이란','유전자 변화로 세포가 비정상적으로 늘어나, 주위 조직과 장기를 파고들고 다른 장기로 퍼질 수 있는 병입니다.'],['양성 종양과의 차이','양성 종양은 천천히 자라고 퍼지거나 전이하지 않습니다. 악성 종양(암)은 빨리 자라고 주위를 파고들며 전이합니다.'],['제자리암','암세포가 상피 안에 머물러 기저막을 넘지 않은 상태입니다. 상피내암이라고도 합니다.'],['전이','주위 장기를 직접 파고드는 것과, 혈관이나 림프관을 따라 멀리 있는 장기로 가는 원격전이가 있습니다. 폐, 뇌, 뼈로 가는 전이가 흔합니다.'],['병기','종양의 크기와 침윤 정도(T), 림프절(N), 다른 장기 전이(M)를 보고 1~4기로 요약합니다. 1기는 처음 생긴 장기에만 암이 있고 림프절이나 다른 장기로 퍼지지 않은 상태입니다.'],['일찍 찾았을 때','처음 생긴 장기에만 머문 단계(국한)에서 진단된 환자의 5년 상대생존율은 92.7%, 원격전이 단계에서 진단된 환자는 27.8%입니다. 2019~2023년에 진단받은 모든 암 기준입니다.']],
+ rangeTitle:'암 진단비의 범위',range:RANGE_CANCER,
+ cover:['일반암 진단비','유사암(소액암) 진단비','가입 후 면책 기간과 감액 기간, 유사암의 범위는 약관마다 다릅니다.'],src:['ca_def','ca_benign','snuh_cis','ca_meta','ca_stage','stat23','kcd']},
+
+{id:'cancer-similar',organ:'cancer',g:'dx',kind:'d',eyebrow:'진단비의 범위',tag:'진단비',title:'소액암(유사암) 네 가지',sub:'일반암과 따로 정해 두는 진단비',chips:['갑상선암','기타피부암','제자리암','경계성종양'],
+ scene:'tissue',img:'thyroid',pt:[.5,.205],spot:[.5,.53],spotR:.21,spotLabel:'갑상선',
+ fx:[{p:[.36,.262],t:'피부',s:-1,dy:-.06}],
+ steps:[
+  {cap:'보험에서는 암을 일반암과 유사암으로 나눕니다. 유사암은 보통 갑상선암, 기타피부암, 제자리암, 경계성종양 네 가지를 말합니다.',from:{camX:.5,camY:.3,camV:.5},to:{big:1},big:{t:'유사암',s:'소액암이라고도 합니다',arc:1}},
+  {cap:'첫째, 갑상선암입니다. 목 앞쪽에 있는 갑상선에 생기는 암입니다.',to:Object.assign({big:0},NECK_ZOOM),dur:2600},
+  {cap:'갑상선암은 2023년 우리나라에서 가장 많이 발생한 암입니다. 5년 상대생존율은 100.2%입니다.',to:{org:1,spot:1,orgX:.5,orgY:.5,orgV:1.05},dur:2200},
+  {cap:'둘째, 기타피부암입니다. 피부에 생기는 암 가운데 악성 흑색종을 뺀 나머지를 말합니다.',from:{org:0,spot:0,camX:.5,camY:.3,camV:.5},to:{fx:1},cut:true,dur:2200},
+  {cap:'셋째, 제자리암입니다. 암세포가 상피 안에만 있고 기저막을 넘지 않은 상태입니다.',from:{fx:0,tg:1,view:1},cut:true,dur:1600,labels:[{t:'상피 안에만 있음',x:.2,y:.075,tx:.38,ty:.2,c:'#F3A3C4'},{t:'기저막을 넘지 않음',x:.78,y:.53,tx:.7,ty:.405,c:'#F2E6C8'}]},
+  {cap:'넷째, 경계성종양입니다. 양성 종양과 악성 종양의 중간에 있는 종양입니다.',to:{tg:0,bd:1},dur:2800,labels:[{t:'경계성종양',x:.2,y:.075,tx:.42,ty:.24,c:'#EDC05A'}]},
+  {cap:'기저막을 뚫고 파고든 암은 진단서의 질병코드가 C로 시작합니다. 갑상선암과 기타피부암을 빼면 보통 일반암 진단비로 봅니다.',to:{bd:0,tg:1,inv:1},dur:3200,labels:[{t:'파고든 암: 질병코드 C',x:.76,y:.53,tx:.535,ty:.45,c:'#F3A3C4'}]},
+  {cap:'유사암 진단비는 통상 일반암의 10~30% 수준입니다. 범위와 금액은 상품마다 다르니 약관을 확인해야 합니다.',to:{big:1},big:{t:'10~30%',s:'일반암 진단비 대비',arc:.3}}
+ ],
+ facts:[['갑상선암 (C73)','2023년 발생 1위(35,440명)이고, 5년 상대생존율은 100.2%입니다(2019~2023년 진단).'],['기타피부암 (C44)','피부의 악성 신생물 가운데 악성 흑색종(C43)을 뺀 나머지입니다.'],['제자리암 (D00~D09)','기저막을 넘지 않은 암입니다. 2023년 상피내암 발생자는 38,204명입니다.'],['경계성종양 (D37~D48)','양성 종양과 악성 종양의 중간에 있는 종양입니다. 질병분류에서는 행동양식 불명 또는 미상의 신생물이라고 부릅니다.'],['진단비 수준','한국소비자원은 통상 일반암 보험금의 10~30%라고 설명했습니다(2021년). 2022년에는 10~20%가 일반적이라는 보도가 있었습니다. 상품마다 다릅니다.'],['분쟁이 많았던 경우','갑상선암이 림프절로 전이된 경우(C77)와 직장 신경내분비종양은 일반암인지 유사암인지를 두고 분쟁이 많았습니다. 진단서의 질병코드를 확인하세요.']],
+ rangeTitle:'암 진단비의 범위',range:RANGE_CANCER,
+ cover:['유사암(소액암) 진단비','일반암 진단비','유사암에 넣는 질병과 지급 비율, 감액 기간은 약관마다 다릅니다.'],src:['stat23','ca_cis','snuh_cis','kcd','kca21','bw22']},
+
+{id:'cancer-surgery',organ:'cancer',g:'op',kind:'t',tag:'수술',title:'암수술',sub:'암과 둘레 조직, 림프절을 함께 떼어 냅니다',chips:['직장암 예시','개복 또는 복강경','림프절 함께 절제'],
+ scene:'resect',img:'colon',pt:[.5,.45],spot:[.49,.79],spotR:.085,spotLabel:'암',method:2,
+ steps:[
+  {cap:'암수술은 암이 있는 부위를 잘라 내는 치료입니다. 대장암 가운데 직장암 수술을 예로 봅니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.5,camY:.43,camV:.2},dur:2600},
+  {cap:'배를 크게 여는 개복수술과, 작은 구멍 몇 개로 카메라와 기구를 넣는 복강경수술이 있습니다.',to:{ports:1},dur:2800,labels:[{t:'개복수술: 크게 여는 절개',at:['b',.455,.4],o:[-.24,-.2]},{t:'복강경수술: 작은 구멍',at:['b',.565,.455],o:[.2,.2]}]},
+  {cap:'대장의 맨 아래쪽이 직장입니다. 이곳에 암이 있는 경우입니다.',to:{ports:0,org:1,spot:1,orgX:.5,orgY:.5,orgV:1.05},dur:2200},
+  {cap:'암이 있는 구간을 펼쳐 놓은 그림입니다. 장에는 혈관과 림프절이 들어 있는 장간막이 붙어 있습니다.',to:{view:1},dur:2400,labels:[{t:'암',x:.5,y:.07,tx:.5,ty:.24,c:'#F3A3C4'},{t:'림프절',x:.86,y:.6,tx:.625,ty:.57},{t:'장간막',x:.13,y:.7,tx:.3,ty:.62},{t:'혈관',x:.86,y:.86,tx:.655,ty:.714}]},
+  {cap:'암에서 위아래로 충분히 떨어진 곳까지 장을 자르고, 림프절도 넓게 함께 떼어 냅니다.',to:{rsm:1},dur:3000,labels:[{t:'자르는 선',x:.15,y:.07,tx:.3,ty:.16},{t:'함께 떼어 내는 림프절',x:.8,y:.72,tx:.625,ty:.57,c:'#EDC05A'}]},
+  {cap:'암이 있는 구간과 둘레의 장간막, 혈관, 림프절을 한 덩어리로 떼어 냅니다.',to:{rsc:1},dur:3200},
+  {cap:'남은 장의 양쪽 끝을 이어 붙입니다. 이것을 문합이라고 하며, 실로 꿰매거나 자동 문합기를 씁니다.',to:{rsj:1},dur:3000,labels:[{t:'이어 붙인 자리',x:.5,y:.07,tx:.5,ty:.2}]},
+  {cap:'수술 뒤에는 출혈, 폐렴, 이어 붙인 자리가 새는 문합부 누출 같은 합병증이 생길 수 있어 회복 과정을 살핍니다.',dur:1200,labels:[{t:'이어 붙인 자리가 새지 않는지 살핌',x:.5,y:.07,tx:.5,ty:.2,c:'#EDC05A'}]}
+ ],
+ facts:[['수술의 목적','진단적 수술, 근치적 수술, 예방적 수술, 완화적 수술로 나눕니다. 근치적 수술은 암이 처음 생긴 곳과 둘레의 림프절을 모두 떼어 내는 수술입니다.'],['여는 방법','개복수술 또는 복강경수술입니다. 복강경수술은 절개가 작아 수술 뒤 통증이 적고 회복이 빠르며 입원 기간이 짧아집니다.'],['자르는 범위 (직장암)','암에서 위아래로 충분히 떨어진 곳까지 장을 자르고, 림프절도 넓게 절제합니다.'],['이어 붙이기','남은 장의 양쪽 끝을 실로 꿰매거나 자동 문합기로 잇습니다. 항문 기능을 보존할 수 없으면 남은 장의 끝으로 인공 항문(장루)을 만듭니다.'],['수술 없이 치료하는 경우','조건을 모두 충족하는 조기 직장암은 내시경 절제만으로 치료할 수 있습니다.'],['합병증','출혈, 장폐색, 폐렴, 폐색전증, 문합부 누출 등이 있습니다. 암을 완전히 떼어 내려고 둘레 조직과 림프절을 함께 절제하기 때문에 생길 수 있습니다.']],
+ cover:['암수술비','질병수술비, 종수술비 (몇 종인지는 약관의 수술 분류표 확인)','암 입원일당'],src:['ca_surg','ca_rect','amc_colon','ca_surgse']},
+
 {id:'chemo-cyto',organ:'cancer',g:'drug',kind:'t',tag:'약물',title:'항암약물치료',sub:'빨리 분열하는 세포를 가리지 않고 공격합니다',chips:['세포독성 항암제','주사 또는 먹는 약','2~4주 간격으로 반복'],
  scene:'cell',cellMode:'cyto',pt:[.45,.29],tissue:'암 조직',spot:[.5,.5],spotR:.2,spotLabel:'암세포',route:R_IVH,routeFrom:'정맥 주사',
  fx:[{p:[.5,.06],t:'탈모',s:1},{p:[.5,.165],t:'입안·위장 점막',s:-1},{p:[.5,.4],t:'구역·구토',s:1},{p:[.44,.52],t:'백혈구 감소',s:-1}],
@@ -412,13 +486,26 @@ const SEQ=[
   {cap:'국내에서는 국립암센터와 삼성서울병원 두 곳이 오랫동안 치료해 왔습니다. 건강보험은 정해진 암에만 적용되고 그 밖에는 비급여입니다.',to:{big:1},big:{t:'급여 또는 비급여',s:'암의 종류에 따라 갈립니다',arc:0}}
  ],
  facts:[['원리','양성자는 몸속에서 멈추기 직전에 대부분의 에너지를 내놓고 사라집니다. 에너지가 몰리는 지점이 브래그 피크입니다.'],['X선과의 차이','X선은 몸을 통과하며 정상 조직에도 손상을 주지만, 양성자는 목표 지점에서 에너지를 쏟고 그 직후 급격히 사라집니다.'],['한 번에 걸리는 시간','보통 20~40분. 실제로 양성자를 쬐는 시간은 1분가량이고 통증이나 느낌이 없습니다. 전체 기간은 종양에 따라 며칠에서 5~7주 이상입니다.'],['쓰는 암','소아암, 성인의 간암, 두경부암, 초기 폐암, 식도암, 전립선암 등'],['치료 기관','국립암센터와 삼성서울병원. 다른 대형 병원들도 도입을 추진하고 있습니다.'],['건강보험 급여 대상','18세 이하 소아종양, 방사선 치료 부위 재발암, 뇌·뇌기저부·척추 종양, 두경부암, 흉부암(폐, 식도, 종격동 등. 유방 제외), 복부암(간, 담도, 췌장, 후복막 등). 이 기준 밖은 비급여입니다. 심사평가원 기준, 2024년 1월 시행.']],
- cover:['항암양성자방사선치료비','급여 대상이 아닌 암에서는 비급여로 치료받게 됩니다. 보장 금액과 지급 조건을 약관에서 확인하세요.'],src:['ca_rt','ncc_proton','ncc_pfaq','hira_proton']}
+ cover:['항암양성자방사선치료비','급여 대상이 아닌 암에서는 비급여로 치료받게 됩니다. 보장 금액과 지급 조건을 약관에서 확인하세요.'],src:['ca_rt','ncc_proton','ncc_pfaq','hira_proton']},
+
+{id:'cancer-outpatient',organ:'cancer',g:'visit',kind:'t',eyebrow:'치료받는 일정',tag:'통원',title:'암 통원 치료',sub:'입원하지 않고 병원을 오가며 받는 치료',chips:['방사선 주 5회','항암 2~4주 간격','외래 주사실'],
+ scene:'cal',pt:null,
+ steps:[
+  {cap:'방사선치료는 보통 입원 없이 받고, 항암 주사도 외래에서 맞는 경우가 늘고 있습니다. 달력으로 봅니다. 한 줄이 한 주입니다.',from:{view:1},dur:1400},
+  {cap:'방사선치료는 일반적으로 주 5회, 2~8주 동안 받습니다. 6주 동안 받는다면 이렇게 됩니다.',to:{calR:1},dur:4400},
+  {cap:'주 5회씩 6주면 병원에 30번 갑니다. 치료 한 번은 몇 분 이내에 끝납니다.',to:{big:1},big:{t:'30번',s:'주 5회씩 6주일 때',arc:1}},
+  {cap:'항암 주사는 대개 1~5일 치료하고 2~4주 간격으로 반복합니다. 외래에서는 주사실에서 맞고 그날 집에 갑니다.',from:{big:0,calR:0},to:{calC:1},cut:true,dur:2600,labels:[{t:'2~4주 간격으로 반복 (그림은 3주)',x:.6,y:.475,c:'#EDC05A'}]},
+  {cap:'방사선과 항암을 함께 받는 경우도 있습니다. 치료가 끝난 뒤에도 정기적으로 검사를 받으러 갑니다.',to:{calR:1},dur:3800},
+  {cap:'암통원 담보는 이렇게 병원을 오간 날을 기준으로 봅니다. 인정하는 병원과 횟수 한도는 약관마다 다릅니다.',dur:1200}
+ ],
+ facts:[['방사선치료','일반적으로 주 5회, 2~8주에 걸쳐 받습니다. 보통 입원이 필요하지 않습니다.'],['항암 주사','치료 기간은 대개 1~5일이고, 2~4주 간격으로 반복합니다. 입원해서 받는 방법과 외래 주사실에서 받는 방법이 있고, 암의 종류와 상태, 항암제의 종류, 환자의 전신 상태에 따라 정합니다.'],['외래에서 맞을 때','하루 혹은 며칠간 외래 주사실을 방문해 항암제를 맞고 귀가합니다.'],['치료가 끝난 뒤','재발이나 전이 여부를 정기적으로 검사받습니다.'],['그림의 횟수','방사선 6주와 항암 3주 간격은 이해를 돕는 예시입니다. 실제 일정은 암의 종류와 치료 계획에 따라 다릅니다.']],
+ cover:['암 통원비','항암방사선치료비, 항암약물치료비','통원으로 인정하는 병원 종류와 연간 횟수 한도는 약관마다 다릅니다.'],src:['kdca_rt','ca_rt','ca_chemo','kdca_chemo','ca_meta']}
 ];
 const ORG={
   heart:{name:'심장',img:'heart',lead:'심장 근육에 피를 보내는 관상동맥이 좁아지거나 막히는 병과 그 치료입니다.'},
   brain:{name:'뇌',img:'brain',lead:'뇌혈관이 막히거나 터지는 병과 그 치료입니다.'},
-  cancer:{name:'항암치료',img:'tumor',alt:'암세포 덩어리와 둘레의 정상 세포를 그린 그림',lead:'암을 치료하는 약과 방사선이 몸 안에서 어떻게 작용하는지 봅니다.',
-    groups:[['약으로 하는 치료 · 항암약물치료비',s=>s.g==='drug'],['방사선으로 하는 치료 · 항암방사선치료비',s=>s.g==='rad']],
+  cancer:{name:'암',img:'tumor',alt:'암세포 덩어리와 둘레의 정상 세포를 그린 그림',lead:'암이 생기고 퍼지는 과정, 그리고 수술과 약, 방사선 치료가 몸 안에서 어떻게 작용하는지 봅니다.',
+    groups:[['암이 생기는 과정 · 암 진단비',s=>s.g==='dx'],['수술 · 암수술비',s=>s.g==='op'],['약으로 하는 치료 · 항암약물치료비',s=>s.g==='drug'],['방사선으로 하는 치료 · 항암방사선치료비',s=>s.g==='rad'],['병원을 오가는 치료 · 암통원비',s=>s.g==='visit']],
     note:'어떤 치료를 쓸지는 암의 종류와 병기, 환자 상태를 보고 의사가 정합니다. 여러 치료를 함께 쓰기도 합니다.'}
 };
 const byId=Object.fromEntries(SEQ.map(s=>[s.id,s]));
@@ -430,7 +517,7 @@ function vHome(){
   const fy=y=>(y*142.22).toFixed(1);
   const small=s=>s.tag||(s.kind==='d'?'병이 생기는 과정':'치료 과정');
   return `
-  <header><p class="eyebrow">뇌 · 심장 · 항암 편</p>
+  <header><p class="eyebrow">뇌 · 심장 · 암 편</p>
     <h1>병과 치료 과정을 눈으로 봅니다</h1>
     <p class="lead">몸에서 보고 싶은 곳을 누르거나 아래 목록에서 고르세요.</p></header>
   <div class="home">
@@ -438,7 +525,7 @@ function vHome(){
       <img src="body.webp" alt="뇌와 심장, 온몸의 동맥이 비쳐 보이는 인체 모형">
       <a class="hot" href="#brain" style="left:${PT.brain[0]*100}%;top:${fy(PT.brain[1])}%"><span class="dot"></span><span class="tag">뇌 보기</span></a>
       <a class="hot" href="#heart" style="left:${PT.heart[0]*100}%;top:${fy(PT.heart[1])}%"><span class="dot"></span><span class="tag">심장 보기</span></a>
-      <a class="more" href="#cancer">항암치료 보기 ›</a>
+      <a class="more" href="#cancer">암 진단과 치료 보기 ›</a>
     </div>
     <div class="picks">
       ${['brain','heart','cancer'].map(o=>`
@@ -466,7 +553,7 @@ function vPlayer(s){
   const g=ORG[s.organ], others=listFor(s.organ).filter(x=>x.id!==s.id);
   return `
   <a class="back" href="#${s.organ}">‹ ${g.name}</a>
-  <p class="eyebrow">${s.kind==='d'?'병이 생기는 과정':'치료 과정'}</p>
+  <p class="eyebrow">${s.eyebrow||(s.kind==='d'?'병이 생기는 과정':'치료 과정')}</p>
   <h1>${esc(s.title)}</h1><p class="lead">${esc(s.sub)}</p>
   <div class="stage"><canvas id="cv" role="img" aria-label="${esc(s.title)} 과정을 보여 주는 움직이는 그림"></canvas></div>
   <div class="bar"><div class="segs" id="segs">${s.steps.map((_,i)=>`<button class="seg" type="button" data-i="${i}" aria-label="${i+1}번째 장면으로"><i><b></b></i></button>`).join('')}</div><span class="count" id="count"></span></div>
@@ -514,7 +601,8 @@ const DEF={view:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:
   p:0,open:1,clot:0,xc:.56,isch:0,wire:0,cath:-.12,balloon:0,balloonOn:0,balX:-.3,stent:0,stentOn:0,stX:-.3,
   drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0,
   spread:0,fx:0,grow:1,mark:0,cdrug:0,kill:0,hurt:0,tc:0,tcn:0,brake:0,block:0,car:0,lab:0,labN:0,gene:0,
-  tum:1,shr:0,bm:0,nb:1,mod:0,prot:0,graph:0,gx:0,gp:0,zone:0,oar:0};
+  tum:1,shr:0,bm:0,nb:1,mod:0,prot:0,graph:0,gx:0,gp:0,zone:0,oar:0,
+  tg:0,inv:0,ves:0,bd:0,ports:0,rsm:0,rsc:0,rsj:0,calR:0,calC:0};
 const P={seq:null,k:0,t:0,auto:false,done:false,S:{},raf:0,last:0,cells:[],drugs:[],gph:0};
 
 /* 약이 피를 타고 퍼지는 길 (심장에서 머리, 두 팔, 두 다리로) */
@@ -545,16 +633,20 @@ function drawBody(c,W,H,S,seq,now){
   if(op){const o=M(op);const pr=15+3*Math.sin(now/260);c.globalAlpha=clamp(1-S.org*2)*clamp((S.camV-.2)/.1+.35)*(1-clamp(S.fx*3));circ(c,o[0],o[1],pr);c.fillStyle='rgba(242,100,106,.18)';c.fill();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.stroke();c.globalAlpha=1;}
   if(S.incision>.01){const d=partial([M([.5,.243]),M([.5,.35])],S.incision);c.save();c.setLineDash([7,6]);c.strokeStyle='#fff';c.lineWidth=3;poly(c,d);c.stroke();c.restore();
     if(S.incision>.6){const e=d[d.length-1];c.globalAlpha=clamp((S.incision-.6)/.4);pill(c,'가슴뼈를 여는 자리',e[0]+78,e[1]-18,W);c.globalAlpha=1;}}
-  /* 부작용이 나타나는 자리 */
+  /* 수술로 여는 자리: 개복 절개선과 복강경 구멍 */
+  if(S.ports>.01){const a1=clamp(S.ports*2),a2=clamp(S.ports*2-1);
+    c.save();c.globalAlpha=a1;c.setLineDash([7,6]);c.strokeStyle='#fff';c.lineWidth=3;poly(c,partial([M([.455,.375]),M([.455,.468])],a1));c.stroke();c.restore();
+    [[.5,.432],[.565,.4],[.57,.455],[.525,.478]].forEach((p,i)=>{const q=M(p),a=clamp(a2*4-i*.8);if(a<.02)return;c.globalAlpha=a;circ(c,q[0],q[1],5.5);c.fillStyle='#86DCEB';c.fill();c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke();});c.globalAlpha=1;}
+  /* 부작용이나 전이가 나타나는 자리 */
   if(S.fx>.01&&seq.fx){const n=seq.fx.length;seq.fx.forEach((f,i)=>{const a=clamp(S.fx*(n+1)*.8-i*.8);if(a<.02)return;
       const p=M(f.p),px=clamp(p[0]+f.s*Math.min(W*.3,H*.42),6,W-6),py=p[1]+(f.dy||0)*H;
-      c.globalAlpha=a;c.strokeStyle='#EDC05A';c.lineWidth=1.4;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(px,py);c.stroke();
-      circ(c,p[0],p[1],8+2*Math.sin(now/260+i));c.fillStyle='rgba(237,192,90,.22)';c.fill();c.lineWidth=2;c.stroke();
-      pill(c,f.t,px,py,W,'#EDC05A');});c.globalAlpha=1;}
+      c.globalAlpha=a;c.strokeStyle=seq.fxCol||'#EDC05A';c.lineWidth=1.4;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(px,py);c.stroke();
+      circ(c,p[0],p[1],8+2*Math.sin(now/260+i));c.fillStyle=seq.fxCol?'rgba(243,163,196,.28)':'rgba(237,192,90,.22)';c.fill();c.lineWidth=2;c.stroke();
+      pill(c,f.t,px,py,W,seq.fxCol||'#EDC05A');});c.globalAlpha=1;}
 }
 function drawOrgan(c,W,H,S,seq,a,now){
   c.globalAlpha=a;c.fillStyle=BG;c.fillRect(0,0,W,H);
-  const im=IMG[(ORG[seq.organ]||{}).img||seq.organ];if(!im.ok){c.globalAlpha=1;return;}
+  const im=IMG[seq.img||(ORG[seq.organ]||{}).img||seq.organ];if(!im.ok){c.globalAlpha=1;return;}
   const iw=im.el.naturalWidth,ih=im.el.naturalHeight,sc=H/(S.orgV*ih),dx=W/2-S.orgX*iw*sc,dy=H/2-S.orgY*ih*sc;
   c.drawImage(im.el,dx,dy,iw*sc,ih*sc);feather(c,dx,dy,iw*sc,ih*sc);
   if(S.spot>.01&&seq.spot){const x=dx+seq.spot[0]*iw*sc,y=dy+seq.spot[1]*ih*sc;c.globalAlpha=a*S.spot;
@@ -783,6 +875,114 @@ function drawBeam(c,W,H,S,seq,now){
     if(S.gp>.95){c.fillStyle='#86DCEB';c.textAlign='left';c.fillText('양성자',lerp(xs,xe,t2)+12,gy1-gh*.78);}
     c.restore();}
 }
+/* ───── 조직 단면: 상피, 기저막, 혈관과 림프관 ───── */
+const T_IN=[[0,0],[-.078,0],[.078,0],[-.039,-.07],[.039,-.07],[0,-.14],[-.156,0],[.156,0],[-.117,-.07],[.117,-.07],[-.078,-.14],[.078,-.14],[-.039,-.205],[.039,-.205],[-.234,0],[.234,0],[-.195,-.07],[.195,-.07],[-.156,-.14],[.156,-.14],[0,-.265]];
+const T_OUT=[[0,.05],[-.065,.08],[.068,.085],[0,.13],[-.125,.105],[.06,.165],[-.05,.17],[-.19,.125],[.012,.215],[.07,.25],[-.02,.262]];
+function cancerCell(c,x,y,r,now,k,al,pal){if(al<.02||r<1)return;c.globalAlpha=al;cpath(c,x,y,r,now,k,pal?.07:.2);
+  const g=c.createRadialGradient(x-r*.25,y-r*.25,r*.1,x,y,r*1.1);g.addColorStop(0,pal?'#F3D2A8':'#F4A0C2');g.addColorStop(1,pal?'#BF8552':'#B5437B');c.fillStyle=g;c.fill();
+  c.strokeStyle=pal?'rgba(255,232,200,.75)':'rgba(255,205,225,.75)';c.lineWidth=1.3;c.stroke();
+  circ(c,x+r*.05,y+r*.04,r*(pal?.36:.44));c.fillStyle=pal?'#6E4322':'#571A3B';c.fill();c.globalAlpha=1;}
+function drawTissue(c,W,H,S,seq,now){
+  const cx=.5*W,yT=.175*H,yB=.405*H,cw=.072*H,r=.04*H,n=T_IN.length;
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  /* 장 안쪽 공간과 상피 아래 조직 */
+  c.fillStyle='rgba(134,220,235,.045)';c.fillRect(0,0,W,yT);
+  let g=c.createLinearGradient(0,yB,0,H);g.addColorStop(0,'rgba(214,150,120,.14)');g.addColorStop(1,'rgba(214,150,120,.05)');c.fillStyle=g;c.fillRect(0,yB,W,H-yB);
+  c.strokeStyle='rgba(230,190,170,.14)';c.lineWidth=1.2;c.lineCap='round';
+  for(let i=0;i<16;i++){const x=frac(i*.618+.13)*W,y=yB+(.05+.5*frac(i*.37+.2))*H,l=(.05+.05*NOI[i])*H,a=(NOI[(i*5)%16]-.98)*4;c.beginPath();c.moveTo(x-l,y-a*l*.3);c.quadraticCurveTo(x,y+a*l*.25,x+l,y-a*l*.1);c.stroke();}
+  /* 림프관: 끝이 막힌 가는 관 */
+  const lx=cx-.27*H,ly=.54*H,lh=.036*H;
+  c.beginPath();c.moveTo(-4,ly-lh);c.lineTo(lx-lh,ly-lh);c.arc(lx-lh,ly,lh,-1.5708,1.5708);c.lineTo(-4,ly+lh);c.closePath();
+  c.fillStyle='rgba(170,215,150,.16)';c.fill();c.strokeStyle='rgba(190,228,168,.8)';c.lineWidth=2;c.stroke();
+  /* 혈관 */
+  const vy=.765*H,vh=.065*H,wall=Math.max(3,H*.012);
+  g=c.createLinearGradient(0,vy-vh,0,vy+vh);g.addColorStop(0,'#5A1220');g.addColorStop(.5,'#8A1B2D');g.addColorStop(1,'#4A0C17');c.fillStyle=g;c.fillRect(0,vy-vh,W,vh*2);
+  c.fillStyle='#B4525F';c.fillRect(0,vy-vh-wall,W,wall);c.fillRect(0,vy+vh,W,wall);
+  for(let i=0;i<P.cells.length;i+=2){const k=P.cells[i],x=((k.x+.04)/1.08)*W,y=vy+k.lane*vh*.62,cr=vh*.26*k.sz;
+    c.fillStyle='#F2646A';c.beginPath();c.ellipse(x,y,cr,cr*.74,k.ph,0,6.2832);c.fill();c.fillStyle='rgba(120,20,34,.45)';c.beginPath();c.ellipse(x,y,cr*.42,cr*.3,k.ph,0,6.2832);c.fill();}
+  /* 상피 세포. 암이나 경계성종양이 자리를 차지한 곳은 그리지 않는다 */
+  const vis=T_IN.map((q,j)=>j?clamp(S.tg*(n+1.5)-j):clamp(S.tg*14)),bv=T_IN.map((q,j)=>j<12?clamp(S.bd*13.5-j):0);
+  let hw=-1;T_IN.forEach((q,j)=>{if(vis[j]>.3||bv[j]>.3)hw=Math.max(hw,Math.abs(q[0])*H+cw*.62);});
+  const m=Math.ceil(W/cw)+2,x0=cx-Math.ceil(cx/cw)*cw;
+  for(let i=0;i<m;i++){const x=x0+i*cw;if(Math.abs(x-cx)<hw)continue;
+    rr(c,x-cw*.44,yT+.008*H,cw*.88,yB-yT-.016*H,cw*.3);c.fillStyle='rgba(96,150,196,.2)';c.fill();c.strokeStyle='rgba(160,205,238,.5)';c.lineWidth=1.1;c.stroke();
+    c.beginPath();c.ellipse(x,yB-.06*H,cw*.22,cw*.3,0,0,6.2832);c.fillStyle='rgba(160,205,238,.34)';c.fill();}
+  /* 기저막 */
+  const gap=.115*H*clamp(S.inv*3);c.save();c.strokeStyle='#F2E6C8';c.lineWidth=Math.max(2.5,H*.011);c.lineCap='round';c.shadowColor='rgba(242,230,200,.6)';c.shadowBlur=6;
+  c.beginPath();c.moveTo(0,yB);c.lineTo(cx-gap,yB);c.moveTo(cx+gap,yB);c.lineTo(W,yB);c.stroke();c.restore();
+  /* 기저막을 넘어 파고든 암세포 */
+  T_OUT.forEach((q,j)=>{const a=clamp(S.inv*(T_OUT.length+1)-j);cancerCell(c,cx+q[0]*H,yB+q[1]*H,r*.95*(.5+.5*a),now,j*5+2,a,0);});
+  /* 상피 안의 암세포, 경계성종양 */
+  T_IN.forEach((q,j)=>{cancerCell(c,cx+q[0]*H,.345*H+q[1]*H,r*(.55+.45*vis[j]),now,j*3+1,vis[j],0);});
+  T_IN.forEach((q,j)=>{if(j<12)cancerCell(c,cx+q[0]*H,.345*H+q[1]*H,r*(.55+.45*bv[j]),now,j*3+1,bv[j],1);});
+  /* 혈관과 림프관에 들어간 암세포 */
+  if(S.ves>.01){for(let i=0;i<3;i++){const q=ease(clamp(S.ves*1.5-i*.25));if(q<.02)continue;
+      cancerCell(c,cx+.02*H+q*(.16+.11*(2-i))*W,lerp(vy-vh-.01*H,vy+(i-1)*vh*.38,clamp(q*4))+Math.sin(now/500+i*2)*H*.006,r*.8,now,i*7+40,clamp(q*5),0);}
+    for(let i=0;i<2;i++){const q=ease(clamp(S.ves*1.5-.3-i*.3));if(q<.02)continue;
+      cancerCell(c,lx-lh*.6-q*(.05+.14*(1-i))*H,ly+Math.sin(now/600+i*3)*H*.004,r*.74,now,i*9+60,clamp(q*5),0);}}
+}
+
+/* ───── 장을 잘라 내고 잇는 그림 ───── */
+function gutSeg(c,x0,x1,yc,th,W,ph){if(x1-x0<2)return;const n=Math.max(2,Math.round((x1-x0)/(W*.012))),bump=th*.09,per=W*.085,k=3.1416/per;
+  c.beginPath();for(let i=0;i<=n;i++){const x=lerp(x0,x1,i/n),y=yc-th/2-bump*Math.abs(Math.sin((x-ph)*k));i?c.lineTo(x,y):c.moveTo(x,y);}
+  for(let i=n;i>=0;i--){const x=lerp(x0,x1,i/n);c.lineTo(x,yc+th/2+bump*Math.abs(Math.sin((x-ph)*k)));}c.closePath();
+  const g=c.createLinearGradient(0,yc-th/2,0,yc+th/2);g.addColorStop(0,'#F4B3AC');g.addColorStop(.45,'#E58B86');g.addColorStop(1,'#B9605F');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,214,208,.7)';c.lineWidth=1.3;c.stroke();
+  c.strokeStyle='rgba(140,60,62,.35)';c.lineWidth=1.2;for(let x=Math.ceil((x0-ph)/per)*per+ph;x<x1;x+=per){if(x-x0<4||x1-x<4)continue;c.beginPath();c.moveTo(x,yc-th/2);c.quadraticCurveTo(x+per*.12,yc,x,yc+th/2);c.stroke();}}
+function drawResect(c,W,H,S,seq,now){
+  const yc=.3*H,th=.2*H,xl=.3*W,xr=.7*W,yb=yc+th/2,ay=.93*H,sh=S.rsj*.2*W,drop=S.rsc*.34*H,ma=1-S.rsc;
+  const BX=[.12,.24,.38,.5,.62,.76,.88],grp=i=>i<2?-1:i>4?1:0;
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const br=i=>{const s=-grp(i)*sh,x=BX[i]*W+s;return bez([.5*W,.95*H],[.5*W+(x-.5*W)*.25,.78*H],[x,.68*H],[x,yc+th*.4],22);};
+  const sheet=p=>{poly(c,p);c.closePath();c.fillStyle='rgba(236,180,140,.13)';c.fill();c.strokeStyle='rgba(236,190,160,.28)';c.lineWidth=1.2;c.stroke();};
+  const part=k=>{ /* k: -1 왼쪽, 1 오른쪽, 0 떼어 내는 가운데 */
+    if(k){const s=-k*sh;sheet(k<0?[[.04*W+s,yc],[xl+s,yc],[.5*W,ay],[.44*W,.985*H]]:[[.96*W+s,yc],[xr+s,yc],[.5*W,ay],[.56*W,.985*H]]);}
+    else sheet([[xl,yc],[xr,yc],[.5*W,ay]]);
+    c.lineCap='round';BX.forEach((b,i)=>{if(grp(i)!==k)return;const q=br(i);c.strokeStyle='rgba(216,83,95,.3)';c.lineWidth=6;poly(c,q);c.stroke();c.strokeStyle='#D8535F';c.lineWidth=2.2;poly(c,q);c.stroke();
+      if(i>0&&i<6)[11,17].forEach(t=>{const p=q[t];if(!k&&S.rsm>.02){circ(c,p[0],p[1],.04*H);c.strokeStyle='rgba(237,192,90,'+(.9*S.rsm)+')';c.lineWidth=1.6;c.stroke();}
+        c.beginPath();c.ellipse(p[0],p[1],.026*H,.02*H,.5,0,6.2832);c.fillStyle='#E9D9A6';c.fill();c.strokeStyle='rgba(255,246,214,.85)';c.lineWidth=1.2;c.stroke();});});
+    const cutA=clamp(S.rsc*6)*(1-clamp((S.rsj-.9)/.1));
+    const face=x=>{if(cutA<.02)return;c.save();c.globalAlpha*=cutA;c.beginPath();c.ellipse(x,yc,th*.13,th*.5,0,0,6.2832);c.fillStyle='#7A3237';c.fill();c.strokeStyle='#FFD6D0';c.lineWidth=1.4;c.stroke();c.restore();};
+    if(k<0){gutSeg(c,.04*W+sh,xl+sh,yc,th,W,sh);face(xl+sh);}
+    else if(k>0){gutSeg(c,xr-sh,.96*W-sh,yc,th,W,-sh);face(xr-sh);}
+    else{gutSeg(c,xl,xr,yc,th,W,0);face(xl);face(xr);
+      const r=th*.36,x=.5*W,y=yc-th*.08,a=c.globalAlpha;cpath(c,x,y,r,now,3,.2);const g=c.createRadialGradient(x-r*.25,y-r*.25,r*.1,x,y,r*1.1);g.addColorStop(0,'#F4A0C2');g.addColorStop(1,'#B5437B');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,205,225,.8)';c.lineWidth=1.4;c.stroke();
+      [[-.3,-.2,.3],[.28,.1,.26],[-.05,.32,.22]].forEach(d=>{circ(c,x+d[0]*r,y+d[1]*r,r*d[2]);c.fillStyle='rgba(87,26,59,.55)';c.fill();});c.globalAlpha=a;}
+  };
+  /* 장간막 뿌리의 굵은 혈관 */
+  c.strokeStyle='#D8535F';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(.5*W,H+4);c.lineTo(.5*W,.95*H);c.stroke();
+  if(ma>.02){c.save();c.globalAlpha=ma;c.translate(0,drop);part(0);c.restore();}
+  part(-1);part(1);
+  /* 자르는 선 */
+  if(S.rsm>.02&&ma>.02){const a1=clamp(S.rsm*2),a2=clamp(S.rsm*2-1);c.save();c.globalAlpha=ma;c.setLineDash([6,5]);c.strokeStyle='#fff';c.lineWidth=2.4;c.lineCap='butt';
+    [xl,xr].forEach(x=>{poly(c,partial([[x,yc-th*.78],[x,yc+th*.62]],a1));c.stroke();if(a2>.02){poly(c,partial([[x,yc+th*.62],[.5*W,ay]],a2));c.stroke();}});c.restore();}
+  /* 이어 붙인 자리 */
+  const ja=clamp((S.rsj-.85)/.15);if(ja>.02){c.save();c.globalAlpha=ja;c.strokeStyle='#EAF0F8';c.lineWidth=2;c.lineCap='round';
+    for(let i=0;i<8;i++){const y=yc-th*.46+i*th*.92/7;c.beginPath();c.moveTo(.5*W-th*.07,y);c.lineTo(.5*W+th*.07,y);c.stroke();}
+    c.setLineDash([3,5]);c.strokeStyle='rgba(236,190,160,.55)';c.lineWidth=1.4;c.beginPath();c.moveTo(.5*W,yb+th*.1);c.lineTo(.5*W,ay);c.stroke();c.restore();}
+}
+
+/* ───── 통원 달력 ───── */
+function drawCal(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const D=['월','화','수','목','금','토','일'],gx=.17*W,gw=.74*W,cw=gw/7,gy=.215*H,ch=.112*H,R=Math.min(cw,ch)*.27;
+  c.textBaseline='middle';c.textAlign='center';c.font=`650 ${Math.max(11,Math.round(H*.05))}px ${FONT}`;
+  D.forEach((d,i)=>{c.fillStyle=i>4?'#6F8098':'#A6B5CA';c.fillText(d,gx+cw*(i+.5),gy-.05*H);});
+  c.font=`600 ${Math.max(10,Math.round(H*.043))}px ${FONT}`;
+  for(let r=0;r<6;r++){c.fillStyle='#A6B5CA';c.textAlign='right';c.fillText((r+1)+'주',gx-.025*W,gy+ch*(r+.5));
+    for(let d=0;d<7;d++){rr(c,gx+cw*d+2,gy+ch*r+2,cw-4,ch-4,6);c.fillStyle=d>4?'rgba(24,37,58,.4)':'rgba(24,37,58,.95)';c.fill();c.strokeStyle='rgba(39,55,79,.95)';c.lineWidth=1;c.stroke();}}
+  const nr=S.calR*30;let days=0;
+  for(let i=0;i<30;i++){const a=clamp(nr-i);if(a<.02)continue;if(a>.5)days++;c.globalAlpha=a;circ(c,gx+cw*((i%5)+.5),gy+ch*((i/5|0)+.5),R*(.6+.4*a));c.fillStyle='#86DCEB';c.fill();}
+  [[0,0],[3,0]].forEach((q,i)=>{const a=clamp(S.calC*2-i*.9);if(a<.02)return;const x=gx+cw*(q[1]+.5),y=gy+ch*(q[0]+.5);if(a>.5&&q[0]*5+q[1]>=nr-.5)days++;
+    c.globalAlpha=a;rr(c,x-cw/2+3,y-ch/2+3,cw-6,ch-6,6);c.strokeStyle='#EDC05A';c.lineWidth=2.4;c.stroke();if(nr<q[0]*5+q[1]+.5){circ(c,x,y,R);c.fillStyle='#EDC05A';c.fill();}});
+  c.globalAlpha=1;
+  /* 병원 가는 날 수, 범례 */
+  c.textAlign='left';c.fillStyle='#EAF0F8';c.font=`700 ${Math.max(13,Math.round(H*.06))}px ${FONT}`;c.fillText('병원 가는 날 '+days+'일',gx,.065*H);
+  const ly=.945*H;c.font=`600 ${Math.max(11,Math.round(H*.044))}px ${FONT}`;let x=gx;
+  if(S.calR>.02){c.globalAlpha=clamp(S.calR*4);circ(c,x+6,ly,5);c.fillStyle='#86DCEB';c.fill();c.fillStyle='#A6B5CA';c.fillText('방사선치료',x+17,ly);x+=c.measureText('방사선치료').width+34;}
+  if(S.calC>.02){c.globalAlpha=clamp(S.calC*4);rr(c,x,ly-6,12,12,3);c.strokeStyle='#EDC05A';c.lineWidth=2;c.stroke();c.fillStyle='#A6B5CA';c.fillText('항암 주사',x+19,ly);}
+  c.globalAlpha=1;
+}
+
 function anchorPt(at,W,H,S){
   if(at[0]==='c')return [.64*W+at[1]*H,.48*H+at[2]*H];
   if(at[0]==='u'){const q=sceneGeo(W,H,S);return [q.x0+at[1]*q.sz,q.y0+at[2]*q.sz];}
@@ -791,7 +991,7 @@ function anchorPt(at,W,H,S){
   return [W/2-S.camX*iw*sc+at[1]*iw*sc,H/2-S.camY*ih*sc+at[2]*ih*sc];
 }
 function render(now){
-  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=seq.scene==='cell'?drawCell:seq.scene==='beam'?drawBeam:drawVessel;
+  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal})[seq.scene]||drawVessel;
   c.setTransform(P.dpr,0,0,P.dpr,0,0);
   if(S.view<.999){drawBody(c,W,H,S,seq,now);if(S.org>.003)drawOrgan(c,W,H,S,seq,S.org,now);}
   if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);draw3(o,W,H,S,seq,now);
@@ -818,6 +1018,7 @@ function ui(){const seq=P.seq,n=seq.steps.length;
   P.el.prev.disabled=P.k===0;P.el.next.disabled=P.k===n-1;
   P.el.play.textContent=P.done?'처음부터 다시':P.auto?'잠시 멈춤':'재생';}
 function frame(now){
+  if(!P.seq){P.raf=0;return;}
   P.raf=requestAnimationFrame(frame);
   const dt=Math.min(.05,((now-P.last)/1000)||0);P.last=now;
   const seq=P.seq,st=seq.steps[P.k],dur=stepDur(st),hold=stepHold(st);
