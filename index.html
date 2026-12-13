@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뇌·심장·암 한눈에</title>
+<title>병과 치료 한눈에</title>
 <meta name="claude:search" content="뇌와 심장의 병, 그리고 암의 진단과 치료 과정을 움직이는 그림으로 보여 주는 설명 페이지입니다. 인체 모형에서 뇌나 심장을 누르면 협심증, 심근경색, 뇌경색, 뇌출혈이 생기는 과정과 스텐트삽입술, 관상동맥우회술, 혈전용해술, 혈전제거술, 코일색전술을 단계별 애니메이션으로 볼 수 있습니다. 암 편에서는 암이 생기고 퍼지는 과정, 일반암과 유사암(소액암)의 차이, 암수술, 암 통원 치료 일정을 보여 주고, 항암약물, 표적항암, 면역항암, CAR-T, 방사선, 세기조절, 양성자 치료가 몸 안에서 어떻게 작용하는지 세포와 몸 단면 그림으로 보여 줍니다. 어두운 의료 영상 느낌의 화면이며 치료마다 걸리는 기간, 부작용, 함께 확인할 담보와 출처가 붙어 있습니다.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -41,7 +41,8 @@ h2{font-size:19px;line-height:1.4;font-weight:700;margin:0 0 10px;text-wrap:bala
 .hot .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--artery);animation:ping 1.8s ease-out infinite}
 .hot .tag{background:rgba(8,14,26,.88);border:1px solid var(--device);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;white-space:nowrap}
 .hot:hover .tag{background:var(--device);color:var(--ink)}
-.more{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(8,14,26,.88);border:1px solid var(--device);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+.mores{position:absolute;left:0;right:0;bottom:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 12px}
+.more{background:rgba(8,14,26,.88);border:1px solid var(--device);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
 .more:hover{background:var(--device);color:var(--ink)}
 @keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 .picks{display:grid;gap:14px;align-content:start}
@@ -136,7 +137,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ───── 그림 ───── */
 const IMG={};
-['body','heart','brain','chest','tumor','colon','thyroid'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
+['body','heart','brain','chest','tumor','colon','thyroid','eye','wrist'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
 
 /* 몸 그림 위의 자리 (그림의 가로·세로를 0~1로 본 값) */
 const PT={brain:[.5,.112],heart:[.516,.30],cancer:[.45,.29]};
@@ -181,6 +182,22 @@ const SRC={
   ca_cirt:{n:'국가암정보센터, 전립선암 치료방법 (중입자치료)',u:'https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4949&menu_seq=4965'},
   ca_cirt_fc:{n:'국가암정보센터 팩트체크, 중입자치료는 정말 효과적인가요? (2023.4.3)',u:'https://www.cancer.go.kr/lay1/bbs/S1T832C834/F/75/view.do?article_seq=37418'},
   snuh_cirt:{n:'서울대학교병원 중입자치료센터, 치료 원리/특징',u:'https://dept.snuh.org/dept/HICP/content.do?menuId=002004'},
+  fss_op24:{n:'금융감독원, 주요 분쟁사례로 알아보는 소비자 유의사항: 수술보험금 청구 관련 (2024.12.16)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=188909&menuNo=200218'},
+  fss_op2405:{n:'금융감독원, 주요 민원사례로 알아보는 소비자 유의사항: 수술비, 진단비 등 (2024.5.23)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=136165&menuNo=200218'},
+  law_std:{n:'국가법령정보센터, 보험업감독업무시행세칙 별표 15 표준약관 (상해와 재해의 정의)',u:'https://www.law.go.kr/행정규칙/보험업감독업무시행세칙'},
+  kiri_op:{n:'보험연구원 연구보고서 2023-13, 보험약관상 수술의 개념 및 약관 변화',u:'https://www.kiri.or.kr/pdf/%EC%97%B0%EA%B5%AC%EC%9E%90%EB%A3%8C/%EC%97%B0%EA%B5%AC%EB%B3%B4%EA%B3%A0%EC%84%9C/nre2023-13_2.pdf'},
+  kdca_cat:{n:'질병관리청 국가건강정보포털, 백내장',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6689'},
+  amc_cat:{n:'서울아산병원, 백내장 수술',u:'https://www.amc.seoul.kr/asan/healthinfo/management/managementDetail.do?managementId=161'},
+  nhis_op25:{n:'국민건강보험공단, 2025년 주요수술 통계연보 보도자료',u:'https://www.nhis.or.kr/nhis/together/wbhaea01600m01.do?mode=view&articleNo=11013227'},
+  kdca_apx:{n:'질병관리청 국가건강정보포털, 충수염',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5318'},
+  snuh_apx_news:{n:'서울대학교병원 뉴스, 충수염 (2025.3.5)',u:'https://www.snuh.org/board/B003/view.do?bbs_no=6949'},
+  snuh_apx:{n:'서울대학교병원 의학정보, 충수염',u:'https://www.snuh.org/health/nMedInfo/nView.do?medid=AA000153'},
+  snuh_lap:{n:'서울대학교병원 의학정보, 복강경 수술',u:'https://www.snuh.org/health/nMedInfo/nView.do?category=TREAT&medid=BB000034'},
+  kdca_fx:{n:'질병관리청 국가건강정보포털, 골절',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5463'},
+  amc_radius:{n:'서울아산병원 질환백과, 원위 요골과 척골 골절',u:'https://www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?contentId=31566'},
+  amc_osteo:{n:'서울아산병원, 골접합술',u:'https://www.amc.seoul.kr/asan/healthinfo/management/managementDetail.do?managementId=269'},
+  amc_union:{n:'서울아산병원 알기 쉬운 의학용어, 골유합',u:'https://www.amc.seoul.kr/asan/healthinfo/easymediterm/easyMediTermDetail.do?dictId=385'},
+  koa_fx:{n:'대한정형외과학회, 골절 안내',u:'https://m.koa.or.kr/infor/index.php?mv1=9&mv2=13'},
   ncc_pfaq:{n:'국립암센터 양성자치료센터, 자주 묻는 질문',u:'https://www.ncc.re.kr/main.ncc?uri=proton_faq'},
   ca_def:{n:'국가암정보센터, 암의 정의',u:'https://www.cancer.go.kr/lay1/S1T273C274/contents.do'},
   ca_benign:{n:'국가암정보센터, 양성종양과 악성종양',u:'https://www.cancer.go.kr/lay1/S1T273C275/contents.do'},
@@ -222,6 +239,13 @@ const RANGE_CANCER=`
 <div class="range" style="margin-top:10px;border-color:var(--plaque)"><p>제자리암 <code>D00~D09</code></p><small>기저막을 넘지 않은 암. 유사암으로 봅니다.</small></div>
 <div class="range" style="margin-top:10px;border-color:var(--plaque)"><p>경계성종양 <code>D37~D48</code></p><small>양성 종양과 악성 종양의 중간. 유사암으로 봅니다.</small></div>
 <p class="point">같은 암 진단이어도 진단서의 질병코드가 C인지 D인지, C73이나 C44인지에 따라 받는 진단비가 달라집니다.</p>`;
+const RANGE_OP=`
+<div class="range"><p>원인으로 나누는 담보</p><small>수술을 받게 된 까닭이 병인지 사고인지로 나눕니다.</small>
+  <div class="range"><p>질병수술비</p><small>병을 치료하려고 받은 수술. 예: 백내장 수술, 충수절제술</small></div>
+  <div class="range"><p>상해수술비 · 재해수술비</p><small>사고로 다쳐서 받은 수술. 예: 골절 수술. 손해보험 약관은 상해, 생명보험 약관은 재해라는 말을 씁니다.</small></div>
+</div>
+<div class="range" style="margin-top:10px;border-color:var(--plaque)"><p>수술의 종류로 나누는 담보 <code>1~5종</code></p><small>약관에 붙은 수술분류표가 수술을 종으로 나누고, 종마다 정해진 금액을 줍니다.</small></div>
+<p class="point">같은 치료를 받아도 약관에 수술분류표가 있는지, 수술의 정의만 있는지에 따라 보장 여부가 달라질 수 있습니다.</p>`;
 const RANGE_NOTE='흔히 쓰는 기준입니다. 질병코드 범위는 상품마다 다르니 가입한 약관의 대상 질병 분류표를 확인하세요.';
 
 /* ───── 내용 ─────
@@ -519,14 +543,104 @@ const SEQ=[
   {cap:'암통원 담보는 이렇게 병원을 오간 날을 기준으로 봅니다. 인정하는 병원과 횟수 한도는 약관마다 다릅니다.',dur:1200}
  ],
  facts:[['방사선치료','일반적으로 주 5회, 2~8주에 걸쳐 받습니다. 보통 입원이 필요하지 않습니다.'],['항암 주사','치료 기간은 대개 1~5일이고, 2~4주 간격으로 반복합니다. 입원해서 받는 방법과 외래 주사실에서 받는 방법이 있고, 암의 종류와 상태, 항암제의 종류, 환자의 전신 상태에 따라 정합니다.'],['외래에서 맞을 때','하루 혹은 며칠간 외래 주사실을 방문해 항암제를 맞고 귀가합니다.'],['치료가 끝난 뒤','재발이나 전이 여부를 정기적으로 검사받습니다.'],['그림의 횟수','방사선 6주와 항암 3주 간격은 이해를 돕는 예시입니다. 실제 일정은 암의 종류와 치료 계획에 따라 다릅니다.']],
- cover:['암 통원비','항암방사선치료비, 항암약물치료비','통원으로 인정하는 병원 종류와 연간 횟수 한도는 약관마다 다릅니다.'],src:['kdca_rt','ca_rt','ca_chemo','kdca_chemo','ca_meta']}
+ cover:['암 통원비','항암방사선치료비, 항암약물치료비','통원으로 인정하는 병원 종류와 연간 횟수 한도는 약관마다 다릅니다.'],src:['kdca_rt','ca_rt','ca_chemo','kdca_chemo','ca_meta']},
+
+{id:'op-what',organ:'surgery',g:'basic',kind:'d',eyebrow:'수술비 담보의 기준',tag:'수술의 뜻',title:'보험에서 말하는 수술',sub:'기구로 몸의 일부를 자르거나 떼어 내는 치료입니다',chips:['약관의 정의','여는 방법은 여러 가지','흡인·천자는 제외'],
+ pt:null,
+ steps:[
+  {cap:'수술비 담보는 약관이 정한 수술을 받았을 때 나옵니다. 약관은 보통 수술을, 의사가 기구를 써서 몸에 절단이나 절제 같은 조작을 하는 것이라고 정합니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.5,camY:.37,camV:.36},dur:2400},
+  {cap:'배나 가슴을 길게 절개해 직접 보면서 하는 수술이 있습니다.',to:{ports:.5},dur:1800,labels:[{t:'절개하는 자리',at:['b',.455,.42],o:[-.2,-.02]}]},
+  {cap:'작은 구멍 몇 개로 카메라와 기구를 넣는 복강경 수술도 있습니다.',to:{ports:1},dur:1800,labels:[{t:'카메라와 기구가 들어가는 구멍',at:['b',.565,.4],o:[.22,-.12]}]},
+  {cap:'입이나 항문으로 내시경을 넣어, 그 끝에 달린 기구로 떼어 내는 방법도 있습니다.',route:[[.5,.165],[.5,.2],[.5,.26],[.51,.32],[.535,.365]],routeFrom:'입',from:{route:0,ports:0},to:{route:1},dur:2400,labels:[{t:'내시경',at:['b',.535,.365],o:[.2,.05]}]},
+  {cap:'손목이나 사타구니의 혈관으로 가는 관(카테터)을 넣는 방법도 있습니다. 금융감독원이 예로 든 수술분류표에는 내시경 수술과 카테터로 하는 수술도 들어 있습니다.',route:R_WRIST,routeFrom:'손목 동맥',from:{route:0},to:{route:1},dur:2600},
+  {cap:'반대로 약관은 주사기로 빨아들이는 흡인, 바늘이나 관을 꽂아 뽑아내거나 약을 넣는 천자, 그리고 신경차단을 수술에서 제외합니다.',to:{big:1},big:{t:'수술에서 제외',s:'흡인 · 천자 · 신경차단',arc:0}},
+  {cap:'그래서 치료 이름에 수술이나 술이라는 말이 붙어도 수술보험금을 받지 못할 수 있습니다. 금융감독원은 심혈관 조영술, 체외충격파 치료, 무릎 주사를 예로 들었습니다.',from:{big:0},dur:1400,labels:[{t:'이름보다 약관의 정의',x:.5,y:.9,c:'#EDC05A'}]}
+ ],
+ facts:[['약관의 수술 정의(예시)','의료기관에서 의사가 기구를 사용하여 생체에 절단, 절제 등의 조작을 가하는 것을 말하며, 흡인, 천자 등의 조치 및 신경 차단은 제외합니다. 금융감독원이 2024년 12월 보도자료에 실은 약관 예시입니다.'],
+  ['절단과 절제','절단은 특정 부위를 잘라 내는 것, 절제는 특정 부위를 잘라 없애는 것입니다.'],
+  ['흡인과 천자','흡인은 주사기 등으로 빨아들이는 것, 천자는 바늘이나 관을 꽂아 체액이나 조직을 뽑아내거나 약물을 주입하는 것입니다.'],
+  ['수술보험금을 받지 못한 사례','관상동맥(심혈관) 조영술, 체외충격파 치료(ESWT), 아바스틴 주입술, 자가골수 흡인 농축물 관절강 내 주사(무릎 주사), 변연절제가 없는 단순 창상봉합술, 치수절제술(신경치료). 금융감독원이 2024년 5월과 12월에 소개한 분쟁 사례입니다.'],
+  ['이름이 비슷해도 다른 경우','몸 밖에서 충격파로 결석을 부수는 체외충격파쇄석술(ESWL)은 약관에서 정한 수술에 해당한다고 금융감독원은 설명합니다. 힘줄 등에 쓰는 체외충격파 치료(ESWT)와 다릅니다.'],
+  ['수술분류표가 있는 약관','보장하는 수술을 수술분류표에 나열한 상품은 표에 없는 수술이면 보험금을 받지 못할 수 있습니다. 수술의 정의만 둔 상품과 보장 여부가 달라질 수 있습니다.']],
+ cover:['질병수술비','상해수술비 (생명보험은 재해수술비)','1~5종 수술비','수술의 정의와 수술분류표는 약관마다 다릅니다. 받은 치료가 수술에 해당하는지 약관에서 확인하세요.'],src:['fss_op24','fss_op2405']},
+
+{id:'op-cataract',organ:'surgery',g:'dis',kind:'t',tag:'질병수술 예시',title:'백내장 수술',sub:'뿌옇게 된 수정체를 꺼내고 인공수정체를 넣습니다',chips:['대부분 국소마취','약 30분 내외','당일 퇴원 가능'],
+ scene:'lens',img:'eye',pt:[.468,.135],spot:[.285,.49],spotR:.11,spotLabel:'수정체',method:2,
+ steps:[
+  {cap:'백내장은 눈 속에서 렌즈 역할을 하는 수정체가 뿌옇게 흐려지는 병입니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.5,camY:.135,camV:.13},dur:2600},
+  {cap:'눈을 옆에서 자른 그림입니다. 앞쪽에 있는 투명한 수정체가 빛을 모아 줍니다.',to:{org:1,spot:1,orgX:.5,orgY:.5,orgV:1},dur:2200},
+  {cap:'눈의 앞부분을 크게 본 모습입니다. 맑은 수정체는 빛을 그대로 통과시킵니다.',from:{view:1,ray:1},cut:true,dur:1600,labels:[{t:'각막',at:['m',-.3,0],o:[-.1,-.34]},{t:'수정체',at:['m',.04,-.08],o:[.3,-.3]},{t:'홍채',at:['m',-.08,.29],o:[-.24,.12]}]},
+  {cap:'수정체가 흐려지면 빛이 흩어져, 안개가 낀 것처럼 뿌옇게 보입니다.',to:{cat:1},dur:3000,labels:[{t:'흐려진 수정체',at:['m',.04,-.08],o:[.3,-.3],c:'#EDC05A'}]},
+  {cap:'검은자나 흰자에 작은 구멍을 냅니다. 수술은 대부분 국소마취로 합니다.',to:{lin:.45,ray:0},dur:2200,labels:[{t:'작게 절개한 자리',at:['m',-.243,-.2],o:[-.02,-.22],c:'#EDC05A'}]},
+  {cap:'수정체를 싼 막의 앞부분을 열고, 초음파 기구를 넣어 흐려진 수정체를 잘게 부수어 빨아들입니다.',to:{lin:1,emu:1},dur:5200,labels:[{t:'초음파로 부수어 빨아들임',at:['m',.04,.1],o:[.34,.26]}]},
+  {cap:'남겨 둔 막(수정체낭) 속에 인공수정체를 넣습니다.',to:{iol:1},dur:4200,labels:[{t:'인공수정체',at:['m',.04,0],o:[.32,-.3]}]},
+  {cap:'빛이 다시 맑게 통과합니다. 대부분 1주일 안에 일상생활에 불편이 없을 만큼 시력이 돌아옵니다.',to:{ray:1},dur:1800},
+  {cap:'백내장 수술은 2025년 한 해 69만 2천 건으로, 건강보험 주요수술 통계에서 가장 많이 한 수술입니다.',to:{big:1},big:{t:'69만 2천 건',s:'2025년 가장 많이 한 수술',arc:0}}
+ ],
+ facts:[['마취','대부분 국소마취, 드물게 전신마취 (질병관리청)'],['걸리는 시간','합병증이 없으면 약 30분 내외 (질병관리청). 서울아산병원은 소요시간을 1시간으로 안내합니다.'],['입원','합병증이 없으면 당일 퇴원 가능 (질병관리청). 2025년 건당 평균 입원일수 1.1일 (국민건강보험공단)'],['회복','대부분 1주일 안에 일상생활에 불편이 없을 정도로 시력이 회복됩니다 (질병관리청). 수술 뒤 2~4주 동안 안약을 씁니다 (서울아산병원).'],['합병증','눈 속 감염(안내염) 0.22~0.4%, 망막박리 0.2~1.0% (질병관리청)'],['후발백내장','수술 뒤 3~5년이 지나면 약 50%에서 남겨 둔 막이 흐려질 수 있고, 레이저로 치료합니다 (질병관리청).'],['비용','인공수정체 종류에 따라 달라집니다. 공식 자료에서 금액을 확인하지 못해 적지 않았습니다.']],
+ cover:['질병수술비','1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','보장 여부와 금액은 가입한 약관의 수술분류표에서 확인하세요.'],src:['kdca_cat','amc_cat','nhis_op25']},
+
+{id:'op-appendix',organ:'surgery',g:'dis',kind:'t',tag:'질병수술 예시',title:'충수절제술 (맹장 수술)',sub:'염증이 생긴 충수를 떼어 냅니다',chips:['복강경 수술이 주로 쓰임','작은 구멍 2~3개','가장 흔한 합병증은 감염'],
+ scene:'appx',img:'colon',pt:[.445,.44],spot:[.345,.705],spotR:.07,spotLabel:'충수',method:2,
+ steps:[
+  {cap:'흔히 맹장염이라고 부르는 병은 충수에 염증이 생기는 충수염입니다. 충수는 오른쪽 아랫배에 있습니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.5,camY:.43,camV:.2},dur:2600},
+  {cap:'대장이 시작되는 맹장 끝에 가늘게 달린 관이 충수입니다.',to:{org:1,spot:1,orgX:.42,orgY:.62,orgV:.62},dur:2400},
+  {cap:'맹장과 충수를 가까이에서 본 모습입니다.',from:{view:1},cut:true,dur:1600,labels:[{t:'맹장',at:['m',-.12,-.27],o:[-.3,-.1]},{t:'충수',at:['m',-.02,.25],o:[.26,.12]},{t:'소장',at:['m',.4,-.2],o:[.1,-.2]}]},
+  {cap:'충수에 염증이 생겨 부어오릅니다. 오른쪽 아랫배가 아프고 미열이 납니다.',to:{apx:1},dur:3200,labels:[{t:'붓고 염증이 생김',at:['m',-.02,.25],o:[.3,.08],c:'#F2646A'}]},
+  {cap:'증상이 시작되고 보통 3일 안에 수술받지 않으면 충수가 터집니다. 터지면 복막염이나 고름집이 생길 수 있습니다.',dur:1400,labels:[{t:'터지면 복막염',at:['m',-.02,.25],o:[.3,.08],c:'#F2646A'}]},
+  {cap:'치료는 충수를 떼어 내는 수술입니다. 배에 작은 구멍 2~3개를 내고 카메라와 기구를 넣는 복강경 수술이 주로 쓰입니다.',to:{lin:1},dur:2800,labels:[{t:'복강경 기구',at:['m',.3,-.25],o:[.08,-.16]}]},
+  {cap:'충수가 맹장에 붙어 있는 밑동을 막습니다. 막는 방법은 병원과 환자 상태에 따라 다릅니다.',to:{aclip:1},dur:2600,labels:[{t:'밑동을 막음',at:['m',-.16,.07],o:[-.26,.12]}]},
+  {cap:'막은 자리의 바깥쪽을 잘라 충수를 떼어 냅니다.',to:{acut:1},dur:2400},
+  {cap:'떼어 낸 충수를 몸 밖으로 꺼냅니다. 회복되는 대로 2~3일 안에 퇴원할 수 있습니다.',to:{abag:1},dur:3400,labels:[{t:'남은 밑동',at:['m',-.16,.07],o:[-.26,.12]}]}
+ ],
+ facts:[['수술 방법','복강경 수술이 주로 쓰이고, 배에 작은 구멍 2~3개를 냅니다 (서울대학교병원). 복막염을 동반한 천공성 충수염은 복강경 수술이 어려울 수 있습니다 (질병관리청).'],['수술 시기','증상이 시작되고 보통 3일 안에 수술받지 않으면 충수가 터집니다 (질병관리청).'],['입원','회복되는 대로 2~3일 이내 퇴원 (서울대학교병원). 2025년 건당 평균 입원일수는 4.99일 (국민건강보험공단)'],['합병증','감염이 가장 흔합니다. 터지지 않은 충수염은 수술 부위 피부 감염 4~8%, 배 안 고름집 1% 미만 (질병관리청)'],['터진 경우','수술 뒤 합병증이 터지지 않은 경우 5~10%, 터진 경우 15~65% (서울대학교병원)'],['수술 건수','2025년 충수절제술 73,047건 (국민건강보험공단)'],['그림에 대해','밑동을 막는 방법과 충수를 꺼내는 방법은 병원마다 다릅니다. 그림은 과정을 단순하게 나타낸 것입니다.'],['마취 · 수술 시간','공식 환자용 자료에서 확인하지 못해 적지 않았습니다.']],
+ cover:['질병수술비','1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','질병입원일당 (입원한 날수만큼)'],src:['kdca_apx','snuh_apx_news','snuh_apx','snuh_lap','nhis_op25']},
+
+{id:'op-fracture',organ:'surgery',g:'inj',kind:'t',tag:'상해수술 예시',title:'골절 수술 (금속판 고정)',sub:'어긋난 뼈를 맞추고 금속판과 나사로 고정합니다',chips:['부분 또는 전신 마취','금속판과 나사로 고정','뼈 붙는 데 대개 4~6주'],
+ scene:'bone',img:'wrist',pt:[.222,.5],spot:[.47,.75],spotR:.085,spotLabel:'노뼈(요골)',method:2,
+ steps:[
+  {cap:'넘어지면서 손을 짚으면 손목 가까운 뼈가 부러지기 쉽습니다. 손목 골절을 예로 봅니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.26,camY:.48,camV:.17},dur:2600},
+  {cap:'아래팔에는 뼈가 둘 있습니다. 엄지 쪽에 있는 노뼈(요골)의 손목 쪽 끝이 잘 부러집니다.',to:{org:1,spot:1,orgX:.5,orgY:.62,orgV:.7},dur:2400},
+  {cap:'뼈를 가로로 눕혀서 본 모습입니다.',from:{view:1},cut:true,dur:1500,labels:[{t:'노뼈(요골)',x:.3,y:.14,tx:.3,ty:.36},{t:'자뼈(척골)',x:.3,y:.86,tx:.3,ty:.72}]},
+  {cap:'뼈가 부러지고, 손목 쪽 조각이 어긋났습니다.',to:{brk:1},dur:2600,labels:[{t:'어긋난 조각',x:.78,y:.1,tx:.76,ty:.24,c:'#F2646A'}]},
+  {cap:'심한 골절이 아니면 약 5주 동안 석고 고정(깁스)으로 뼈를 붙입니다. 골절이 심하거나 다시 문제가 생기면 수술이 필요할 수 있습니다.',dur:1400},
+  {cap:'부분 또는 전신 마취 뒤 피부를 절개하고, 어긋난 조각을 눈으로 보면서 제자리에 맞춥니다.',to:{red:1},dur:2800,labels:[{t:'뼈를 제자리로 맞춤',x:.62,y:.1,tx:.6,ty:.32}]},
+  {cap:'뼈 위에 금속판을 댑니다.',to:{plt:1},dur:2400,labels:[{t:'금속판',x:.5,y:.1,tx:.5,ty:.42}]},
+  {cap:'나사로 금속판과 뼈를 고정합니다. 핀, 나사, 금속판 같은 고정물을 몸 안에 넣는 방법입니다.',to:{scr:1},dur:3600,labels:[{t:'나사',x:.8,y:.1,tx:.8,ty:.4}]},
+  {cap:'대개 4~6주가 지나면 뼈가 붙습니다. 4~10%에서는 붙는 것이 늦어질 수 있습니다.',to:{heal:1},dur:3000,labels:[{t:'뼈가 붙은 자리',x:.6,y:.1,tx:.6,ty:.33}]},
+  {cap:'넣은 금속물은 뼈가 붙은 것을 확인한 뒤 제거할 수 있습니다. 충분히 회복하는 데는 몇 달이 걸릴 수도 있습니다.',dur:1400}
+ ],
+ facts:[['수술이 필요한 때','골절이 심하거나, 석고 고정으로 치료하다 다시 문제가 생긴 경우 (서울아산병원). 부위, 형태, 손상 정도를 종합해 정합니다 (질병관리청).'],['마취','부분 마취 또는 전신 마취 (서울아산병원)'],['고정 방법','핀, 나사, 금속판 등으로 고정합니다. 골절 부위를 열어 눈으로 보며 맞추는 방법과, 열지 않고 맞춘 뒤 고정하는 방법이 있습니다 (질병관리청).'],['뼈가 붙는 기간','대개 4~6주. 4~10%에서는 늦어질 수 있습니다 (서울아산병원).'],['금속 제거','뼈가 붙은 것을 확인한 뒤 제거할 수 있습니다. 부위와 상태에 따라 다릅니다 (서울아산병원).'],['합병증','혈관과 신경 손상, 구획증후군, 감염, 뼈가 어긋난 채 붙는 부정 유합 등 (질병관리청)'],['입원 기간 · 비용','공식 자료에서 숫자를 확인하지 못해 적지 않았습니다.']],
+ cover:['상해수술비 (생명보험은 재해수술비)','골절진단비, 골절수술비','1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','깁스치료비 (석고 고정을 한 경우. 약관에 있을 때)'],src:['kdca_fx','amc_radius','amc_osteo','amc_union','koa_fx']},
+
+{id:'op-class',organ:'surgery',g:'grade',kind:'d',eyebrow:'수술비 담보의 종류',tag:'담보 구분',title:'질병·상해수술비와 1~5종',sub:'원인으로 나누고, 수술의 크기로도 나눕니다',chips:['질병','상해·재해','1~5종'],
+ scene:'grade',base:{view:1},pt:null,
+ steps:[
+  {cap:'수술비 담보는 먼저 수술을 받게 된 원인으로 나뉩니다. 병 때문에 받은 수술은 질병수술비에서 나옵니다.',to:{gca:1},dur:1800},
+  {cap:'사고로 다쳐서 받은 수술은 상해수술비에서 나옵니다. 생명보험 약관은 상해 대신 재해라는 말을 써서 재해수술비라고 합니다.',to:{gca:2},dur:1800},
+  {cap:'수술의 종류로 나누는 담보도 있습니다. 약관에 붙은 수술분류표가 수술을 1종부터 5종까지 나누고, 종마다 정해진 금액을 줍니다.',from:{gv:1},to:{grd:5},cut:true,dur:4200},
+  {cap:'금융감독원이 든 예시는 1종 10만 원, 5종 500만 원입니다. 실제 금액은 가입한 상품마다 다릅니다.',dur:1400,labels:[{t:'예시: 10만 원',x:.2,y:.5,tx:.215,ty:.68},{t:'예시: 500만 원',x:.66,y:.22,tx:.8,ty:.3}]},
+  {cap:'어떤 수술이 몇 종인지는 수술분류표가 정합니다. 수술분류표는 약 100종의 수술을 나열하고, 상품마다 내용이 다를 수 있습니다.',to:{big:1},big:{t:'약관마다 다름',s:'수술분류표에서 확인',arc:0}},
+  {cap:'수술분류표에 없는 수술은 보험금을 받지 못할 수 있습니다. 금융감독원은 피부 양성종양을 떼어 내고도 표에 없어 받지 못한 사례를 소개했습니다.',from:{big:0},dur:1400}
+ ],
+ facts:[['질병수술비','병을 치료하려고 받은 수술에 정해진 금액을 줍니다.'],
+  ['상해수술비 · 재해수술비','사고로 다쳐서 받은 수술에 정해진 금액을 줍니다. 손해보험 표준약관은 상해를 급격하고도 우연한 외래의 사고로 신체에 입은 상해로, 생명보험 표준약관은 재해를 재해분류표에서 정한 우발적인 외래의 사고 등으로 정합니다.'],
+  ['1~5종 수술비','약관의 수술분류표에 따라 수술을 종으로 나누어 금액을 달리 줍니다. 상품에 따라 1~3종 또는 1~5종으로 나눕니다(금융감독원). 1~8종으로 나누는 상품도 있습니다(보험연구원).'],
+  ['금액 예시','금융감독원이 든 예시는 1종 수술 10만 원, 5종 수술 500만 원입니다. 2~4종의 금액은 보도자료에 적혀 있지 않습니다.'],
+  ['수술분류표','약 100종의 수술 종류를 나열하며, 상품마다 내용이 다를 수 있습니다. 어떤 수술이 몇 종인지는 가입한 약관에서 확인해야 합니다.'],
+  ['같은 치료, 다른 결과','수술분류표가 있는 상품과 수술의 정의만 둔 상품이 있어, 같은 치료를 받아도 상품에 따라 보장 여부가 달라질 수 있습니다(금융감독원).']],
+ rangeTitle:'수술비 담보를 나누는 두 가지 기준',range:RANGE_OP,rangeNote:'담보 이름과 나누는 방식은 상품마다 다릅니다. 가입한 약관의 수술 정의와 수술분류표를 확인하세요.',
+ cover:['질병수술비','상해수술비 (생명보험은 재해수술비)','1~5종 수술비','수술 1회당 금액, 같은 수술을 여러 번 받을 때의 한도는 약관마다 다릅니다.'],src:['fss_op24','fss_op2405','law_std','kiri_op']},
 ];
 const ORG={
   heart:{name:'심장',img:'heart',lead:'심장 근육에 피를 보내는 관상동맥이 좁아지거나 막히는 병과 그 치료입니다.'},
   brain:{name:'뇌',img:'brain',lead:'뇌혈관이 막히거나 터지는 병과 그 치료입니다.'},
   cancer:{name:'암',img:'tumor',alt:'암세포 덩어리와 둘레의 정상 세포를 그린 그림',lead:'암이 생기고 퍼지는 과정, 그리고 수술과 약, 방사선 치료가 몸 안에서 어떻게 작용하는지 봅니다.',
     groups:[['암이 생기는 과정 · 암 진단비',s=>s.g==='dx'],['수술 · 암수술비',s=>s.g==='op'],['약으로 하는 치료 · 항암약물치료비',s=>s.g==='drug'],['방사선으로 하는 치료 · 항암방사선치료비',s=>s.g==='rad'],['병원을 오가는 치료 · 암통원비',s=>s.g==='visit']],
-    note:'어떤 치료를 쓸지는 암의 종류와 병기, 환자 상태를 보고 의사가 정합니다. 여러 치료를 함께 쓰기도 합니다.'}
+    note:'어떤 치료를 쓸지는 암의 종류와 병기, 환자 상태를 보고 의사가 정합니다. 여러 치료를 함께 쓰기도 합니다.'},
+  surgery:{name:'수술',img:'body',pos:'50% 21%',alt:'가슴과 팔의 동맥이 비쳐 보이는 인체 모형',lead:'보험에서 말하는 수술이 무엇인지, 병으로 받는 수술과 다쳐서 받는 수술이 어떻게 이루어지는지 봅니다.',
+    groups:[['수술의 뜻 · 수술비 담보의 기준',s=>s.g==='basic'],['병으로 받는 수술 · 질병수술비',s=>s.g==='dis'],['다쳐서 받는 수술 · 상해수술비와 재해수술비',s=>s.g==='inj'],['담보를 나누는 방식 · 1~5종 수술비',s=>s.g==='grade']],
+    note:'여기서 본 수술은 이해를 돕는 예시입니다. 수술을 할지, 어떤 방법으로 할지는 의사가 환자 상태를 보고 정합니다.'}
 };
 const byId=Object.fromEntries(SEQ.map(s=>[s.id,s]));
 const METHODS=['주사','혈관 속 시술','몸을 여는 수술'];
@@ -537,7 +651,7 @@ function vHome(){
   const fy=y=>(y*142.22).toFixed(1);
   const small=s=>s.tag||(s.kind==='d'?'병이 생기는 과정':'치료 과정');
   return `
-  <header><p class="eyebrow">뇌 · 심장 · 암 편</p>
+  <header><p class="eyebrow">뇌 · 심장 · 암 · 수술</p>
     <h1>병과 치료 과정을 눈으로 봅니다</h1>
     <p class="lead">몸에서 보고 싶은 곳을 누르거나 아래 목록에서 고르세요.</p></header>
   <div class="home">
@@ -545,10 +659,10 @@ function vHome(){
       <img src="body.webp" alt="뇌와 심장, 온몸의 동맥이 비쳐 보이는 인체 모형">
       <a class="hot" href="#brain" style="left:${PT.brain[0]*100}%;top:${fy(PT.brain[1])}%"><span class="dot"></span><span class="tag">뇌 보기</span></a>
       <a class="hot" href="#heart" style="left:${PT.heart[0]*100}%;top:${fy(PT.heart[1])}%"><span class="dot"></span><span class="tag">심장 보기</span></a>
-      <a class="more" href="#cancer">암 진단과 치료 보기 ›</a>
+      <div class="mores"><a class="more" href="#cancer">암 진단과 치료 ›</a><a class="more" href="#surgery">수술 ›</a></div>
     </div>
     <div class="picks">
-      ${['brain','heart','cancer'].map(o=>`
+      ${['brain','heart','cancer','surgery'].map(o=>`
       <section class="card"><h2><a href="#${o}">${ORG[o].name}</a></h2>
         <ul class="list">${listFor(o).map(s=>`<li><a href="#${s.id}"><span>${esc(s.title)}</span><small>${small(s)} <span class="arrow">›</span></small></a></li>`).join('')}</ul>
       </section>`).join('')}
@@ -562,7 +676,7 @@ function vOrgan(o){
     <div class="chips">${s.chips.map(c=>`<i class="chip" style="font-style:normal">${esc(c)}</i>`).join('')}</div><em class="go" style="font-style:normal">보기</em></a>`;
   return `
   <a class="back" href="#home">‹ 몸 전체로</a>
-  <div class="organ"><img src="${g.img}.webp" alt="${g.alt||g.name+' 모형'}">
+  <div class="organ"><img src="${g.img}.webp" alt="${g.alt||g.name+' 모형'}"${g.pos?` style="object-position:${g.pos}"`:''}>
     <div><h1>${g.name}</h1><p class="lead">${g.lead}</p></div></div>
   ${groups.map(([t,f])=>{const l=all.filter(f);return l.length?`<section class="group"><p>${t}</p><div class="items">${l.map(item).join('')}</div></section>`:'';}).join('')}
   ${o==='brain'?'<p class="alert"><b>뇌졸중이 의심되면 바로 119.</b> 혈전을 녹이거나 꺼내는 치료는 정해진 시간 안에만 할 수 있습니다.</p>':''}
@@ -582,7 +696,7 @@ function vPlayer(s){
   ${s.facts?`<section class="sec"><h2>한눈에 보기</h2>
     ${s.method!=null?`<div class="method" aria-label="치료 방식">${METHODS.map((m,i)=>`<span class="${i===s.method?'on':''}">${m}</span>`).join('')}</div>`:''}
     <dl class="facts">${s.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl></section>`:''}
-  ${s.range?`<section class="sec"><h2>${s.rangeTitle}</h2>${s.range}<p class="fine">${RANGE_NOTE}</p></section>`:''}
+  ${s.range?`<section class="sec"><h2>${s.rangeTitle}</h2>${s.range}<p class="fine">${s.rangeNote||RANGE_NOTE}</p></section>`:''}
   <section class="sec"><h2>${s.kind==='d'?'관련된 담보':'함께 확인할 담보'}</h2>
     <ul class="cover">${s.cover.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
     <p class="fine">보장 여부와 금액은 가입한 상품의 약관을 따릅니다.</p></section>
@@ -617,7 +731,7 @@ function lattice(c,x,y,len,rad,col,al){if(al<.01||rad<.5)return;const n=9,d=len/
 const COIL=(()=>{const o=[];for(let i=0;i<520;i++){const a=i*.115;let x=Math.cos(a*2.3+1.3*Math.sin(a*.7))*(.28+.62*Math.abs(Math.sin(a*.53+1))),y=Math.sin(a*1.9+1.1*Math.cos(a*.9))*(.28+.62*Math.abs(Math.cos(a*.47)));const grow=Math.min(1,.35+i/160);x*=grow;y=y*grow+(1-grow)*.55;const h=Math.hypot(x,y);if(h>.95){x*=.95/h;y*=.95/h;}o.push([x,y]);}return o;})();
 
 /* ───── 장면 값 ───── */
-const DEF={view:0,ion:0,dna:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
+const DEF={view:0,ion:0,dna:0,cat:0,lin:0,emu:0,iol:0,ray:0,apx:0,aclip:0,acut:0,abag:0,brk:0,red:0,plt:0,scr:0,heal:0,gv:0,gca:0,grd:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
   p:0,open:1,clot:0,xc:.56,isch:0,wire:0,cath:-.12,balloon:0,balloonOn:0,balX:-.3,stent:0,stentOn:0,stX:-.3,
   drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0,
   spread:0,fx:0,grow:1,mark:0,cdrug:0,kill:0,hurt:0,tc:0,tcn:0,brake:0,block:0,car:0,lab:0,labN:0,gene:0,
@@ -1033,7 +1147,175 @@ function drawDna(c,W,H,S,seq,now){
       c.fillStyle='#0C1420';c.font=`800 ${Math.round(r*1.25)}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('C',x,y+r*.06);}}
 }
 function drawIon(c,W,H,S,seq,now){(S.dna>.5?drawDna:drawBeam)(c,W,H,S,seq,now);}
+/* ───── 수술 편: 눈 앞쪽 단면 (백내장 수술) ───── */
+function drawLens(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const cx=.5*W,cy=.5*H,u=H,lx=cx+.04*u,rx=.105*u,ry=.25*u;
+  const top=[cx-.1*u,cy-.37*u],bot=[cx-.1*u,cy+.37*u],apex=[cx-.36*u,cy];
+  c.lineCap='round';c.lineJoin='round';
+  /* 눈 속(유리체)과 앞방 */
+  let g=c.createRadialGradient(cx+.5*u,cy,.1*u,cx+.5*u,cy,1.1*u);g.addColorStop(0,'rgba(134,220,235,.10)');g.addColorStop(1,'rgba(134,220,235,.02)');
+  c.beginPath();c.moveTo(top[0],top[1]);c.bezierCurveTo(cx+.15*u,cy-.62*u,cx+.6*u,cy-.7*u,W+10,cy-.72*u);c.lineTo(W+10,cy+.72*u);c.bezierCurveTo(cx+.6*u,cy+.7*u,cx+.15*u,cy+.62*u,bot[0],bot[1]);c.closePath();c.fillStyle=g;c.fill();
+  c.beginPath();c.moveTo(top[0],top[1]);c.quadraticCurveTo(apex[0]-.14*u,cy,bot[0],bot[1]);c.closePath();c.fillStyle='rgba(134,220,235,.07)';c.fill();
+  /* 흰자(공막) */
+  c.strokeStyle='rgba(234,240,248,.75)';c.lineWidth=Math.max(3,.022*u);
+  c.beginPath();c.moveTo(top[0],top[1]);c.bezierCurveTo(cx+.15*u,cy-.62*u,cx+.6*u,cy-.7*u,W+10,cy-.72*u);c.stroke();
+  c.beginPath();c.moveTo(bot[0],bot[1]);c.bezierCurveTo(cx+.15*u,cy+.62*u,cx+.6*u,cy+.7*u,W+10,cy+.72*u);c.stroke();
+  /* 각막 */
+  c.strokeStyle='rgba(155,231,244,.9)';c.lineWidth=Math.max(3,.02*u);c.beginPath();c.moveTo(top[0],top[1]);c.quadraticCurveTo(apex[0]-.14*u,cy,bot[0],bot[1]);c.stroke();
+  c.strokeStyle='rgba(155,231,244,.28)';c.lineWidth=Math.max(6,.05*u);c.stroke();
+  /* 빛 */
+  if(S.ray>.02){const clear=clamp(1-S.cat*(1-S.emu)*1.2)*(S.emu>.5&&S.iol<.9?0:1),fx=W+.1*u;
+    [-.11,0,.11].forEach((d,i)=>{const y=cy+d*u,xin=cx-.3*u+Math.abs(d)*u*.16;
+      c.globalAlpha=S.ray*.9;c.strokeStyle='#FFE9A8';c.lineWidth=1.8;c.beginPath();c.moveTo(-6,y);c.lineTo(xin,y);c.lineTo(lx,cy+d*u*.82);c.stroke();
+      if(clear>.03){c.globalAlpha=S.ray*.9*clear;c.lineWidth=1.8;c.beginPath();c.moveTo(lx,cy+d*u*.82);c.lineTo(fx,cy+d*u*.05);c.stroke();}
+      if(clear<.97){c.globalAlpha=S.ray*.5*(1-clear);c.lineWidth=1.2;for(let k=-2;k<=2;k++){c.beginPath();c.moveTo(lx,cy+d*u*.82);c.lineTo(lx+.3*u,cy+d*u*.82+k*.055*u+.012*u*Math.sin(now/300+k+i));c.stroke();}}});
+    c.globalAlpha=1;}
+  /* 홍채 */
+  [[-1],[1]].forEach(([s])=>{c.strokeStyle='#C98A5A';c.lineWidth=Math.max(5,.04*u);c.beginPath();c.moveTo(cx-.085*u,cy+s*.35*u);c.lineTo(cx-.075*u,cy+s*.2*u);c.stroke();
+    c.strokeStyle='rgba(255,220,190,.5)';c.lineWidth=1.2;c.stroke();
+    /* 섬모체와 수정체를 매단 끈 */
+    c.fillStyle='rgba(201,138,90,.55)';c.beginPath();c.moveTo(cx-.07*u,cy+s*.38*u);c.lineTo(lx+.06*u,cy+s*.33*u);c.lineTo(cx-.02*u,cy+s*.42*u);c.closePath();c.fill();
+    c.strokeStyle='rgba(234,240,248,.35)';c.lineWidth=1;[-.03,0,.03].forEach(o=>{c.beginPath();c.moveTo(lx+.02*u,cy+s*.345*u);c.lineTo(lx+o*u,cy+s*(ry-.012*u));c.stroke();});});
+  /* 수정체 주머니(낭) */
+  const open=clamp(S.lin*2.5),gap=open*.9;
+  c.strokeStyle='rgba(234,240,248,.8)';c.lineWidth=1.6;c.beginPath();c.ellipse(lx,cy,rx,ry,0,-3.1416+gap,3.1416-gap);c.stroke();
+  /* 수정체: 맑음 → 뿌옇게 → 부서져 빨려 나감 */
+  const ey=cy+ry*(1-2*S.emu);
+  if(S.emu<.98){c.save();c.beginPath();c.ellipse(lx,cy,rx-1.5,ry-1.5,0,0,6.2832);c.clip();c.beginPath();c.rect(lx-rx,cy-ry,rx*2,Math.max(0,ey-(cy-ry)));c.clip();
+    c.fillStyle='rgba(180,225,240,.16)';c.fillRect(lx-rx,cy-ry,rx*2,ry*2);
+    if(S.cat>.02){g=c.createRadialGradient(lx,cy,rx*.1,lx,cy,ry);g.addColorStop(0,'rgba(245,238,214,'+(.95*S.cat)+')');g.addColorStop(.7,'rgba(226,216,190,'+(.82*S.cat)+')');g.addColorStop(1,'rgba(226,216,190,'+(.5*S.cat)+')');c.fillStyle=g;c.fillRect(lx-rx,cy-ry,rx*2,ry*2);}
+    if(S.emu>.02){c.globalAlpha=clamp(S.emu*6);c.strokeStyle='rgba(70,58,44,.8)';c.lineWidth=1.4;[[0,-1,0,1],[-1,-.3,1,.4],[-1,.5,1,-.5]].forEach(q=>{c.beginPath();c.moveTo(lx+q[0]*rx,cy+q[1]*ry);c.lineTo(lx+q[2]*rx,cy+q[3]*ry);c.stroke();});c.globalAlpha=1;}
+    c.restore();}
+  /* 초음파 기구 */
+  const tipIn=clamp(S.lin),ix=cx-.243*u,iy=cy-.2*u,pa=1-clamp(S.iol*8);
+  if(tipIn>.02&&pa>.02){const k=.6412,d0=[.2/.2625,.17/.2625],T=[lx-.01*u,clamp(ey-.12*ry,cy-.6*ry,cy+.55*ry)];let tx,ty,dx,dy;
+    if(tipIn<.45){const t=tipIn/.45;tx=lerp(ix-.2*u,ix,t);ty=lerp(iy-.17*u,iy,t);dx=d0[0];dy=d0[1];}
+    else{const t=ease((tipIn-.45)/.55);tx=lerp(ix,T[0],t);ty=lerp(iy,T[1],t);const L=Math.hypot(tx-ix,ty-iy);if(L>2){dx=lerp(d0[0],(tx-ix)/L,clamp(L/(.06*u)));dy=lerp(d0[1],(ty-iy)/L,clamp(L/(.06*u)));const n=Math.hypot(dx,dy);dx/=n;dy/=n;}else{dx=d0[0];dy=d0[1];}}
+    const bx=tx-dx*1.1*u,by=ty-dy*1.1*u;
+    c.globalAlpha=clamp(tipIn*3)*pa;c.strokeStyle='rgba(134,220,235,.3)';c.lineWidth=Math.max(9,.05*u);c.beginPath();c.moveTo(bx,by);c.lineTo(tx,ty);c.stroke();
+    c.strokeStyle='#86DCEB';c.lineWidth=Math.max(4,.022*u);c.stroke();c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke();
+    if(S.emu>.02&&S.emu<.98){for(let j=0;j<3;j++){const f=(now/260+j*.33)%1;c.globalAlpha=.8*(1-f)*pa;circ(c,tx,ty,(.02+.03*f)*u);c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke();}
+      for(let j=0;j<5;j++){const f=(now/500+j*.2)%1;c.globalAlpha=.9*(1-f)*pa;circ(c,lerp(lx+(j-2)*.025*u,tx,f),lerp(ey+.02*u,ty,f),.012*u);c.fillStyle='#EDE3C4';c.fill();}}
+    c.globalAlpha=1;}
+  /* 절개 자리 */
+  if(S.lin>.02||S.iol>.02){c.globalAlpha=clamp(Math.max(S.lin,S.iol)*4);circ(c,ix,iy,4.5);c.fillStyle='#EDC05A';c.fill();c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke();c.globalAlpha=1;}
+  /* 인공수정체 */
+  if(S.iol>.02){const p=clamp(S.iol/.5),un=clamp((S.iol-.5)/.5),x=lerp(ix-.12*u,lx,ease(p)),y=lerp(iy-.1*u,cy,ease(p));
+    const h=lerp(.05*u,ry*.6,un),w=lerp(.03*u,.024*u,un);c.save();c.translate(x,y);c.rotate(lerp(.7,0,ease(p)));
+    c.globalAlpha=clamp(S.iol*5);c.beginPath();c.ellipse(0,0,w,h,0,0,6.2832);c.fillStyle='rgba(134,220,235,.45)';c.fill();c.strokeStyle='#DFF7FB';c.lineWidth=2;c.stroke();
+    if(un>.05){c.globalAlpha=un;c.strokeStyle='#86DCEB';c.lineWidth=2;[[-1],[1]].forEach(([s])=>{c.beginPath();c.moveTo(0,s*h);c.quadraticCurveTo(s*.05*u,s*(h+.045*u),-s*.01*u,s*(ry-.02*u));c.stroke();});}
+    c.restore();c.globalAlpha=1;}
+}
+
+/* ───── 수술 편: 맹장 끝의 충수 (충수절제술) ───── */
+function drawAppx(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const u=H,ox=.5*W-.5*u*1.2,X=x=>ox+x*u*1.2,Y=y=>(y-.07)*u;c.lineCap='round';c.lineJoin='round';
+  const tube=(pts,w,fill,line)=>{c.strokeStyle=line;c.lineWidth=w+3;poly(c,pts);c.stroke();c.strokeStyle=fill;c.lineWidth=w;poly(c,pts);c.stroke();};
+  /* 소장 끝(회장)이 들어오는 자리 */
+  tube(bez([X(1.05),Y(.36)],[X(.9),Y(.3)],[X(.78),Y(.46)],[X(.6),Y(.42)],16),.11*u,'#C9837A','rgba(255,214,208,.75)');
+  /* 맹장 */
+  c.beginPath();c.moveTo(X(.2),Y(-.05));c.bezierCurveTo(X(.12),Y(.2),X(.14),Y(.52),X(.3),Y(.6));c.bezierCurveTo(X(.46),Y(.68),X(.64),Y(.58),X(.66),Y(.4));c.bezierCurveTo(X(.67),Y(.2),X(.62),Y(.1),X(.64),Y(-.05));c.closePath();
+  let g=c.createLinearGradient(X(.15),0,X(.66),0);g.addColorStop(0,'#B96E68');g.addColorStop(.5,'#D99088');g.addColorStop(1,'#B96E68');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,214,208,.75)';c.lineWidth=1.6;c.stroke();
+  c.strokeStyle='rgba(120,56,56,.45)';c.lineWidth=2;[[.16,.22,.63,.2],[.17,.4,.66,.38]].forEach(q=>{c.beginPath();c.moveTo(X(q[0]),Y(q[1]));c.quadraticCurveTo(X(.4),Y(q[1]+.05),X(q[2]),Y(q[3]));c.stroke();});
+  /* 충수: 밑동(base)에서 끝까지 */
+  const base=[X(.36),Y(.615)],pts=bez(base,[X(.34),Y(.76)],[X(.5),Y(.82)],[X(.62),Y(.9)],22);
+  const cutK=4,off=S.acut,dx=off*.1*u+S.abag*.5*u,dy=off*.05*u-S.abag*.75*u,fade=1-clamp((S.abag-.6)/.4);
+  const sw=(.045+.03*S.apx)*u,col=S.apx>.02?`rgb(${Math.round(lerp(201,216,S.apx))},${Math.round(lerp(131,72,S.apx))},${Math.round(lerp(122,80,S.apx))})`:'#C9837A';
+  /* 혈관 */
+  c.globalAlpha=fade*(1-clamp(S.abag*3));c.strokeStyle='#D8535F';c.lineWidth=2.2;c.beginPath();c.moveTo(X(.62),Y(.5));c.quadraticCurveTo(X(.66),Y(.72),X(.55),Y(.86));c.stroke();c.globalAlpha=1;
+  /* 남는 밑동 */
+  tube(pts.slice(0,cutK+1),sw*lerp(1,.8,off),'#C9837A','rgba(255,214,208,.75)');
+  /* 떼어 낸 충수 */
+  if(fade>.02){c.save();c.globalAlpha=fade;c.translate(dx,dy);
+    if(S.apx>.02&&off<.5){const m=pts[14];c.globalAlpha=fade*S.apx*(.35+.12*Math.sin(now/260));circ(c,m[0],m[1],.17*u);g=c.createRadialGradient(m[0],m[1],.02*u,m[0],m[1],.17*u);g.addColorStop(0,'rgba(242,100,106,.9)');g.addColorStop(1,'rgba(242,100,106,0)');c.fillStyle=g;c.fill();c.globalAlpha=fade;}
+    tube(pts.slice(cutK+(off>.02?1:0)),sw,col,S.apx>.5?'rgba(255,190,190,.9)':'rgba(255,214,208,.75)');
+    /* 꺼내는 주머니 */
+    if(S.abag>.02){const m=pts[14];c.globalAlpha=fade*clamp(S.abag*4);c.beginPath();c.ellipse(m[0]-.03*u,m[1]-.01*u,.24*u,.13*u,.6,0,6.2832);c.fillStyle='rgba(134,220,235,.12)';c.fill();c.strokeStyle='#86DCEB';c.lineWidth=1.8;c.setLineDash([5,4]);c.stroke();c.setLineDash([]);}
+    c.restore();}
+  /* 밑동을 묶은 자리 */
+  if(S.aclip>.02){[2,3].forEach((k,i)=>{const a=clamp(S.aclip*2-i*.8);if(a<.02)return;const p=pts[k],q=pts[k+1],an=Math.atan2(q[1]-p[1],q[0]-p[0])+1.5708,r=sw*.72;
+      c.globalAlpha=a;c.strokeStyle='#EAF0F8';c.lineWidth=3.2;c.beginPath();c.moveTo(p[0]-Math.cos(an)*r,p[1]-Math.sin(an)*r);c.lineTo(p[0]+Math.cos(an)*r,p[1]+Math.sin(an)*r);c.stroke();});c.globalAlpha=1;}
+  /* 자르는 선 */
+  if(S.aclip>.9&&off<.98){const p=pts[cutK],q=pts[cutK+1],an=Math.atan2(q[1]-p[1],q[0]-p[0])+1.5708,r=sw*1.1;c.save();c.globalAlpha=1-off;c.setLineDash([5,4]);c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(p[0]-Math.cos(an)*r,p[1]-Math.sin(an)*r);c.lineTo(p[0]+Math.cos(an)*r,p[1]+Math.sin(an)*r);c.stroke();c.restore();}
+  /* 복강경 기구 */
+  if(S.lin>.02){const a=clamp(S.lin*2);[[X(1.2),Y(-.2),pts[16][0]+dx*0,pts[16][1]-.06*u],[X(-.25),Y(1.02),pts[5][0]-.05*u,pts[5][1]+.04*u]].forEach((q,i)=>{const t=ease(clamp(S.lin*1.6-i*.3)),x=lerp(q[0],q[2],t),y=lerp(q[1],q[3],t);
+      c.globalAlpha=a*(1-clamp((S.abag-.3)/.3));c.strokeStyle='rgba(134,220,235,.3)';c.lineWidth=9;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(x,y);c.stroke();c.strokeStyle='#86DCEB';c.lineWidth=3.6;c.stroke();c.strokeStyle='#fff';c.lineWidth=1.1;c.stroke();
+      const an=Math.atan2(y-q[1],x-q[0]);[-.35,.35].forEach(d=>{c.strokeStyle='#DFF7FB';c.lineWidth=2.4;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(an+d)*.045*u,y+Math.sin(an+d)*.045*u);c.stroke();});});c.globalAlpha=1;}
+}
+
+/* ───── 수술 편: 손목 가까운 노뼈의 골절과 금속판 고정 ───── */
+function drawBone(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const yc=.46*H,u=H,xf=.6*W,th=.23*u;c.lineCap='round';c.lineJoin='round';
+  /* 살의 윤곽 */
+  c.fillStyle='rgba(134,220,235,.05)';c.strokeStyle='rgba(134,220,235,.22)';c.lineWidth=1.4;
+  c.beginPath();c.moveTo(-8,yc-.36*u);c.bezierCurveTo(.4*W,yc-.38*u,.7*W,yc-.3*u,W+8,yc-.4*u);c.lineTo(W+8,yc+.46*u);c.bezierCurveTo(.7*W,yc+.36*u,.4*W,yc+.4*u,-8,yc+.38*u);c.closePath();c.fill();c.stroke();
+  const boneFill=()=>{const g=c.createLinearGradient(0,yc-th,0,yc+th);g.addColorStop(0,'#F4ECD6');g.addColorStop(.5,'#D9CDAE');g.addColorStop(1,'#F4ECD6');return g;};
+  const shape=p=>{poly(c,p);c.closePath();c.fillStyle=boneFill();c.fill();c.strokeStyle='rgba(255,250,235,.9)';c.lineWidth=1.6;c.stroke();};
+  /* 자뼈(옆의 가는 뼈) */
+  c.globalAlpha=.55;shape([[-8,yc+.2*u],[.5*W,yc+.21*u],[.8*W,yc+.2*u],[.86*W,yc+.24*u],[.86*W,yc+.33*u],[.8*W,yc+.35*u],[.5*W,yc+.33*u],[-8,yc+.34*u]]);c.globalAlpha=1;
+  /* 부러진 금: 지그재그 */
+  const zz=[[xf,yc-th*.62],[xf-.018*W,yc-th*.3],[xf+.014*W,yc-th*.05],[xf-.012*W,yc+th*.25],[xf+.01*W,yc+th*.52]];
+  const disp=clamp((S.brk-.3)/.7)*(1-S.red),heal=S.heal;
+  /* 몸통 쪽 조각 */
+  shape([[-8,yc-th*.5],[.3*W,yc-th*.5],...zz,[.3*W,yc+th*.42],[-8,yc+th*.42]]);
+  c.strokeStyle='rgba(150,130,96,.35)';c.lineWidth=th*.28;c.beginPath();c.moveTo(-8,yc-th*.04);c.lineTo(xf-.05*W,yc-th*.04);c.stroke();
+  /* 손목 쪽 조각 */
+  c.save();c.translate(xf,yc);c.rotate(-.24*disp);c.translate(-xf+.012*W*disp,-yc-.1*u*disp);
+  shape([...zz,[.72*W,yc+th*.56],[.82*W,yc+th*.74],[.9*W,yc+th*.7],[.93*W,yc+th*.2],[.92*W,yc-th*.5],[.86*W,yc-th*.8],[.76*W,yc-th*.72],[.68*W,yc-th*.64]]);
+  c.restore();
+  /* 금 */
+  if(S.brk>.02&&heal<.98){c.globalAlpha=clamp(S.brk/.3)*(1-heal);c.strokeStyle='#5A3A32';c.lineWidth=2.4+2*disp;poly(c,zz);c.stroke();
+    if(S.red<.05&&S.plt<.05){c.globalAlpha=clamp(S.brk/.3)*.45*(1+.3*Math.sin(now/240));circ(c,xf,yc,.22*u);const g=c.createRadialGradient(xf,yc,.02*u,xf,yc,.22*u);g.addColorStop(0,'rgba(242,100,106,.55)');g.addColorStop(1,'rgba(242,100,106,0)');c.fillStyle=g;c.fill();}c.globalAlpha=1;}
+  /* 붙은 자리(새 뼈) */
+  if(heal>.02){c.globalAlpha=heal*.8;c.strokeStyle='#FFF6DC';c.lineWidth=5;poly(c,zz);c.stroke();c.globalAlpha=1;}
+  /* 손목뼈 */
+  c.globalAlpha=.6;[[.975,-.12,.05],[.985,.07,.045],[1.0,-.02,.04]].forEach(q=>{c.beginPath();c.ellipse(q[0]*W,yc+q[1]*u,q[2]*u,q[2]*u*1.25,0,0,6.2832);c.fillStyle='#E4D9BC';c.fill();c.strokeStyle='rgba(255,250,235,.8)';c.lineWidth=1.2;c.stroke();});c.globalAlpha=1;
+  /* 금속판 */
+  if(S.plt>.02){const a=clamp(S.plt*2),sl=(1-ease(clamp(S.plt)))*-.3*u,x0=.33*W,x1=.86*W,ph=th*.46;c.save();c.translate(0,sl);c.globalAlpha=a;
+    c.beginPath();c.moveTo(x0+ph/2,yc-ph/2);c.lineTo(.7*W,yc-ph/2);c.quadraticCurveTo(.76*W,yc-ph*.95,x1,yc-ph*.95);c.lineTo(x1,yc+ph*.95);c.quadraticCurveTo(.76*W,yc+ph*.95,.7*W,yc+ph/2);c.lineTo(x0+ph/2,yc+ph/2);c.arc(x0+ph/2,yc,ph/2,1.5708,4.7124);c.closePath();
+    const g=c.createLinearGradient(0,yc-ph,0,yc+ph);g.addColorStop(0,'#E2EEF4');g.addColorStop(.5,'#9FB6C6');g.addColorStop(1,'#D3E3EC');c.fillStyle=g;c.fill();c.strokeStyle='#F5FBFF';c.lineWidth=1.4;c.stroke();
+    /* 나사 구멍과 나사 */
+    const holes=[[.38,0],[.46,0],[.54,0],[.68,0],[.8,-.55],[.8,.55],[.8,0]];
+    holes.forEach((h,i)=>{const x=h[0]*W,y=yc+h[1]*ph,r=ph*.2;circ(c,x,y,r);c.fillStyle='#35485C';c.fill();
+      const s=clamp(S.scr*holes.length-i);if(s>.02){c.globalAlpha=a*s;circ(c,x,y,r*lerp(1.6,1.05,s));c.fillStyle='#F2F8FC';c.fill();c.strokeStyle='#6F8497';c.lineWidth=1;c.stroke();c.strokeStyle='#5C7186';c.lineWidth=1.4;c.beginPath();c.moveTo(x-r*.6,y);c.lineTo(x+r*.6,y);c.moveTo(x,y-r*.6);c.lineTo(x,y+r*.6);c.stroke();c.globalAlpha=a;}});
+    c.restore();c.globalAlpha=1;}
+  /* 방향 표시 */
+  c.fillStyle='#6F8098';c.font=`600 ${Math.max(11,Math.round(H*.044))}px ${FONT}`;c.textBaseline='middle';c.textAlign='left';c.fillText('‹ 팔꿈치 쪽',10,.94*H);c.textAlign='right';c.fillText('손목 쪽 ›',W-10,.94*H);
+}
+
+/* ───── 수술 편: 원인으로 나누기, 크기(1~5종)로 나누기 ───── */
+function drawGrade(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const va=1-clamp(S.gv*2),vb=clamp(S.gv*2-1);c.textBaseline='middle';
+  if(va>.02){ /* 원인으로 나누기 */
+    const bw=Math.min(.4*W,.62*H),bh=.5*H,gap=.05*W,x0=W/2-bw-gap/2,y0=.24*H;
+    c.globalAlpha=va;c.fillStyle='#A6B5CA';c.textAlign='center';c.font=`650 ${Math.max(12,Math.round(H*.052))}px ${FONT}`;c.fillText('왜 수술을 받았나',W/2,.11*H);
+    [['병 때문에','질병수술비','#86DCEB'],['다쳐서','상해수술비','#EDC05A']].forEach((b,i)=>{const a=clamp(S.gca-i);if(a<.02)return;const x=x0+i*(bw+gap),y=y0+(1-ease(a))*.06*H;
+      c.globalAlpha=va*a;rr(c,x,y,bw,bh,16);c.fillStyle='rgba(24,37,58,.95)';c.fill();c.strokeStyle=b[2];c.lineWidth=2;c.stroke();
+      /* 작은 그림 */
+      const ix=x+bw/2,iy=y+bh*.3,r=bh*.15;c.strokeStyle=b[2];c.lineWidth=2.4;c.lineCap='round';
+      if(i===0){circ(c,ix,iy,r);c.stroke();c.beginPath();c.moveTo(ix-r*.5,iy);c.lineTo(ix+r*.5,iy);c.moveTo(ix,iy-r*.5);c.lineTo(ix,iy+r*.5);c.stroke();}
+      else{c.beginPath();c.moveTo(ix-r*1.2,iy+r*.3);c.lineTo(ix-r*.25,iy-r*.1);c.moveTo(ix+r*.2,iy+.1*r);c.lineTo(ix+r*1.2,iy-r*.35);c.stroke();c.lineWidth=1.8;c.beginPath();c.moveTo(ix-r*.1,iy-r*.9);c.lineTo(ix+.05*r,iy-r*.45);c.moveTo(ix+r*.45,iy-r*.85);c.lineTo(ix+r*.3,iy-r*.42);c.stroke();}
+      c.fillStyle='#EAF0F8';c.textAlign='center';c.font=`700 ${Math.max(14,Math.round(H*.068))}px ${FONT}`;c.fillText(b[0],ix,y+bh*.62);
+      c.fillStyle=b[2];c.font=`650 ${Math.max(12,Math.round(H*.052))}px ${FONT}`;c.fillText(b[1],ix,y+bh*.82);});
+    if(S.gca>1.5){c.globalAlpha=va*clamp((S.gca-1.5)*2);c.fillStyle='#A6B5CA';c.font=`600 ${Math.max(11,Math.round(H*.046))}px ${FONT}`;c.textAlign='center';c.fillText('생명보험에서는 재해수술비라고 부릅니다',W/2,.86*H);}
+    c.globalAlpha=1;}
+  if(vb>.02){ /* 크기로 나누기 */
+    const n=5,gx=.14*W,gw=.74*W,bw=gw/n,by=.8*H,mh=.52*H;c.globalAlpha=vb;
+    c.fillStyle='#A6B5CA';c.textAlign='left';c.font=`650 ${Math.max(12,Math.round(H*.052))}px ${FONT}`;c.fillText('수술 한 번에 받는 보험금',gx,.1*H);c.fillStyle='#6F8098';c.textAlign='right';c.font=`600 ${Math.max(11,Math.round(H*.044))}px ${FONT}`;c.fillText('막대 높이는 예시',gx+gw,.1*H);
+    c.strokeStyle='rgba(166,181,202,.5)';c.lineWidth=1.4;c.beginPath();c.moveTo(gx-6,by);c.lineTo(gx+gw+6,by);c.stroke();
+    for(let i=0;i<n;i++){const a=clamp(S.grd-i);if(a<.02)continue;const h=mh*(.2+.2*i)*ease(a),x=gx+bw*i+bw*.16,w=bw*.68;
+      c.globalAlpha=vb*a;rr(c,x,by-h,w,h,7);const g=c.createLinearGradient(0,by-h,0,by);g.addColorStop(0,'#86DCEB');g.addColorStop(1,'rgba(134,220,235,.35)');c.fillStyle=g;c.fill();
+      c.fillStyle='#EAF0F8';c.textAlign='center';c.font=`700 ${Math.max(13,Math.round(H*.06))}px ${FONT}`;c.fillText((i+1)+'종',x+w/2,by+.075*H);}
+    c.globalAlpha=vb*clamp(S.grd/5);c.fillStyle='#6F8098';c.font=`600 ${Math.max(11,Math.round(H*.044))}px ${FONT}`;c.textAlign='left';c.fillText('가벼운 수술',gx,.955*H);c.textAlign='right';c.fillText('무거운 수술',gx+gw,.955*H);
+    c.globalAlpha=1;}
+}
+
 function anchorPt(at,W,H,S){
+  if(at[0]==='m')return [.5*W+at[1]*H,.5*H+at[2]*H];
   if(at[0]==='c')return [.64*W+at[1]*H,.48*H+at[2]*H];
   if(at[0]==='u'){const q=sceneGeo(W,H,S);return [q.x0+at[1]*q.sz,q.y0+at[2]*q.sz];}
   if(at[0]==='g'){const q=sceneGeo(W,H,S);return [q.x0+at[1]*q.sz,H*.92-H*.2*at[2]];}
@@ -1041,7 +1323,7 @@ function anchorPt(at,W,H,S){
   return [W/2-S.camX*iw*sc+at[1]*iw*sc,H/2-S.camY*ih*sc+at[2]*ih*sc];
 }
 function render(now){
-  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal,ion:drawIon})[seq.scene]||drawVessel;
+  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal,ion:drawIon,lens:drawLens,appx:drawAppx,bone:drawBone,grade:drawGrade})[seq.scene]||drawVessel;
   c.setTransform(P.dpr,0,0,P.dpr,0,0);
   if(S.view<.999){drawBody(c,W,H,S,seq,now);if(S.org>.003)drawOrgan(c,W,H,S,seq,S.org,now);}
   if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);draw3(o,W,H,S,seq,now);
