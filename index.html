@@ -177,6 +177,10 @@ const SRC={
   hira_imrt:{n:'건강보험심사평가원, 세기변조 방사선치료(IMRT)의 급여기준 (고시 제2019-315호)',u:'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20191227&sno=3&mtgMtrRegSno=0023'},
   hira_proton:{n:'건강보험심사평가원, 양성자치료의 급여기준 (2024.1.1 시행)',u:'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20231229&sno=6&mtgMtrRegSno=0033'},
   ncc_proton:{n:'국립암센터 양성자치료센터, 양성자치료 원리',u:'https://www.ncc.re.kr/main.ncc?uri=proton_therapy01'},
+  sev_cirt:{n:'연세암병원 중입자치료센터, 중입자치료 소개와 자주 하시는 질문',u:'https://cancer.severance.healthcare/cancer/department/center-clinic/therapy.do'},
+  ca_cirt:{n:'국가암정보센터, 전립선암 치료방법 (중입자치료)',u:'https://www.cancer.go.kr/lay1/program/S1T211C223/cancer/view.do?cancer_seq=4949&menu_seq=4965'},
+  ca_cirt_fc:{n:'국가암정보센터 팩트체크, 중입자치료는 정말 효과적인가요? (2023.4.3)',u:'https://www.cancer.go.kr/lay1/bbs/S1T832C834/F/75/view.do?article_seq=37418'},
+  snuh_cirt:{n:'서울대학교병원 중입자치료센터, 치료 원리/특징',u:'https://dept.snuh.org/dept/HICP/content.do?menuId=002004'},
   ncc_pfaq:{n:'국립암센터 양성자치료센터, 자주 묻는 질문',u:'https://www.ncc.re.kr/main.ncc?uri=proton_faq'},
   ca_def:{n:'국가암정보센터, 암의 정의',u:'https://www.cancer.go.kr/lay1/S1T273C274/contents.do'},
   ca_benign:{n:'국가암정보센터, 양성종양과 악성종양',u:'https://www.cancer.go.kr/lay1/S1T273C275/contents.do'},
@@ -488,6 +492,22 @@ const SEQ=[
  facts:[['원리','양성자는 몸속에서 멈추기 직전에 대부분의 에너지를 내놓고 사라집니다. 에너지가 몰리는 지점이 브래그 피크입니다.'],['X선과의 차이','X선은 몸을 통과하며 정상 조직에도 손상을 주지만, 양성자는 목표 지점에서 에너지를 쏟고 그 직후 급격히 사라집니다.'],['한 번에 걸리는 시간','보통 20~40분. 실제로 양성자를 쬐는 시간은 1분가량이고 통증이나 느낌이 없습니다. 전체 기간은 종양에 따라 며칠에서 5~7주 이상입니다.'],['쓰는 암','소아암, 성인의 간암, 두경부암, 초기 폐암, 식도암, 전립선암 등'],['치료 기관','국립암센터와 삼성서울병원. 다른 대형 병원들도 도입을 추진하고 있습니다.'],['건강보험 급여 대상','18세 이하 소아종양, 방사선 치료 부위 재발암, 뇌·뇌기저부·척추 종양, 두경부암, 흉부암(폐, 식도, 종격동 등. 유방 제외), 복부암(간, 담도, 췌장, 후복막 등). 이 기준 밖은 비급여입니다. 심사평가원 기준, 2024년 1월 시행.']],
  cover:['항암양성자방사선치료비','급여 대상이 아닌 암에서는 비급여로 치료받게 됩니다. 보장 금액과 지급 조건을 약관에서 확인하세요.'],src:['ca_rt','ncc_proton','ncc_pfaq','hira_proton']},
 
+{id:'rad-carbon',organ:'cancer',g:'rad',kind:'t',tag:'방사선',title:'항암중입자방사선치료',sub:'양성자보다 12배 무거운 탄소 입자를 씁니다',chips:['탄소 이온','암에 따라 4~16회','비급여'],
+ scene:'ion',ionName:'중입자',pt:[.45,.3],
+ steps:[
+  {cap:'중입자치료는 X선이나 양성자 대신 탄소 입자를 쏘는 방사선치료입니다. 탄소 입자는 양성자보다 12배 무겁습니다.',from:{camX:.5,camY:.3,camV:.5},to:CHEST_ZOOM,dur:2600},
+  {cap:'탄소 입자를 빛 속도의 약 70%까지 가속해 암에 쏩니다. 양성자처럼 암에서 에너지를 가장 많이 내놓습니다. 이 지점이 브래그 피크입니다.',from:{graph:1,prot:1},to:{view:1,bm:1,gp:1},dur:3800,labels:[{t:'암',at:['u',.375,.62],o:[-.16,-.18],c:'#F3A3C4'},{t:'브래그 피크',at:['g',.375,1],o:[-.04,-.13]}]},
+  {cap:'그래서 암 뒤쪽 정상 조직의 손상을 줄일 수 있습니다. 여기까지는 양성자치료와 같은 원리입니다.',dur:1400,labels:[{t:'암 뒤쪽 손상을 줄임',at:['u',.72,.62],o:[.04,-.18]}]},
+  {cap:'다른 점은 암세포 안에서 나타납니다. 암세포의 DNA는 두 가닥이 꼬인 사슬입니다.',from:{dna:1},cut:true,dur:1600,labels:[{t:'암세포의 DNA',x:.5,y:.12}]},
+  {cap:'탄소 입자는 무거워서, DNA의 두 가닥을 동시에 끊는 능력이 양성자보다 훨씬 큽니다.',to:{ion:1},dur:4200,labels:[{t:'두 가닥이 함께 끊어짐',x:.5,y:.9,c:'#EDC05A'}]},
+  {cap:'그 결과 같은 방사선량에서 암세포를 죽이는 생물학적 효과가 X선과 양성자의 약 2~3배로 알려져 있습니다.',to:{big:1},big:{t:'약 2~3배',s:'생물학적 효과 기준',arc:1}},
+  {cap:'다만 치료 성적이 2~3배 좋다는 뜻은 아닙니다. X선이나 양성자치료보다 생존율을 높인다는 대규모 비교 임상시험 근거는 부족하다고 국가암정보센터는 설명합니다.',from:{big:0},dur:1400,labels:[{t:'직접 비교한 근거는 부족',x:.5,y:.9,c:'#EDC05A'}]},
+  {cap:'치료 횟수는 암의 종류에 따라 4~16회입니다. 전립선암은 약 3주 동안 12회 받는 방법이 쓰입니다.',to:{big:1},big:{t:'4~16회',s:'암 종류에 따라',arc:0}},
+  {cap:'국내에서는 연세암병원이 2023년에 처음 시작했습니다. 건강보험이 적용되지 않는 비급여라서 치료비를 환자가 모두 냅니다.',from:{big:0},to:{big:1},big:{t:'비급여',s:'치료비 전액 환자 부담',arc:0}}
+ ],
+ facts:[['원리','양성자(수소)보다 12배 무거운 탄소 이온을 빛 속도의 약 70%까지 가속해 암에 쏩니다. 양성자치료와 마찬가지로 브래그 피크를 이용해 암 뒤쪽 정상 조직의 손상을 줄입니다.'],['양성자와의 차이','입자가 무거워 암세포 DNA의 두 가닥을 동시에 끊는 능력이 훨씬 큽니다. 같은 선량에서 암세포를 죽이는 생물학적 효과가 X선과 양성자의 약 2~3배로 알려져 있습니다.'],['효과를 볼 때 주의할 점','생물학적 효과가 2~3배라는 것이 치료 효과가 2~3배라는 뜻은 아닙니다. 현대적인 X선 치료나 양성자치료보다 생존율이나 암 제어율을 높인다는 대규모 무작위 비교 임상시험 근거는 부족합니다(국가암정보센터).'],['치료 횟수','암 종류별 치료계획에 따라 4~16회입니다(연세암병원). 전립선암은 약 3주 동안 12회 시행하는 방법 등이 쓰입니다.'],['상담 대상 암','연세암병원 기준으로 간암, 두경부암, 육종, 전립선암, 재발성 직장암, 췌장암, 폐암입니다. 한 장기에 머문 암에 쓰는 국소 치료라서 전이암과 혈액암에는 쓰지 않습니다.'],['부작용','치료 부위의 가벼운 피부 발적이 있을 수 있고, 간이나 췌장처럼 윗배를 치료하면 식욕저하, 복부팽만감, 복통, 설사가 나타날 수 있습니다(연세암병원).'],['치료 기관','연세암병원이 2023년 4월 국내에서 처음 시작했습니다. 고정형 치료실 1곳과 회전형 치료실 2곳을 운영합니다.'],['건강보험과 비용','건강보험이 적용되지 않는 비급여로, 치료비 전액을 환자가 부담합니다. 국가암정보센터는 2023년 4월에 환자 부담을 대략 4~5천만 원으로 예상했습니다. 실제 금액은 병원의 비급여 진료비 안내에서 확인하세요.']],
+ cover:['항암중입자방사선치료비','비급여라서 치료비 부담이 큽니다. 중입자치료를 따로 보장하는 담보가 있는지, 지급 조건과 횟수를 약관에서 확인하세요.'],src:['sev_cirt','ca_cirt','ca_cirt_fc','snuh_cirt']},
+
 {id:'cancer-outpatient',organ:'cancer',g:'visit',kind:'t',eyebrow:'치료받는 일정',tag:'통원',title:'암 통원 치료',sub:'입원하지 않고 병원을 오가며 받는 치료',chips:['방사선 주 5회','항암 2~4주 간격','외래 주사실'],
  scene:'cal',pt:null,
  steps:[
@@ -597,7 +617,7 @@ function lattice(c,x,y,len,rad,col,al){if(al<.01||rad<.5)return;const n=9,d=len/
 const COIL=(()=>{const o=[];for(let i=0;i<520;i++){const a=i*.115;let x=Math.cos(a*2.3+1.3*Math.sin(a*.7))*(.28+.62*Math.abs(Math.sin(a*.53+1))),y=Math.sin(a*1.9+1.1*Math.cos(a*.9))*(.28+.62*Math.abs(Math.cos(a*.47)));const grow=Math.min(1,.35+i/160);x*=grow;y=y*grow+(1-grow)*.55;const h=Math.hypot(x,y);if(h>.95){x*=.95/h;y*=.95/h;}o.push([x,y]);}return o;})();
 
 /* ───── 장면 값 ───── */
-const DEF={view:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
+const DEF={view:0,ion:0,dna:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
   p:0,open:1,clot:0,xc:.56,isch:0,wire:0,cath:-.12,balloon:0,balloonOn:0,balX:-.3,stent:0,stentOn:0,stX:-.3,
   drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0,
   spread:0,fx:0,grow:1,mark:0,cdrug:0,kill:0,hurt:0,tc:0,tcn:0,brake:0,block:0,car:0,lab:0,labN:0,gene:0,
@@ -872,7 +892,7 @@ function drawBeam(c,W,H,S,seq,now){
     curve(fxr,S.gx,'#EDC05A');curve(fpr,S.gp,'#86DCEB');
     c.font=`700 12px ${FONT}`;
     if(S.gx>.95){c.fillStyle='#EDC05A';c.textAlign='right';c.fillText('X선',xe-2,gy1-gh*fxr(1)-7);}
-    if(S.gp>.95){c.fillStyle='#86DCEB';c.textAlign='left';c.fillText('양성자',lerp(xs,xe,t2)+12,gy1-gh*.78);}
+    if(S.gp>.95){c.fillStyle='#86DCEB';c.textAlign='left';c.fillText(seq.ionName||'양성자',lerp(xs,xe,t2)+12,gy1-gh*.78);}
     c.restore();}
 }
 /* ───── 조직 단면: 상피, 기저막, 혈관과 림프관 ───── */
@@ -983,6 +1003,36 @@ function drawCal(c,W,H,S,seq,now){
   c.globalAlpha=1;
 }
 
+/* ───── 암세포의 DNA: 탄소 입자가 두 가닥을 함께 끊는다 ───── */
+function drawDna(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  let g=c.createRadialGradient(W/2,H*.5,H*.1,W/2,H*.5,H*.95);g.addColorStop(0,'rgba(243,163,196,.10)');g.addColorStop(1,'rgba(243,163,196,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const y0=.5*H,A=.15*H,lam=.42*H,kx=6.2832/lam,ph=now/3200,xb=.5*W;
+  const brk=clamp((S.ion-.45)/.55),gap=brk*.05*H,step=Math.max(2,H*.012);
+  const side=(x1,x2,dx,dy,rot,px)=>{c.save();c.translate(px+dx,y0+dy);c.rotate(rot);c.translate(-px,-y0);
+    /* 염기쌍 */
+    c.lineCap='round';c.lineWidth=Math.max(2,H*.011);
+    for(let x=Math.ceil((x1-xb)/(lam/8))*(lam/8)+xb,i=0;x<=x2;x+=lam/8,i++){const s=Math.sin(kx*x+ph);if(Math.abs(s)<.12)continue;
+      c.strokeStyle=(Math.round((x-xb)/(lam/8))&1)?'rgba(150,176,214,.5)':'rgba(214,190,150,.45)';c.beginPath();c.moveTo(x,y0+A*s*.86);c.lineTo(x,y0-A*s*.86);c.stroke();}
+    /* 두 가닥 */
+    [[1,'#7FA2D6',.75],[-1,'#C7D8F0',1]].forEach(q=>{c.strokeStyle=q[1];c.globalAlpha=q[2];c.lineWidth=Math.max(3,H*.02);c.lineJoin='round';c.beginPath();
+      for(let x=x1,i=0;x<=x2;x+=step,i++){const y=y0+q[0]*A*Math.sin(kx*x+ph);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();});
+    c.globalAlpha=1;c.restore();};
+  side(-12,xb-gap,-brk*.018*H,-brk*.02*H,-brk*.035,xb-gap);
+  side(xb+gap,W+12,brk*.03*H,brk*.055*H,brk*.07,xb+gap);
+  /* 끊어진 자리 */
+  if(brk>.02){const fl=clamp(1-Math.abs(brk-.25)/.25);
+    if(fl>.02){g=c.createRadialGradient(xb,y0,0,xb,y0,H*.3);g.addColorStop(0,`rgba(237,192,90,${(.55*fl).toFixed(3)})`);g.addColorStop(1,'rgba(237,192,90,0)');c.fillStyle=g;c.fillRect(xb-H*.3,y0-H*.3,H*.6,H*.6);}
+    c.globalAlpha=brk;c.strokeStyle='#EDC05A';c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();c.moveTo(xb+.004*H,y0-A-.07*H);c.lineTo(xb+.004*H,y0+A+.1*H);c.stroke();c.setLineDash([]);c.globalAlpha=1;}
+  /* 탄소 입자와 지나간 길 */
+  if(S.ion>.004){const p=clamp(S.ion/.6),sx=xb+.2*H,sy=-.12*H,ex=xb-.2*H,ey=1.12*H,x=lerp(sx,ex,p),y=lerp(sy,ey,p),r=.05*H;
+    g=c.createLinearGradient(sx,sy,x,y);g.addColorStop(0,'rgba(134,220,235,0)');g.addColorStop(1,`rgba(134,220,235,${p<1?.7:.28})`);
+    c.strokeStyle=g;c.lineWidth=Math.max(3,H*.016);c.lineCap='round';c.beginPath();c.moveTo(sx,sy);c.lineTo(x,y);c.stroke();
+    if(p<1){g=c.createRadialGradient(x,y,0,x,y,r*2.4);g.addColorStop(0,'rgba(134,220,235,.55)');g.addColorStop(1,'rgba(134,220,235,0)');c.fillStyle=g;c.fillRect(x-r*2.4,y-r*2.4,r*4.8,r*4.8);
+      circ(c,x,y,r);c.fillStyle='#DDF6FA';c.fill();c.strokeStyle='#86DCEB';c.lineWidth=2;c.stroke();
+      c.fillStyle='#0C1420';c.font=`800 ${Math.round(r*1.25)}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('C',x,y+r*.06);}}
+}
+function drawIon(c,W,H,S,seq,now){(S.dna>.5?drawDna:drawBeam)(c,W,H,S,seq,now);}
 function anchorPt(at,W,H,S){
   if(at[0]==='c')return [.64*W+at[1]*H,.48*H+at[2]*H];
   if(at[0]==='u'){const q=sceneGeo(W,H,S);return [q.x0+at[1]*q.sz,q.y0+at[2]*q.sz];}
@@ -991,7 +1041,7 @@ function anchorPt(at,W,H,S){
   return [W/2-S.camX*iw*sc+at[1]*iw*sc,H/2-S.camY*ih*sc+at[2]*ih*sc];
 }
 function render(now){
-  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal})[seq.scene]||drawVessel;
+  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal,ion:drawIon})[seq.scene]||drawVessel;
   c.setTransform(P.dpr,0,0,P.dpr,0,0);
   if(S.view<.999){drawBody(c,W,H,S,seq,now);if(S.org>.003)drawOrgan(c,W,H,S,seq,S.org,now);}
   if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);draw3(o,W,H,S,seq,now);
