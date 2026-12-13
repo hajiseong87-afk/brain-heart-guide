@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뇌·심장 치료 한눈에</title>
-<meta name="claude:search" content="뇌와 심장의 병과 치료 과정을 움직이는 그림으로 보여 주는 설명 페이지입니다. 인체 모형에서 뇌나 심장을 누르면 협심증, 심근경색, 뇌경색, 뇌출혈이 생기는 과정과 스텐트삽입술, 관상동맥우회술, 혈전용해술, 혈전제거술, 코일색전술을 단계별 애니메이션으로 볼 수 있습니다. 어두운 의료 영상 느낌의 화면이며 치료마다 마취, 걸리는 시간, 주의할 점, 진단비 범위와 출처가 붙어 있습니다.">
+<title>뇌·심장·항암 치료 한눈에</title>
+<meta name="claude:search" content="뇌와 심장의 병, 그리고 항암치료 과정을 움직이는 그림으로 보여 주는 설명 페이지입니다. 인체 모형에서 뇌나 심장을 누르면 협심증, 심근경색, 뇌경색, 뇌출혈이 생기는 과정과 스텐트삽입술, 관상동맥우회술, 혈전용해술, 혈전제거술, 코일색전술을 단계별 애니메이션으로 볼 수 있습니다. 항암치료 편에서는 항암약물, 표적항암, 면역항암, CAR-T, 방사선, 세기조절, 양성자 치료가 몸 안에서 어떻게 작용하는지 세포와 몸 단면 그림으로 보여 줍니다. 어두운 의료 영상 느낌의 화면이며 치료마다 걸리는 기간, 부작용, 함께 확인할 담보와 출처가 붙어 있습니다.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -41,6 +41,8 @@ h2{font-size:19px;line-height:1.4;font-weight:700;margin:0 0 10px;text-wrap:bala
 .hot .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--artery);animation:ping 1.8s ease-out infinite}
 .hot .tag{background:rgba(8,14,26,.88);border:1px solid var(--device);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;white-space:nowrap}
 .hot:hover .tag{background:var(--device);color:var(--ink)}
+.more{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(8,14,26,.88);border:1px solid var(--device);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;white-space:nowrap;text-decoration:none;color:var(--text)}
+.more:hover{background:var(--device);color:var(--ink)}
 @keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 .picks{display:grid;gap:14px;align-content:start}
 @media (min-width:740px){.home{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}}
@@ -134,14 +136,16 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ───── 그림 ───── */
 const IMG={};
-['body','heart','brain'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
+['body','heart','brain','chest','tumor'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
 
 /* 몸 그림 위의 자리 (그림의 가로·세로를 0~1로 본 값) */
-const PT={brain:[.5,.112],heart:[.516,.30]};
+const PT={brain:[.5,.112],heart:[.516,.30],cancer:[.45,.29]};
 const R_WRIST=[[.23,.506],[.255,.455],[.285,.40],[.31,.33],[.335,.27],[.42,.247],[.49,.258],[.516,.295]];
 const R_GROIN_H=[[.437,.52],[.47,.47],[.5,.435],[.5,.36],[.492,.262],[.516,.295]];
 const R_GROIN_B=[[.437,.52],[.47,.47],[.5,.435],[.5,.36],[.49,.258],[.485,.21],[.49,.16],[.5,.118]];
 const R_IV=[[.25,.47],[.285,.40],[.31,.33],[.335,.27],[.42,.247],[.516,.295],[.49,.258],[.485,.21],[.49,.16],[.5,.118]];
+const R_IVH=[[.25,.47],[.285,.40],[.31,.33],[.335,.27],[.42,.247],[.49,.258],[.516,.295]];
+const R_DRAW=[[.262,.44],[.2,.43],[.13,.4],[.06,.38]];
 
 /* ───── 출처 ───── */
 const SRC={
@@ -151,7 +155,29 @@ const SRC={
   an:{n:'질병관리청 국가건강정보포털, 뇌동맥류',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5963'},
   cabg:{n:'서울아산병원 건강TV, 관상동맥 우회술 시술 방법',u:'https://www.amc.seoul.kr/asan/healthtv/video/videoDetail.do?videoId=1509'},
   msd:{n:'MSD 매뉴얼 일반인용, 허혈성 뇌졸중',u:'https://www.msdmanuals.com/ko/home/%EB%87%8C-%EC%B2%99%EC%88%98-%EC%8B%A0%EA%B2%BD-%EC%9E%A5%EC%95%A0/%EB%87%8C%EC%A1%B8%EC%A4%91/%ED%97%88%ED%98%88%EC%84%B1-%EB%87%8C%EC%A1%B8%EC%A4%91'},
-  dm:{n:'데일리메디, 서울아산병원 뇌동맥류 치료 2만례 달성 (병원 발표 보도)',u:'https://dailymedi.com/news/news_view.php?wr_id=937363'}
+  dm:{n:'데일리메디, 서울아산병원 뇌동맥류 치료 2만례 달성 (병원 발표 보도)',u:'https://dailymedi.com/news/news_view.php?wr_id=937363'},
+  ca_chemo:{n:'국가암정보센터, 항암화학요법의 이해',u:'https://www.cancer.go.kr/lay1/S1T289C290/contents.do'},
+  ca_cyto:{n:'국가암정보센터, 세포독성 항암제',u:'https://www.cancer.go.kr/lay1/S1T289C846/contents.do'},
+  ca_target:{n:'국가암정보센터, 표적치료제',u:'https://www.cancer.go.kr/lay1/S1T289C847/contents.do'},
+  ca_io:{n:'국가암정보센터, 면역관문억제제',u:'https://www.cancer.go.kr/lay1/S1T289C848/contents.do'},
+  ca_immuno:{n:'국가암정보센터, 면역요법',u:'https://www.cancer.go.kr/lay1/S1T282C298/contents.do'},
+  ca_cell:{n:'국가암정보센터, 면역세포치료',u:'https://www.cancer.go.kr/lay1/S1T289C849/contents.do'},
+  ca_rt:{n:'국가암정보센터, 방사선치료의 이해',u:'https://www.cancer.go.kr/lay1/S1T292C293/contents.do'},
+  ca_rtse:{n:'국가암정보센터, 방사선치료의 부작용',u:'https://www.cancer.go.kr/lay1/S1T292C294/contents.do'},
+  kdca_rt:{n:'질병관리청 국가건강정보포털, 방사선치료',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6564'},
+  snuh_tg:{n:'서울대학교암병원, 표적치료제 안내',u:'https://cancer.snuh.org/m/board/B017/view.do?bbs_no=6834&searchWord='},
+  snuh_io:{n:'서울대학교암병원, 면역항암제 안내',u:'https://cancer.snuh.org/m/board/B017/view.do?bbs_no=6833&pageIndex=1'},
+  snuh_cart:{n:'서울대학교암병원, CAR-T 세포 치료 안내',u:'https://cancer.snuh.org/m/board/B067/view.do?bbs_no=7008&searchWord='},
+  smc_cart:{n:'삼성서울병원 림프종클리닉, CAR T-세포치료 안내',u:'http://www.samsunghospital.com/dept/main/index.do?DP_CODE=lymphoma&MENU_ID=003035'},
+  amc_cart:{n:'서울아산병원 뉴스룸, 꿈의 항암제 CAR T 치료',u:'https://news.amc.seoul.kr/news/con/detail.do?cntId=5152'},
+  mfds_kym:{n:'식품의약품안전처 의약품통합정보시스템, 킴리아주 허가사항',u:'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202102042'},
+  mohw_kym:{n:'보건복지부 보도자료, 2022년 제7차 건강보험정책심의위원회 (2022.3.31)',u:'https://www.mohw.go.kr/board.es?act=view&bid=0027&cg_code=&list_no=370895&mid=a10503010100&tag='},
+  mohw_key:{n:'보건복지부 보도자료, 2022년 제5차 건강보험정책심의위원회 (2022.2.25)',u:'https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=370391&mid=a10503010100&nPage=150&tag='},
+  mohw_tag:{n:'보건복지부 보도자료, 2023년 제28차 건강보험정책심의위원회 (2023.12.20)',u:'https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1479419&mid=a10503000000'},
+  hira_imrt:{n:'건강보험심사평가원, 세기변조 방사선치료(IMRT)의 급여기준 (고시 제2019-315호)',u:'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20191227&sno=3&mtgMtrRegSno=0023'},
+  hira_proton:{n:'건강보험심사평가원, 양성자치료의 급여기준 (2024.1.1 시행)',u:'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20231229&sno=6&mtgMtrRegSno=0033'},
+  ncc_proton:{n:'국립암센터 양성자치료센터, 양성자치료 원리',u:'https://www.ncc.re.kr/main.ncc?uri=proton_therapy01'},
+  ncc_pfaq:{n:'국립암센터 양성자치료센터, 자주 묻는 질문',u:'https://www.ncc.re.kr/main.ncc?uri=proton_faq'}
 };
 
 const RANGE_HEART=`
@@ -177,6 +203,9 @@ const RANGE_NOTE='흔히 쓰는 기준입니다. 질병코드 범위는 상품�
 const HEART_ZOOM={camX:.516,camY:.30,camV:.17};
 const BRAIN_ZOOM={camX:.5,camY:.112,camV:.17};
 const H_SPOT=[.60,.585], B_SPOT=[.455,.55];
+const CANCER_ZOOM={camX:.45,camY:.29,camV:.17};
+const TUM_ORG={org:1,spot:1,orgX:.5,orgY:.5,orgV:1};
+const CHEST_ZOOM={camX:.5,camY:.3,camV:.2};
 
 const SEQ=[
 {id:'heart-disease',organ:'heart',kind:'d',title:'협심증과 심근경색',sub:'혈관이 좁아지는 병과 막히는 병',chips:['진단비 범위 함께 보기'],
@@ -274,11 +303,123 @@ const SEQ=[
   {cap:'다른 방법도 있습니다. 머리뼈를 열고 꽈리의 목을 클립으로 집는 수술, 클립결찰술입니다.',cut:true,from:{coil:0},to:{clip:1},dur:2800,labels:[{t:'클립',x:.86,y:.6,tx:.78,ty:.45}]}
  ],
  facts:[['코일색전술','머리뼈를 열지 않습니다. 몸에 부담이 덜하고 입원 기간이 짧아 고령에서도 할 수 있습니다.'],['코일의 단점','수술보다 재발률이 높습니다. 오랜 기간 추적검사와 항혈소판제 복용이 필요할 수 있습니다.'],['클립결찰술','머리뼈를 여는 수술이라 부담이 더 크지만, 성공하면 재발률이 낮습니다.'],['터지기 전 치료','터지지 않은 뇌동맥류는 수술 뒤 특별한 합병증이 없는 것이 일반적입니다.'],['참고 성적','서울아산병원 2016~2025년, 터지지 않은 뇌동맥류. 주요 합병증 또는 사망·중증 후유장애가 코일색전술 1.7%, 클립결찰술 3.5%. 한 병원의 성적입니다.']],
- cover:['뇌혈관 수술·치료비','질병수술비, 1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','터지지 않은 뇌동맥류 진단(I67.1)은 뇌혈관질환 진단비의 범위입니다.'],src:['an','dm']}
+ cover:['뇌혈관 수술·치료비','질병수술비, 1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','터지지 않은 뇌동맥류 진단(I67.1)은 뇌혈관질환 진단비의 범위입니다.'],src:['an','dm']},
+
+/* ───── 항암: 약으로 하는 치료 ───── */
+{id:'chemo-cyto',organ:'cancer',g:'drug',kind:'t',tag:'약물',title:'항암약물치료',sub:'빨리 분열하는 세포를 가리지 않고 공격합니다',chips:['세포독성 항암제','주사 또는 먹는 약','2~4주 간격으로 반복'],
+ scene:'cell',cellMode:'cyto',pt:[.45,.29],tissue:'암 조직',spot:[.5,.5],spotR:.2,spotLabel:'암세포',route:R_IVH,routeFrom:'정맥 주사',
+ fx:[{p:[.5,.06],t:'탈모',s:1},{p:[.5,.165],t:'입안·위장 점막',s:-1},{p:[.5,.4],t:'구역·구토',s:1},{p:[.44,.52],t:'백혈구 감소',s:-1}],
+ steps:[
+  {cap:'항암제는 정맥 주사로 맞거나 알약으로 먹습니다.',from:{camX:.42,camY:.33,camV:.5,route:0},to:{route:1},dur:2600},
+  {cap:'약은 피를 타고 온몸으로 퍼집니다.',to:{spread:1,camX:.5,camY:.37,camV:.66},dur:3200},
+  {cap:'암 조직으로 들어가 봅니다. 가운데 분홍빛 덩어리가 암세포이고, 둘레의 푸른 세포가 정상 세포입니다.',to:TUM_ORG,dur:2200},
+  {cap:'암세포는 멈추지 않고 빠르게 분열해 수가 늘어납니다.',from:{grow:0},to:{view:1,grow:1},dur:3400,labels:[{t:'암세포',at:['c',0,0],o:[.16,-.4]}]},
+  {cap:'세포독성 항암제는 빠르게 분열하는 세포를 공격합니다. DNA 합성과 세포 분열을 방해해 암세포를 죽입니다.',to:{cdrug:1},dur:3600,labels:[{t:'하늘색 점: 항암제',x:.34,y:.08}]},
+  {cap:'암세포가 죽으면서 덩어리가 줄어듭니다.',to:{kill:.76},dur:3200},
+  {cap:'그런데 정상 세포 중에도 빨리 분열하는 세포가 있습니다. 피를 만드는 골수, 입과 위장관의 점막, 머리카락 세포입니다. 항암제는 이 세포들에도 영향을 줍니다.',to:{hurt:1},dur:2600,labels:[{t:'빨리 분열하는 정상 세포',x:.4,y:.07,tx:.26,ty:.2}]},
+  {cap:'그래서 탈모, 구역·구토, 백혈구 감소 같은 부작용이 생깁니다. 백혈구는 대개 치료 시작 1주 뒤부터 줄어 2주째에 가장 낮아집니다.',cut:true,route:null,from:{view:0,org:0,spot:0,route:0,spread:0,camX:.5,camY:.3,camV:.62},to:{fx:1},dur:2600},
+  {cap:'한 번으로 끝나지 않습니다. 한 번에 대개 1~5일 치료하고, 이것을 2~4주 간격으로 되풀이합니다.',to:{big:1,fx:0},big:{t:'2~4주 간격',s:'쉬었다가 다시 반복',arc:1}}
+ ],
+ facts:[['작용','빠르게 증식하는 세포의 DNA 합성과 분열을 방해합니다. 암세포뿐 아니라 빨리 분열하는 정상 세포도 영향을 받습니다.'],['맞는 방법','정맥 주사 또는 알약·캡슐'],['치료 주기','한 번에 대개 1~5일, 이것을 2~4주 간격으로 반복합니다.'],['횟수','보조요법이면 대개 4~8회. 치료 목적과 암의 종류에 따라 다릅니다.'],['탈모','대개 치료 1~2주 뒤부터 빠지기 시작해 2개월째에 가장 심합니다. 일시적이며, 치료가 끝나고 6~12개월이 지나면 회복되기 시작합니다.'],['백혈구 감소','대부분의 항암제가 피를 만드는 골수의 기능을 떨어뜨립니다. 백혈구는 대개 치료 시작 1주 뒤부터 줄어 2주째에 가장 낮아집니다.'],['구역·구토','항암제가 뇌의 중추신경계와 위장관 점막에 작용해 생깁니다.']],
+ cover:['항암약물치료비','지급 횟수(최초 1회, 연 1회 등)와 먹는 항암제·호르몬제를 보장하는지는 약관마다 다릅니다.'],src:['ca_chemo','ca_cyto']},
+
+{id:'chemo-target',organ:'cancer',g:'drug',kind:'t',tag:'약물',title:'표적항암약물치료',sub:'암세포에 있는 표적만 골라 공격합니다',chips:['치료 전 표적 검사','먹는 약 또는 주사'],
+ scene:'cell',cellMode:'target',pt:[.45,.29],tissue:'암 조직',spot:[.5,.5],spotR:.2,spotLabel:'검사할 암 조직',
+ fx:[{p:[.63,.31],t:'피부 발진',s:1},{p:[.5,.42],t:'구역·설사',s:-1}],
+ steps:[
+  {cap:'표적항암제는 검사부터 합니다. 암세포에 약이 겨냥할 표적이 있는지 먼저 확인합니다.',from:{camX:.5,camY:.3,camV:.5},to:CANCER_ZOOM,dur:2600},
+  {cap:'암 조직입니다. 암세포에 특정 유전자 변형이나 단백질이 있는지 검사합니다.',to:TUM_ORG,dur:2200},
+  {cap:'표적은 암이 생기고 자라는 데 핵심 역할을 하는 특정 유전자나 단백질입니다. 그림에서는 암세포 겉의 노란 돌기로 표시했습니다.',to:{view:1,mark:1},dur:2800,labels:[{t:'표적',at:['c',.128,-.275],o:[.16,-.1],c:'#EDC05A'}]},
+  {cap:'표적항암제는 이 표적에 맞춰 만든 약입니다. 표적에 달라붙어 암세포가 자라는 데 쓰는 신호를 막습니다.',to:{cdrug:1},dur:3800,labels:[{t:'하늘색 고리: 표적항암제',x:.38,y:.08}]},
+  {cap:'표적이 없는 세포에는 달라붙지 않고 지나갑니다.',dur:1400},
+  {cap:'표적에 약이 붙은 암세포는 더 자라지 못하고 줄어듭니다.',to:{kill:.8},dur:3200},
+  {cap:'다만 표적이 정상 조직에도 있을 수 있습니다. EGFR이라는 표적은 피부와 위장관에도 있어서, 이 표적을 겨냥한 약을 쓰면 피부 발진과 구역, 설사가 흔합니다.',cut:true,route:null,from:{view:0,org:0,spot:0,camX:.5,camY:.3,camV:.62},to:{fx:1},dur:2600},
+  {cap:'같은 암이라도 표적이 있는 환자에게만 효과가 있습니다. 약이 듣지 않는 내성이 생겨 효과가 줄 수도 있습니다.',to:{big:1,fx:0},big:{t:'표적 검사',s:'표적이 있어야 효과가 있습니다',arc:0}}
+ ],
+ facts:[['작용','암이 생기는 데 핵심 역할을 하는 특정 유전자, 단백질, 신호전달경로를 겨냥해 암세포를 없앱니다.'],['치료 전 검사','같은 종류의 암이라도 표적이 나타나는 환자에게만 효과가 있습니다. 그래서 암세포의 돌연변이를 찾는 검사로 약을 쓸 수 있는지 먼저 확인합니다.'],['맞는 방법','키나아제 억제제는 먹는 약, 단클론항체는 정맥 주사나 피하 주사'],['부작용','표적이 정상 조직에도 있으면 생깁니다. EGFR을 겨냥한 항체는 피부 발진, 구역, 설사가 흔합니다. 피부 발진은 보통 한 달 이내에 나타납니다.'],['한계','약에 대한 내성이 생겨 효과가 줄 수 있습니다.'],['건강보험','표적치료제 종류에 따라 보험 적용이 안 되는 경우가 있고, 그때는 비용이 상당히 많이 듭니다.'],['비용 예','2023년 12월 보건복지부 발표. 비소세포폐암 표적항암제에 건강보험이 적용되면서 환자 1인당 연간 투약비용이 약 6,800만 원에서 약 340만 원(본인부담 5%)으로 줄어든다고 밝혔습니다. 건강보험이 안 될 때의 부담을 보여 주는 예입니다.']],
+ cover:['표적항암약물허가치료비','담보 이름의 허가는 식약처 허가를 뜻합니다. 허가받은 약을 허가된 범위 안에서 썼는지에 따라 지급이 갈릴 수 있으니 약관을 확인하세요.','어떤 약이 표적항암제에 들어가는지는 약관의 약물 분류표를 봐야 합니다.'],src:['ca_target','snuh_tg','mohw_tag']},
+
+{id:'chemo-immuno',organ:'cancer',g:'drug',kind:'t',tag:'약물',title:'면역항암약물치료',sub:'내 면역세포가 암을 다시 공격하게 합니다',chips:['면역관문억제제','면역세포의 브레이크를 푸는 약'],
+ scene:'cell',cellMode:'immuno',pt:[.45,.29],tissue:'암 조직',spot:[.5,.5],spotR:.2,spotLabel:'암세포',
+ fx:[{p:[.5,.2],t:'갑상선염',s:-1},{p:[.44,.29],t:'폐렴',s:-1},{p:[.46,.375],t:'간염',s:-1},{p:[.68,.33],t:'피부염',s:1},{p:[.52,.45],t:'장염',s:1}],
+ steps:[
+  {cap:'면역항암제는 암세포를 직접 공격하는 약이 아닙니다. 내 몸의 면역세포가 암세포를 공격하도록 돕습니다.',from:{camX:.5,camY:.3,camV:.5},to:CANCER_ZOOM,dur:2600},
+  {cap:'암 조직으로 들어가 봅니다.',to:TUM_ORG,dur:2000},
+  {cap:'면역세포인 T세포가 혈관에서 나와 암세포로 다가갑니다.',to:{view:1,tc:1},dur:3400,labels:[{t:'T세포',at:['c',-.51,.063],o:[0,-.15]}]},
+  {cap:'그런데 암세포는 T세포에 브레이크를 겁니다. 암세포의 PD-L1이 T세포의 PD-1과 결합하면 T세포는 기능을 잃습니다.',to:{brake:1},dur:2600,labels:[{t:'브레이크 신호',at:['c',-.416,.063],o:[.02,.2],c:'#F2646A'}]},
+  {cap:'면역관문억제제가 이 결합을 가로막아 브레이크를 풉니다.',to:{block:1},dur:2800,labels:[{t:'면역항암제',at:['c',-.43,.063],o:[.02,.2]}]},
+  {cap:'브레이크가 풀린 T세포가 암세포를 공격합니다.',to:{kill:.85},dur:3600},
+  {cap:'부작용도 같은 원리입니다. 활발해진 면역 체계가 정상 세포를 공격해 장기에 염증을 일으킬 수 있습니다. 가장 흔한 것은 피부염입니다.',cut:true,route:null,from:{view:0,org:0,spot:0,camX:.5,camY:.3,camV:.62},to:{fx:1},dur:3000},
+  {cap:'모든 환자에게 쓰는 약은 아닙니다. 암의 종류와 병기, PD-L1 같은 단백질이 얼마나 나오는지 등을 보고 정합니다.',to:{big:1,fx:0},big:{t:'PD-L1 검사',s:'쓸지 정하는 기준 가운데 하나',arc:0}}
+ ],
+ facts:[['작용','면역관문 때문에 걸린 면역세포의 브레이크를 풀어, 면역세포가 암세포를 공격하게 합니다.'],['브레이크','암세포의 PD-L1과 T세포의 PD-1이 결합하면 T세포가 기능을 잃습니다.'],['쓸지 정하는 기준','암의 종류, 병기, 전신 상태, PD-L1 같은 면역억제 단백질의 발현 여부'],['부작용','면역매개 이상반응. 피부염, 장염, 폐렴, 간염, 신장염, 뇌염, 갑상선염 등이 있고 피부염이 가장 흔합니다.'],['주의','부작용이 소화기, 호흡기, 순환기, 내분비, 신경계 등 모든 장기에서 생길 수 있어 치료 기간 내내 살펴야 합니다.'],['비용 예','2022년 2월 보건복지부 발표. 면역항암제 키트루다의 건강보험 적용 범위가 넓어지면서, 비급여로 연간 약 1억 원이 들던 치료비용이 약 350만 원 수준으로 줄어든다고 밝혔습니다. 급여 기준에 들지 않으면 부담이 크다는 뜻입니다.']],
+ cover:['면역항암약물치료비','표적항암약물허가치료비가 면역항암제까지 보장하는지는 상품마다 다릅니다. 약관의 약물 분류표를 확인하세요.'],src:['ca_immuno','ca_io','snuh_io','mohw_key']},
+
+{id:'chemo-cart',organ:'cancer',g:'drug',kind:'t',tag:'세포치료',title:'CAR-T 항암약물치료',sub:'내 면역세포를 꺼내 고쳐서 다시 넣습니다',chips:['환자 한 사람을 위한 약','한 번 투여','주입 뒤 2~3주 입원'],
+ scene:'cell',cellMode:'cart',pt:null,tissue:'암세포가 있는 곳',
+ fx:[{p:[.5,.11],t:'신경계 독성',s:1},{p:[.5,.34],t:'전신 염증 반응',s:-1}],
+ steps:[
+  {cap:'환자의 피에서 백혈구를 걸러 모읍니다. 백혈구 성분채집술이라고 하며, 한 번에 2~4시간이 걸립니다.',route:R_DRAW,routeFrom:'팔 정맥',from:{camX:.3,camY:.36,camV:.46,route:0},to:{route:1},dur:2800,labels:[{t:'백혈구 채집',at:['b',.06,.38],o:[.14,-.14]}]},
+  {cap:'모은 백혈구에서 T세포를 골라냅니다.',cut:true,from:{view:1,lab:1,labN:0,route:0},labels:[{t:'환자의 T세포',x:.5,y:.2}]},
+  {cap:'유전자 재조합 기술로, 암세포를 알아보는 수용체의 설계도를 T세포에 넣습니다.',to:{gene:1},dur:3400,labels:[{t:'수용체 설계도',x:.3,y:.2}]},
+  {cap:'T세포 겉에 암세포를 찾아내는 수용체가 돋아납니다. 이것이 CAR-T 세포입니다.',to:{car:1},dur:2800,labels:[{t:'새로 생긴 수용체 (CAR)',x:.5,y:.2}]},
+  {cap:'그 수를 크게 늘립니다. 환자 한 사람만을 위해 만드는 약이라 완성까지 몇 주에서 두 달쯤 걸립니다.',to:{labN:1},dur:3800},
+  {cap:'완성된 CAR-T 세포를 정맥으로 다시 넣습니다. 한 번만 투여합니다.',cut:true,route:R_IVH,routeFrom:'정맥 투여',from:{view:0,lab:0,route:0,camX:.42,camY:.33,camV:.5},to:{route:1,spread:1},dur:3400},
+  {cap:'몸 안에서 CAR-T 세포가 암세포를 찾아 달라붙습니다.',from:{mark:1,car:1},to:{view:1,tc:1},dur:3600,labels:[{t:'CAR-T 세포',at:['c',-.465,.063],o:[0,-.16]}]},
+  {cap:'달라붙은 암세포를 파괴합니다. CAR-T 세포는 몸 안에서 수가 늘어나며 계속 암세포를 찾습니다.',to:{kill:1,tcn:1},dur:4400},
+  {cap:'이때 온몸에 염증 반응이 일어나는 사이토카인 방출 증후군이 환자의 50~70%에서 생깁니다. 신경계 독성도 생길 수 있어, 주입 뒤 2~3주 입원해 살핍니다.',cut:true,route:null,from:{view:0,spread:0,route:0,camX:.5,camY:.3,camV:.62},to:{fx:1},dur:2800}
+ ],
+ facts:[['방법','환자의 백혈구를 채집해 T세포를 분리하고, 유전자 재조합 기술로 암세포를 알아보고 공격하는 CAR-T 세포로 만들어 다시 주입합니다.'],['채집','백혈구 성분채집술. 약 2박 3일 입원하고 한 번에 2~4시간, 충분히 모일 때까지 반복합니다.'],['제조 기간','킴리아 허가사항에는 제조와 출하에 보통 3~4주로 적혀 있습니다. 병원 안내로는 채집부터 생산까지 1~2달(삼성서울병원), 4~8주(서울아산병원)입니다. 완성될 때까지 가교치료를 할 수 있습니다.'],['투여','정맥으로 한 번. 주입은 약 30분 내외입니다. 주입 전에 림프구를 줄이는 항암제를 쓸 수 있습니다.'],['주입 뒤','부작용이 생기는지 보기 위해 2~3주 입원 치료 뒤 퇴원합니다.'],['사이토카인 방출 증후군','환자의 50~70%에서 생기는 흔한 부작용. 대부분 투약 뒤 1~10일 사이에 나타납니다.'],['신경계 독성','대부분 주입 뒤 1~10일 안에 나타나지만 8주 안에도 생길 수 있습니다.'],['대상 (킴리아 허가)','25세 이하의 B세포 급성 림프성 백혈병, 성인의 미만성 거대 B세포 림프종과 소포성 림프종 가운데 재발했거나 치료가 듣지 않는 경우입니다. 자세한 조건은 허가사항을 따릅니다.'],['약값','킴리아 1회 상한금액 360,039,359원. 2022년 4월부터 건강보험이 적용되어 환자 부담이 최대 598만 원으로 줄었습니다. 2022년 3월 보건복지부 발표 기준이며 환자당 평생 1회 인정입니다.']],
+ cover:['CAR-T(카티) 항암약물치료비','건강보험 급여 기준에 들지 않으면 비용이 매우 큰 치료입니다. 보장 금액과 지급 조건을 약관에서 확인하세요.'],src:['ca_cell','snuh_cart','smc_cart','amc_cart','mfds_kym','mohw_kym']},
+
+/* ───── 항암: 방사선으로 하는 치료 ───── */
+{id:'rad-basic',organ:'cancer',g:'rad',kind:'t',tag:'방사선',title:'항암방사선치료',sub:'몸을 통과하는 방사선을 여러 방향에서 쏩니다',chips:['통증 없음','주 5회, 2~8주','보통 입원 없이'],
+ scene:'beam',pt:[.45,.3],
+ steps:[
+  {cap:'방사선치료는 고에너지 방사선을 암이 있는 자리에 쏘는 치료입니다. 치료 중에는 통증이 없습니다.',from:{camX:.5,camY:.3,camV:.5},to:CHEST_ZOOM,dur:2600},
+  {cap:'가슴을 가로로 자른 단면입니다. 위쪽이 가슴 앞, 아래쪽이 등입니다. 한쪽 폐에 암이 있습니다.',from:{tum:0},to:{view:1,tum:1},dur:2600,labels:[{t:'암',at:['u',.375,.62],o:[-.2,-.16],c:'#F3A3C4'},{t:'심장',at:['u',.54,.42],o:[.3,-.14]},{t:'척수',at:['u',.5,.685],o:[.3,.1]}]},
+  {cap:'X선은 몸을 통과합니다. 암에 닿기 전의 정상 조직에도, 암을 지난 뒤의 정상 조직에도 방사선이 흡수됩니다.',to:{bm:1},dur:3200,labels:[{t:'암을 지나서도 계속 나아감',at:['u',.72,.62],o:[.04,.18]}]},
+  {cap:'그래서 여러 방향에서 나누어 쏩니다. 방사선이 겹치는 암에 가장 많이 모이고, 정상 조직이 받는 양은 나뉩니다.',to:{nb:4},dur:3400},
+  {cap:'방사선은 암세포의 DNA를 손상시켜, 암세포가 늘어나거나 살아남지 못하게 합니다.',to:{shr:.25},dur:2600},
+  {cap:'한 번에 끝내지 않고 여러 번에 나누어 치료합니다. 일반적으로 주 5회, 2~8주에 걸쳐 받습니다.',to:{big:1,shr:.6},big:{t:'주 5회',s:'2~8주에 걸쳐',arc:1}},
+  {cap:'부작용은 대부분 방사선을 받은 부위에만 생깁니다. 피부 변화는 보통 치료를 시작하고 2주쯤 지나 나타납니다.',to:{big:0},dur:1200,labels:[{t:'방사선을 받은 부위',at:['u',.375,.62],o:[.02,-.3]}]}
+ ],
+ facts:[['원리','고에너지 방사선으로 암세포의 DNA를 손상시켜 증식과 생존을 막습니다.'],['준비','방사선치료 전용 CT를 찍어 계획을 세웁니다. 필요하면 피부에 치료 위치를 표시합니다. 치료를 권유받고 첫 치료까지 보통 1~2주가 걸립니다.'],['한 번에 걸리는 시간','1회 치료 시간은 몇 분 이내입니다.'],['일정','일반적으로 주 5회, 2~8주'],['통증과 입원','치료할 때 통증이 없고, 보통 입원이 필요하지 않습니다.'],['부작용','대부분 치료받는 부위에 한정됩니다. 피부 변화는 치료 시작 약 2주 뒤에 나타납니다. 피로감은 치료가 끝난 뒤에도 몇 주에서 몇 달 이어질 수 있습니다.']],
+ cover:['항암방사선치료비','지급 횟수(최초 1회, 연 1회 등)는 약관마다 다릅니다.'],src:['ca_rt','ca_rtse','kdca_rt']},
+
+{id:'rad-imrt',organ:'cancer',g:'rad',kind:'t',tag:'방사선',title:'항암세기조절방사선치료',sub:'방사선 세기를 조절해 암의 모양에 맞춥니다',chips:['IMRT','더 정밀한 방사선치료'],
+ scene:'beam',imrt:true,pt:[.45,.3],
+ steps:[
+  {cap:'세기조절 방사선치료는 방사선치료를 더 정밀하게 만든 방법입니다.',from:{camX:.5,camY:.3,camV:.5},to:CHEST_ZOOM,dur:2600},
+  {cap:'암 가까이에 척수가 있는 경우를 예로 봅니다. 척수 같은 정상 조직은 방사선을 되도록 적게 받아야 합니다.',from:{tum:0},to:{view:1,tum:1,oar:1},dur:2600,labels:[{t:'암',at:['u',.375,.62],o:[-.2,-.16],c:'#F3A3C4'},{t:'척수',at:['u',.5,.685],o:[.3,.1],c:'#EDC05A'}]},
+  {cap:'방사선의 세기가 고르면, 방사선이 많이 모이는 범위를 암의 굴곡에 꼭 맞추기 어렵습니다. 옆에 있는 척수가 그 범위에 걸칩니다.',to:{bm:1,nb:4,zone:1},dur:3600,labels:[{t:'방사선이 많이 모이는 범위',at:['u',.375,.5],o:[.02,-.14]}]},
+  {cap:'세기조절은 방사선이 닿는 범위를 잘게 나누어 조각마다 양을 다르게 줍니다.',to:{mod:1},dur:3400},
+  {cap:'이것을 여러 방향에서 쏘면 방사선이 모이는 범위가 암의 모양을 따라갑니다. 척수는 범위 밖으로 빠집니다.',to:{nb:7},dur:3400,labels:[{t:'암의 모양을 따라감',at:['u',.375,.54],o:[.02,-.16]}]},
+  {cap:'암에는 많은 방사선을 주면서 주변 정상 조직의 부작용은 줄입니다. 예를 들어 머리와 목의 암에서는 침샘을 피해 입마름을 줄일 수 있습니다.',to:{shr:.4},dur:2600}
+ ],
+ facts:[['방법','다엽 콜리메이터라는 차폐 장치를 컴퓨터로 조절해, 방사선이 닿는 범위를 수백 개의 조각으로 나누고 조각마다 따로 양을 줍니다.'],['일반 방사선과의 차이','기존의 3차원 입체조형 방사선치료보다 더 정밀하고, 정상 조직에 나타나는 부작용을 줄일 수 있습니다.'],['쓰는 암','뇌종양, 자궁경부암, 간암, 폐암, 유방암 등 거의 모든 암에 쓰이고 있습니다.'],['예','머리와 목의 암에서는 침샘이 받는 방사선을 줄여 입마름을 줄입니다. 전립선암에서는 직장과 방광의 합병증을 줄입니다.'],['건강보험','심사평가원 급여 기준(2020년 1월 시행)의 급여 대상은 고형종양, 방사선 치료 부위 재발암 등입니다.']],
+ cover:['항암세기조절방사선치료비','일반 항암방사선치료비와 따로 있는 담보입니다. 지급 조건과 횟수를 약관에서 확인하세요.'],src:['ca_rt','kdca_rt','hira_imrt']},
+
+{id:'rad-proton',organ:'cancer',g:'rad',kind:'t',tag:'방사선',title:'항암양성자방사선치료',sub:'암에서 에너지를 내놓고 사라집니다',chips:['브래그 피크','암에 따라 급여 또는 비급여'],
+ scene:'beam',pt:[.45,.3],
+ steps:[
+  {cap:'양성자치료는 X선 대신 양성자를 쏘는 방사선치료입니다. 받는 과정은 일반 X선 치료와 비슷합니다.',from:{camX:.5,camY:.3,camV:.5},to:CHEST_ZOOM,dur:2600},
+  {cap:'먼저 X선입니다. 몸을 통과하면서 암뿐 아니라 지나는 길의 정상 조직에도 영향을 줍니다.',from:{graph:1},to:{view:1,bm:1},dur:3400,labels:[{t:'암',at:['u',.375,.62],o:[-.16,-.18],c:'#F3A3C4'}]},
+  {cap:'아래는 몸속 깊이에 따른 방사선량을 단순하게 그린 것입니다. X선은 암에 닿기 전에도, 암을 지나서도 에너지가 흡수됩니다.',to:{gx:1},dur:3000,labels:[{t:'암을 지나서도 이어짐',at:['g',.76,.44],o:[.02,-.13],c:'#EDC05A'}]},
+  {cap:'양성자는 다릅니다. 암에 닿기 전에는 에너지를 조금만 내다가, 멈추기 직전에 대부분의 에너지를 내놓습니다. 이 지점이 브래그 피크입니다.',to:{prot:1,gp:1},dur:3800,labels:[{t:'브래그 피크',at:['g',.375,1],o:[-.04,-.13]}]},
+  {cap:'그 직후 급격히 사라집니다. 암 뒤쪽의 정상 조직에는 방사선이 거의 가지 않습니다.',dur:1400,labels:[{t:'여기부터는 거의 없음',at:['u',.72,.62],o:[.04,-.18]}]},
+  {cap:'소아암, 그리고 성인의 간암, 두경부암, 초기 폐암, 식도암, 전립선암 등에서 씁니다. 한 번에 보통 20~40분이 걸리고 통증은 없습니다.',dur:1400},
+  {cap:'국내에서는 국립암센터와 삼성서울병원 두 곳이 오랫동안 치료해 왔습니다. 건강보험은 정해진 암에만 적용되고 그 밖에는 비급여입니다.',to:{big:1},big:{t:'급여 또는 비급여',s:'암의 종류에 따라 갈립니다',arc:0}}
+ ],
+ facts:[['원리','양성자는 몸속에서 멈추기 직전에 대부분의 에너지를 내놓고 사라집니다. 에너지가 몰리는 지점이 브래그 피크입니다.'],['X선과의 차이','X선은 몸을 통과하며 정상 조직에도 손상을 주지만, 양성자는 목표 지점에서 에너지를 쏟고 그 직후 급격히 사라집니다.'],['한 번에 걸리는 시간','보통 20~40분. 실제로 양성자를 쬐는 시간은 1분가량이고 통증이나 느낌이 없습니다. 전체 기간은 종양에 따라 며칠에서 5~7주 이상입니다.'],['쓰는 암','소아암, 성인의 간암, 두경부암, 초기 폐암, 식도암, 전립선암 등'],['치료 기관','국립암센터와 삼성서울병원. 다른 대형 병원들도 도입을 추진하고 있습니다.'],['건강보험 급여 대상','18세 이하 소아종양, 방사선 치료 부위 재발암, 뇌·뇌기저부·척추 종양, 두경부암, 흉부암(폐, 식도, 종격동 등. 유방 제외), 복부암(간, 담도, 췌장, 후복막 등). 이 기준 밖은 비급여입니다. 심사평가원 기준, 2024년 1월 시행.']],
+ cover:['항암양성자방사선치료비','급여 대상이 아닌 암에서는 비급여로 치료받게 됩니다. 보장 금액과 지급 조건을 약관에서 확인하세요.'],src:['ca_rt','ncc_proton','ncc_pfaq','hira_proton']}
 ];
 const ORG={
   heart:{name:'심장',img:'heart',lead:'심장 근육에 피를 보내는 관상동맥이 좁아지거나 막히는 병과 그 치료입니다.'},
-  brain:{name:'뇌',img:'brain',lead:'뇌혈관이 막히거나 터지는 병과 그 치료입니다.'}
+  brain:{name:'뇌',img:'brain',lead:'뇌혈관이 막히거나 터지는 병과 그 치료입니다.'},
+  cancer:{name:'항암치료',img:'tumor',alt:'암세포 덩어리와 둘레의 정상 세포를 그린 그림',lead:'암을 치료하는 약과 방사선이 몸 안에서 어떻게 작용하는지 봅니다.',
+    groups:[['약으로 하는 치료 · 항암약물치료비',s=>s.g==='drug'],['방사선으로 하는 치료 · 항암방사선치료비',s=>s.g==='rad']],
+    note:'어떤 치료를 쓸지는 암의 종류와 병기, 환자 상태를 보고 의사가 정합니다. 여러 치료를 함께 쓰기도 합니다.'}
 };
 const byId=Object.fromEntries(SEQ.map(s=>[s.id,s]));
 const METHODS=['주사','혈관 속 시술','몸을 여는 수술'];
@@ -287,35 +428,38 @@ const METHODS=['주사','혈관 속 시술','몸을 여는 수술'];
 function listFor(o){return SEQ.filter(s=>s.organ===o);}
 function vHome(){
   const fy=y=>(y*142.22).toFixed(1);
+  const small=s=>s.tag||(s.kind==='d'?'병이 생기는 과정':'치료 과정');
   return `
-  <header><p class="eyebrow">뇌·심장 편</p>
-    <h1>뇌와 심장의 병, 치료 과정을 눈으로 봅니다</h1>
-    <p class="lead">몸에서 보고 싶은 곳을 누르세요.</p></header>
+  <header><p class="eyebrow">뇌 · 심장 · 항암 편</p>
+    <h1>병과 치료 과정을 눈으로 봅니다</h1>
+    <p class="lead">몸에서 보고 싶은 곳을 누르거나 아래 목록에서 고르세요.</p></header>
   <div class="home">
     <div class="figure">
       <img src="body.webp" alt="뇌와 심장, 온몸의 동맥이 비쳐 보이는 인체 모형">
       <a class="hot" href="#brain" style="left:${PT.brain[0]*100}%;top:${fy(PT.brain[1])}%"><span class="dot"></span><span class="tag">뇌 보기</span></a>
       <a class="hot" href="#heart" style="left:${PT.heart[0]*100}%;top:${fy(PT.heart[1])}%"><span class="dot"></span><span class="tag">심장 보기</span></a>
+      <a class="more" href="#cancer">항암치료 보기 ›</a>
     </div>
     <div class="picks">
-      ${['brain','heart'].map(o=>`
+      ${['brain','heart','cancer'].map(o=>`
       <section class="card"><h2><a href="#${o}">${ORG[o].name}</a></h2>
-        <ul class="list">${listFor(o).map(s=>`<li><a href="#${s.id}"><span>${esc(s.title)}</span><small>${s.kind==='d'?'병이 생기는 과정':'치료 과정'} <span class="arrow">›</span></small></a></li>`).join('')}</ul>
+        <ul class="list">${listFor(o).map(s=>`<li><a href="#${s.id}"><span>${esc(s.title)}</span><small>${small(s)} <span class="arrow">›</span></small></a></li>`).join('')}</ul>
       </section>`).join('')}
     </div>
   </div>${foot()}`;
 }
 function vOrgan(o){
-  const g=ORG[o], ds=listFor(o).filter(s=>s.kind==='d'), ts=listFor(o).filter(s=>s.kind==='t');
+  const g=ORG[o], all=listFor(o);
+  const groups=g.groups||[['병이 생기는 과정 · 진단비',s=>s.kind==='d'],['치료 과정 · 수술비와 치료비',s=>s.kind==='t']];
   const item=s=>`<a class="item" href="#${s.id}"><b>${esc(s.title)}</b><span>${esc(s.sub)}</span>
     <div class="chips">${s.chips.map(c=>`<i class="chip" style="font-style:normal">${esc(c)}</i>`).join('')}</div><em class="go" style="font-style:normal">보기</em></a>`;
   return `
   <a class="back" href="#home">‹ 몸 전체로</a>
-  <div class="organ"><img src="${g.img}.webp" alt="${g.name} 모형">
+  <div class="organ"><img src="${g.img}.webp" alt="${g.alt||g.name+' 모형'}">
     <div><h1>${g.name}</h1><p class="lead">${g.lead}</p></div></div>
-  <section class="group"><p>병이 생기는 과정 · 진단비</p><div class="items">${ds.map(item).join('')}</div></section>
-  <section class="group"><p>치료 과정 · 수술비와 치료비</p><div class="items">${ts.map(item).join('')}</div></section>
+  ${groups.map(([t,f])=>{const l=all.filter(f);return l.length?`<section class="group"><p>${t}</p><div class="items">${l.map(item).join('')}</div></section>`:'';}).join('')}
   ${o==='brain'?'<p class="alert"><b>뇌졸중이 의심되면 바로 119.</b> 혈전을 녹이거나 꺼내는 치료는 정해진 시간 안에만 할 수 있습니다.</p>':''}
+  ${g.note?`<p class="fine" style="margin-top:20px">${g.note}</p>`:''}
   ${foot()}`;
 }
 function vPlayer(s){
@@ -368,34 +512,53 @@ const COIL=(()=>{const o=[];for(let i=0;i<520;i++){const a=i*.115;let x=Math.cos
 /* ───── 장면 값 ───── */
 const DEF={view:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
   p:0,open:1,clot:0,xc:.56,isch:0,wire:0,cath:-.12,balloon:0,balloonOn:0,balX:-.3,stent:0,stentOn:0,stX:-.3,
-  drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0};
+  drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0,
+  spread:0,fx:0,grow:1,mark:0,cdrug:0,kill:0,hurt:0,tc:0,tcn:0,brake:0,block:0,car:0,lab:0,labN:0,gene:0,
+  tum:1,shr:0,bm:0,nb:1,mod:0,prot:0,graph:0,gx:0,gp:0,zone:0,oar:0};
 const P={seq:null,k:0,t:0,auto:false,done:false,S:{},raf:0,last:0,cells:[],drugs:[],gph:0};
 
+/* 약이 피를 타고 퍼지는 길 (심장에서 머리, 두 팔, 두 다리로) */
+const SPREAD=[
+  [[.516,.295],[.49,.258],[.485,.21],[.49,.16],[.5,.118]],
+  [[.516,.295],[.49,.258],[.42,.247],[.335,.27],[.31,.33],[.285,.40],[.255,.455],[.23,.506]],
+  [[.516,.295],[.51,.258],[.58,.247],[.665,.27],[.69,.33],[.715,.40],[.745,.455],[.77,.506]],
+  [[.516,.295],[.5,.36],[.5,.435],[.47,.47],[.437,.52],[.43,.62],[.435,.72],[.44,.82]],
+  [[.516,.295],[.5,.36],[.5,.435],[.53,.47],[.563,.52],[.57,.62],[.565,.72],[.56,.82]]
+];
 function drawBody(c,W,H,S,seq,now){
   c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
   const im=IMG.body,iw=im.ok?im.el.naturalWidth:756,ih=im.ok?im.el.naturalHeight:1344;
   const sc=H/(S.camV*ih),dx=W/2-S.camX*iw*sc,dy=H/2-S.camY*ih*sc;
   if(im.ok){c.drawImage(im.el,dx,dy,iw*sc,ih*sc);feather(c,dx,dy,iw*sc,ih*sc);}
-  const M=p=>[dx+p[0]*iw*sc,dy+p[1]*ih*sc];
+  const M=p=>[dx+p[0]*iw*sc,dy+p[1]*ih*sc],R=P.rt?P.rt[P.k]:{r:seq.route,f:seq.routeFrom};
   c.lineCap='round';c.lineJoin='round';
   if(seq.route2){const q=smooth(seq.route2.map(M));c.save();c.globalAlpha=.75;c.setLineDash([3,7]);c.strokeStyle='rgba(134,220,235,.9)';c.lineWidth=2;poly(c,q);c.stroke();c.restore();
     const a=q[0];circ(c,a[0],a[1],5);c.fillStyle='rgba(134,220,235,.9)';c.fill();if(seq.route2From)pill(c,seq.route2From,a[0]+8,a[1]+26,W,'rgba(134,220,235,.5)');}
-  if(seq.route){const q=smooth(seq.route.map(M));const a=q[0];
+  if(S.spread>.004){SPREAD.forEach((pp,i)=>{const d=partial(smooth(pp.map(M)),S.spread);c.strokeStyle='rgba(134,220,235,.26)';c.lineWidth=8;poly(c,d);c.stroke();c.strokeStyle='rgba(155,231,244,.95)';c.lineWidth=2.4;poly(c,d);c.stroke();
+      const e=d[d.length-1];circ(c,e[0],e[1],4.5+1.2*Math.sin(now/220+i));c.fillStyle='#fff';c.fill();});}
+  if(R.r){const q=smooth(R.r.map(M));const a=q[0];
     if(S.route>.004){const d=partial(q,S.route);c.strokeStyle='rgba(134,220,235,.35)';c.lineWidth=9;poly(c,d);c.stroke();c.strokeStyle='#86DCEB';c.lineWidth=3.4;poly(c,d);c.stroke();c.strokeStyle='#fff';c.lineWidth=1.2;poly(c,d);c.stroke();
       const e=d[d.length-1];circ(c,e[0],e[1],6);c.fillStyle='#fff';c.fill();circ(c,e[0],e[1],10+2*Math.sin(now/200));c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.5;c.stroke();}
     circ(c,a[0],a[1],7);c.fillStyle='#86DCEB';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
-    if(seq.routeFrom)pill(c,seq.routeFrom,a[0]-10,a[1]-24,W);}
-  const o=M(PT[seq.organ]);const pr=15+3*Math.sin(now/260);c.globalAlpha=clamp(1-S.org*2)*clamp((S.camV-.2)/.1+.35);circ(c,o[0],o[1],pr);c.fillStyle='rgba(242,100,106,.18)';c.fill();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.stroke();c.globalAlpha=1;
+    if(R.f&&a[1]-24<H-16)pill(c,R.f,a[0]-10,a[1]-24,W);}
+  const op=seq.pt===null?null:(seq.pt||PT[seq.organ]);
+  if(op){const o=M(op);const pr=15+3*Math.sin(now/260);c.globalAlpha=clamp(1-S.org*2)*clamp((S.camV-.2)/.1+.35)*(1-clamp(S.fx*3));circ(c,o[0],o[1],pr);c.fillStyle='rgba(242,100,106,.18)';c.fill();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.stroke();c.globalAlpha=1;}
   if(S.incision>.01){const d=partial([M([.5,.243]),M([.5,.35])],S.incision);c.save();c.setLineDash([7,6]);c.strokeStyle='#fff';c.lineWidth=3;poly(c,d);c.stroke();c.restore();
     if(S.incision>.6){const e=d[d.length-1];c.globalAlpha=clamp((S.incision-.6)/.4);pill(c,'가슴뼈를 여는 자리',e[0]+78,e[1]-18,W);c.globalAlpha=1;}}
+  /* 부작용이 나타나는 자리 */
+  if(S.fx>.01&&seq.fx){const n=seq.fx.length;seq.fx.forEach((f,i)=>{const a=clamp(S.fx*(n+1)*.8-i*.8);if(a<.02)return;
+      const p=M(f.p),px=clamp(p[0]+f.s*Math.min(W*.3,H*.42),6,W-6),py=p[1]+(f.dy||0)*H;
+      c.globalAlpha=a;c.strokeStyle='#EDC05A';c.lineWidth=1.4;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(px,py);c.stroke();
+      circ(c,p[0],p[1],8+2*Math.sin(now/260+i));c.fillStyle='rgba(237,192,90,.22)';c.fill();c.lineWidth=2;c.stroke();
+      pill(c,f.t,px,py,W,'#EDC05A');});c.globalAlpha=1;}
 }
 function drawOrgan(c,W,H,S,seq,a,now){
   c.globalAlpha=a;c.fillStyle=BG;c.fillRect(0,0,W,H);
-  const im=IMG[seq.organ];if(!im.ok){c.globalAlpha=1;return;}
+  const im=IMG[(ORG[seq.organ]||{}).img||seq.organ];if(!im.ok){c.globalAlpha=1;return;}
   const iw=im.el.naturalWidth,ih=im.el.naturalHeight,sc=H/(S.orgV*ih),dx=W/2-S.orgX*iw*sc,dy=H/2-S.orgY*ih*sc;
   c.drawImage(im.el,dx,dy,iw*sc,ih*sc);feather(c,dx,dy,iw*sc,ih*sc);
   if(S.spot>.01&&seq.spot){const x=dx+seq.spot[0]*iw*sc,y=dy+seq.spot[1]*ih*sc;c.globalAlpha=a*S.spot;
-    const r=H*.075+3*Math.sin(now/260);circ(c,x,y,r);c.strokeStyle='#fff';c.lineWidth=2.2;c.stroke();circ(c,x,y,r+7);c.strokeStyle='rgba(134,220,235,.55)';c.lineWidth=1.5;c.stroke();
+    const r=H*(seq.spotR||.075)+3*Math.sin(now/260);circ(c,x,y,r);c.strokeStyle='#fff';c.lineWidth=2.2;c.stroke();circ(c,x,y,r+7);c.strokeStyle='rgba(134,220,235,.55)';c.lineWidth=1.5;c.stroke();
     if(seq.spotLabel)pill(c,seq.spotLabel,x,y-r-22,W);}
   c.globalAlpha=1;
 }
@@ -475,18 +638,172 @@ function drawVessel(c,W,H,S,seq,now){
     for(const d of P.drugs){if(d.x>front||d.x<0)continue;const x=d.x*W,t=yT(x),b=yB(x);c.globalAlpha=S.drug*clamp((front-d.x)*30+.4);circ(c,x,(t+b)/2+d.lane*((b-t)/2-5),H*.0095);c.fill();}
     c.shadowBlur=0;c.globalAlpha=1;}
 }
+/* ───── 세포 장면 (항암 약물) ─────
+   하늘색은 치료에 쓰는 것(약, 면역세포의 수용체), 노란색은 암세포에 있는 표적, 빨간색은 공격을 막는 신호 */
+const CANC=[[0,0,.118],[-.2,-.11,.1],[.19,-.14,.105],[-.13,.2,.1],[.21,.13,.108],[.02,-.27,.088],[.03,.3,.09],[-.33,.07,.082]];
+const FASTC=[[.26,.2],[.3,.82],[.9,.84]];
+const TDOCK=[[7,3.14],[1,3.9],[3,2.5],[5,4.7],[6,1.2],[2,5.6],[4,.6],[7,2.2],[1,4.9]];
+const frac=v=>v-Math.floor(v);
+function cpath(c,x,y,r,now,k,amp){const n=14,p=[];for(let i=0;i<n;i++){const a=i/n*6.2832,q=r*(1+amp*(NOI[(i*3+k)%16]-.98)*4)*(1+.028*Math.sin(now/700+i*1.9+k));p.push([x+Math.cos(a)*q,y+Math.sin(a)*q]);}
+  c.beginPath();for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];if(!i){const z=p[n-1];c.moveTo((z[0]+a[0])/2,(z[1]+a[1])/2);}c.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);}c.closePath();}
+function tcell(c,x,y,r,act,car,now,k,al,gm){if(r<1||al<.02)return;c.save();c.globalAlpha=al*(.55+.45*act);
+  if(car>.02){c.strokeStyle='#9BE7F4';c.lineWidth=Math.max(1.6,r*.11);c.lineCap='round';c.shadowColor='rgba(134,220,235,.9)';c.shadowBlur=5;c.beginPath();
+    for(let i=0;i<7;i++){const a=i/7*6.2832+k*.7+Math.sin(now/900+i)*.05,ca=Math.cos(a),sa=Math.sin(a),r1=r*.96,r2=r*(1+.42*car),f=r*.2*car;
+      c.moveTo(x+ca*r1,y+sa*r1);c.lineTo(x+ca*r2,y+sa*r2);
+      c.moveTo(x+ca*r2,y+sa*r2);c.lineTo(x+ca*r2+Math.cos(a+.6)*f,y+sa*r2+Math.sin(a+.6)*f);
+      c.moveTo(x+ca*r2,y+sa*r2);c.lineTo(x+ca*r2+Math.cos(a-.6)*f,y+sa*r2+Math.sin(a-.6)*f);}
+    c.stroke();c.shadowBlur=0;}
+  cpath(c,x,y,r,now,k,.05);const g=c.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r*1.05);
+  if(act>.5){g.addColorStop(0,'#F6FDFF');g.addColorStop(1,'#9FD6E6');}else{g.addColorStop(0,'#B9C6D4');g.addColorStop(1,'#7C8EA2');}
+  c.fillStyle=g;c.fill();c.strokeStyle=act>.5?'rgba(255,255,255,.9)':'rgba(200,212,226,.6)';c.lineWidth=1.3;c.stroke();
+  circ(c,x+r*.06,y+r*.04,r*.56);c.fillStyle=act>.5?'rgba(52,104,138,.82)':'rgba(70,84,104,.8)';c.fill();
+  if(gm>.02){c.globalAlpha=al*gm;c.strokeStyle='#EDC05A';c.lineWidth=Math.max(1.6,r*.1);c.lineCap='round';c.beginPath();c.moveTo(x-r*.22,y+r*.1);c.quadraticCurveTo(x+r*.06,y-r*.3,x+r*.34,y+r*.02);c.stroke();}
+  c.restore();}
+function drawCell(c,W,H,S,seq,now){
+  const mode=seq.cellMode,cx=.64*W,cy=.48*H,n=CANC.length,vx=.115*W,wall=Math.max(4,W*.012);
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.fillStyle='rgba(74,116,160,.08)';c.fillRect(0,0,W,H);
+  /* 모세혈관 */
+  let g=c.createLinearGradient(0,0,vx,0);g.addColorStop(0,'#4A0C17');g.addColorStop(.55,'#8A1B2D');g.addColorStop(1,'#5A1220');c.fillStyle=g;c.fillRect(0,0,vx,H);
+  c.fillStyle='#B4525F';c.fillRect(vx,0,wall,H);
+  for(let i=0;i<P.cells.length;i+=3){const k=P.cells[i],x=(.5+k.lane*.34)*vx,y=((k.x+.04)/1.08)*H,cr=Math.min(vx*.2,H*.024)*k.sz;
+    c.fillStyle='#F2646A';c.beginPath();c.ellipse(x,y,cr*.74,cr,k.ph,0,6.2832);c.fill();c.fillStyle='rgba(120,20,34,.45)';c.beginPath();c.ellipse(x,y,cr*.3,cr*.42,k.ph,0,6.2832);c.fill();}
+  const cc=CANC.map((q,j)=>({x:cx+q[0]*.9*H,y:cy+q[1]*.9*H,r:q[2]*H,g:clamp(S.grow*(n-2)+2-j),k:clamp(S.kill*(n+.5)-(n-1-j))}));
+  const fs=mode==='cyto'?FASTC.map(p=>({x:p[0]*W,y:p[1]*H})):[];
+  /* 정상 세포 */
+  const r0=.076*H,sx=.182*H,sy=.17*H;let m=0;
+  for(let row=0;row<7;row++){const y=.03*H+row*sy;for(let col=0;col<18;col++){const x=vx+wall+.085*H+(col+(row%2)*.5)*sx;if(x>W+r0)break;m++;
+      const px=x+(NOI[(m*5)%16]-.98)*.2*H,py=y+(NOI[(m*7+3)%16]-.98)*.2*H;
+      if(cc.some(q=>Math.hypot(px-q.x,py-q.y)<(q.r+r0)*.92)||fs.some(q=>Math.hypot(px-q.x,py-q.y)<r0*1.9))continue;
+      cpath(c,px,py,r0,now,m,.06);c.fillStyle='rgba(96,150,196,.2)';c.fill();c.strokeStyle='rgba(160,205,238,.46)';c.lineWidth=1.1;c.stroke();circ(c,px,py,r0*.3);c.fillStyle='rgba(160,205,238,.3)';c.fill();}}
+  /* 빨리 자라는 정상 세포 */
+  fs.forEach((q,i)=>{const h=S.hurt,r=r0*1.08*(1-.2*h),sp=r*.26*(.6+.4*Math.sin(now/800+i*2));
+    c.globalAlpha=1-.45*h;cpath(c,q.x,q.y,r,now,i*5+2,.08);c.fillStyle=h>.5?'rgba(120,132,150,.3)':'rgba(96,205,178,.26)';c.fill();
+    c.strokeStyle=h>.5?'rgba(170,180,196,.6)':'rgba(140,235,205,.75)';c.lineWidth=1.4;if(h>.5)c.setLineDash([4,4]);c.stroke();c.setLineDash([]);
+    c.fillStyle=h>.5?'rgba(170,180,196,.45)':'rgba(140,235,205,.5)';circ(c,q.x-sp,q.y,r*.26);c.fill();circ(c,q.x+sp,q.y,r*.26);c.fill();c.globalAlpha=1;});
+  /* 암세포 */
+  cc.forEach((q,j)=>{if(q.g<.02)return;const al=q.g*(1-q.k),r=q.r*q.g*(1-.45*q.k);
+    if(q.k>.02&&q.k<.98){c.globalAlpha=Math.sin(q.k*3.1416)*.9;c.fillStyle='#F3A3C4';for(let i=0;i<7;i++){const a=i*.9+j,d=q.r*(.55+q.k*.9);circ(c,q.x+Math.cos(a)*d,q.y+Math.sin(a)*d,q.r*.07);c.fill();}}
+    if(al<.02){c.globalAlpha=1;return;}c.globalAlpha=al;cpath(c,q.x,q.y,r,now,j*3+1,.2);
+    const gg=c.createRadialGradient(q.x-r*.25,q.y-r*.25,r*.1,q.x,q.y,r*1.1);gg.addColorStop(0,'#F4A0C2');gg.addColorStop(1,'#B5437B');c.fillStyle=gg;c.fill();
+    c.strokeStyle='rgba(255,205,225,.75)';c.lineWidth=1.3;if(q.k>.3)c.setLineDash([4,4]);c.stroke();c.setLineDash([]);
+    const sp=q.k>.02?0:r*.2*(.5+.5*Math.sin(now/900+j*1.3)),an=j*1.1;c.fillStyle='#571A3B';
+    circ(c,q.x-Math.cos(an)*sp,q.y-Math.sin(an)*sp,r*.34);c.fill();circ(c,q.x+Math.cos(an)*sp,q.y+Math.sin(an)*sp,r*.34);c.fill();});
+  c.globalAlpha=1;
+  /* 암세포의 표적 */
+  const knob=(q,mi,j)=>{const a=j*1.1+mi*2.094+.5,ca=Math.cos(a),sa=Math.sin(a),r=q.r*(1-.45*q.k);return {a,x:q.x+ca*r*1.3,y:q.y+sa*r*1.3,bx:q.x+ca*r*.97,by:q.y+sa*r*.97,h:Math.max(2.4,q.r*.1)};};
+  if(S.mark>.02){cc.forEach((q,j)=>{if(q.g<.5)return;c.globalAlpha=S.mark*(1-q.k);c.strokeStyle='#EDC05A';c.fillStyle='#EDC05A';c.lineWidth=2;c.lineCap='round';
+      for(let mi=0;mi<3;mi++){const kb=knob(q,mi,j),ex=lerp(kb.bx,kb.x,S.mark),ey=lerp(kb.by,kb.y,S.mark);c.beginPath();c.moveTo(kb.bx,kb.by);c.lineTo(ex,ey);c.stroke();circ(c,ex,ey,kb.h);c.fill();}});c.globalAlpha=1;}
+  /* 약 */
+  if(S.cdrug>.01&&(mode==='cyto'||mode==='target')){const N=36;c.save();c.shadowColor='rgba(134,220,235,.95)';c.shadowBlur=6;c.lineCap='round';
+    for(let i=0;i<N;i++){const pr=ease(clamp(S.cdrug*1.7-(i/N)*.7));if(pr<.01)continue;
+      const sx0=vx+wall,sy0=H*(.06+.88*frac(i*.618));let tx,ty,al=1,ang=0,bound=false;
+      if(mode==='cyto'){if(i%4===0){const q=fs[(i/4|0)%fs.length];tx=q.x+Math.cos(i*2.4)*r0*.5;ty=q.y+Math.sin(i*2.4)*r0*.5;al=1-.4*S.hurt;}
+        else{const q=cc[i%n];tx=q.x+Math.cos(i*2.4)*q.r*.6;ty=q.y+Math.sin(i*2.4)*q.r*.6;al=1-q.k;}}
+      else if(i<24){const j=i%n,q=cc[j],kb=knob(q,(i/n)|0,j);tx=kb.x;ty=kb.y;ang=kb.a;al=1-q.k;bound=true;}
+      else{tx=W+30;ty=sy0+(frac(i*.37)-.5)*.2*H;}
+      const wob=Math.sin(now/480+i*1.7)*H*.014*(1-pr),x=lerp(sx0,tx,pr),y=lerp(sy0,ty,pr)+wob,ga=clamp(S.cdrug*5)*al;
+      if(ga<.02)continue;c.globalAlpha=ga;
+      if(mode==='cyto'){c.fillStyle='#BDF0F9';circ(c,x,y,Math.max(2.2,H*.011));c.fill();}
+      else{const h=Math.max(2.4,H*.012)*1.9,a0=bound?ang*pr:0;c.strokeStyle='#9BE7F4';c.lineWidth=Math.max(2,H*.009);c.beginPath();c.arc(x,y,h,a0-1.75,a0+1.75);c.stroke();}}
+    c.restore();c.globalAlpha=1;}
+  /* 면역세포 */
+  if((mode==='immuno'||mode==='cart')&&S.tc>.01){const rT=.056*H,gap=(mode==='immuno'?.075:.03)*H,act=clamp(1-S.brake+S.block),NT=TDOCK.length;
+    const dock=i=>{const d=TDOCK[i],q=cc[d[0]],ca=Math.cos(d[1]),sa=Math.sin(d[1]),dist=q.r+rT+gap;return {q,ca,sa,x:q.x+ca*dist,y:q.y+sa*dist};};
+    for(let i=0;i<NT;i++){const d=dock(i),q=d.q;let x,y,sc=1,near;
+      if(i<3){near=clamp(S.tc*1.3-i*.15);const e=ease(near),wob=Math.sin(now/520+i*2.1)*H*.012*(1-e);x=lerp(vx*.5,d.x,e);y=lerp(H*(.24+.26*i),d.y,e)+wob;}
+      else{sc=clamp(S.tcn*(NT-3)-(i-3));if(sc<.02)continue;near=sc;const s0=dock(i%3),e=ease(sc);x=lerp(s0.x,d.x,e);y=lerp(s0.y,d.y,e);}
+      if(mode==='immuno'&&S.brake>.02&&near>.95){const mx=(q.x+d.ca*q.r+x-d.ca*rT)/2,my=(q.y+d.sa*q.r+y-d.sa*rT)/2,bk=S.brake,bl=S.block,pull=2+bl*H*.016;
+        c.globalAlpha=1-q.k;c.lineCap='round';c.lineWidth=Math.max(2,H*.009);
+        const ex=lerp(q.x+d.ca*q.r,mx-d.ca*pull,bk),ey=lerp(q.y+d.sa*q.r,my-d.sa*pull,bk);
+        c.strokeStyle='#F2646A';c.fillStyle='#F2646A';c.beginPath();c.moveTo(q.x+d.ca*q.r*.96,q.y+d.sa*q.r*.96);c.lineTo(ex,ey);c.stroke();circ(c,ex,ey,Math.max(2.6,H*.012));c.fill();
+        const tx2=lerp(x-d.ca*rT,mx+d.ca*3,bk),ty2=lerp(y-d.sa*rT,my+d.sa*3,bk);
+        c.strokeStyle='#E8EEF6';c.beginPath();c.moveTo(x-d.ca*rT*.96,y-d.sa*rT*.96);c.lineTo(tx2,ty2);c.stroke();
+        if(bl>.02){c.globalAlpha=bl*(1-q.k);c.strokeStyle='#9BE7F4';c.shadowColor='rgba(134,220,235,.95)';c.shadowBlur=6;c.lineWidth=Math.max(2.4,H*.011);
+          const a0=Math.atan2(-d.sa,-d.ca),sl=(1-bl)*H*.09;c.beginPath();c.arc(tx2-d.sa*sl,ty2+d.ca*sl,Math.max(4,H*.02),a0-1.5,a0+1.5);c.stroke();c.shadowBlur=0;}
+        c.globalAlpha=1;}
+      if(act>.5&&near>.95&&q.k>.02&&q.k<.98){c.fillStyle='#fff';c.globalAlpha=.9;for(let s=0;s<4;s++){const u=frac(now/420+s/4+i*.3);circ(c,lerp(x,q.x,u),lerp(y,q.y,u),Math.max(1.6,H*.007));c.fill();}c.globalAlpha=1;}
+      tcell(c,x,y,rT*sc,mode==='cart'?1:(near>.95?act:1),mode==='cart'?1:0,now,i,1,mode==='cart'?1:0);}}
+  /* 세포를 고치는 시설 (CAR-T) */
+  if(S.lab>.01){c.globalAlpha=S.lab;c.fillStyle=BG;c.fillRect(0,0,W,H);
+    const bx=.09*W,by=.1*H,bw=.82*W,bh=.74*H;rr(c,bx,by,bw,bh,20);c.fillStyle='rgba(134,220,235,.05)';c.fill();c.strokeStyle='rgba(134,220,235,.45)';c.lineWidth=1.5;c.stroke();c.globalAlpha=1;
+    const N=12,e0=ease(clamp(S.labN*2.4)),rb=lerp(.16,.066,e0)*H;
+    for(let i=N-1;i>=0;i--){const gx=bx+bw*(.14+.24*(i%4)),gy=by+bh*(.2+.3*Math.floor(i/4)),sc=i===0?1:clamp(S.labN*N*1.05-i);if(sc<.02)continue;
+      const px=i===0?lerp(W/2,gx,e0):gx,py=i===0?lerp(by+bh*.5,gy,e0):gy;tcell(c,px,py,(i===0?rb:.066*H)*sc,1,S.car,now,i,S.lab,clamp(S.gene*3-2));}
+    if(S.gene>.01&&S.gene<.99){const u=ease(clamp(S.gene/.66)),x=lerp(bx+bw*.14,W/2,u),y=lerp(by+bh*.2,by+bh*.5,u),L=H*.14;
+      c.save();c.globalAlpha=S.lab*clamp((1-S.gene)*6)*clamp(S.gene*8);c.lineCap='round';c.lineWidth=Math.max(2,H*.009);c.shadowColor='rgba(237,192,90,.9)';c.shadowBlur=6;
+      for(let s=0;s<2;s++){c.strokeStyle=s?'#F6DA8C':'#EDC05A';c.beginPath();for(let i=0;i<=20;i++){const t=i/20,xx=x-L/2+t*L,yy=y+Math.sin(t*9.42+s*3.1416+now/300)*H*.022;i?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();}c.restore();}}
+  if(S.lab<.5&&seq.tissue){c.globalAlpha=1-S.lab*2;c.font=`650 12.5px ${FONT}`;c.textAlign='right';c.textBaseline='alphabetic';c.fillStyle='#F0C4C9';c.fillText(seq.tissue,W-12,H-11);c.globalAlpha=1;}
+}
+
+/* ───── 방사선 장면 ─────
+   가슴을 가로로 자른 단면 그림 위에 암, 방사선, 방사선이 모이는 범위를 그린다. 아래 그래프는 가로로 들어가는 방사선과 줄을 맞춘다. */
+const GEO={t:[.375,.62],rt:.07,cord:[.5,.685],e0:.11,e1:.89,nc:.48};
+const BEAM_A=[0,3.1416,1.5708,-1.5708],BEAM_B=[.2,2.893,1.098,-1.595,1.995,-2.493,-.698],BPAT=[.3,1,.7,.2,.85];
+function sceneGeo(W,H,S){const g=S.graph,sz=H*lerp(1.2,.92,g);return {sz,x0:W/2-sz/2,y0:H*lerp(.5,.37,g)-sz/2};}
+function tumR(ph,G){let d=ph-G.nc;d=Math.atan2(Math.sin(d),Math.cos(d));return (1+.16*Math.sin(3*ph+1)+.09*Math.cos(5*ph))*(1-.42*Math.exp(-(d/.62)*(d/.62)));}
+function drawBeam(c,W,H,S,seq,now){
+  const G=GEO,q=sceneGeo(W,H,S),sz=q.sz,U=(u,v)=>[q.x0+u*sz,q.y0+v*sz];
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const im=IMG.chest;if(im.ok){c.drawImage(im.el,q.x0,q.y0,sz,sz);feather(c,q.x0,q.y0,sz,sz);}
+  else{c.fillStyle='rgba(96,150,196,.16)';c.strokeStyle='rgba(160,205,238,.5)';c.lineWidth=2;c.beginPath();c.ellipse(q.x0+sz/2,q.y0+sz/2,sz*.43,sz*.3,0,0,6.2832);c.fill();c.stroke();}
+  const T=U(G.t[0],G.t[1]),R0=sz*G.rt,rt=R0*(1-.5*S.shr),L=Math.hypot(W,H);
+  /* 방사선 */
+  if(S.bm>.004){c.save();c.globalCompositeOperation='lighter';
+    const ang=seq.imrt?BEAM_B.map((b,i)=>i<4?lerp(BEAM_A[i],b,S.mod):b):BEAM_A,half=R0*(seq.imrt?lerp(1.75,1.25,S.mod):1.35),ns=5,dim=1/Math.sqrt(Math.max(1,S.nb)*.6+.4),stopAt=R0*1.08;
+    ang.forEach((th,i)=>{const al=(i?clamp(S.nb-i):1)*dim;if(al<.02)return;const d=[Math.cos(th),Math.sin(th)],nn=[-d[1],d[0]],to=i?L:lerp(-L,L,S.bm);
+      for(let s=0;s<ns;s++){const w=lerp(1,BPAT[(s+i*2)%5],S.mod),oc=(s-2)*(2*half/ns),hw=half/ns*(1-.14*S.mod);
+        const quad=(a,b,alp)=>{if(b<=a||alp<.004)return;c.fillStyle=`rgba(134,220,235,${alp.toFixed(3)})`;c.beginPath();
+          c.moveTo(T[0]+d[0]*a+nn[0]*(oc+hw),T[1]+d[1]*a+nn[1]*(oc+hw));c.lineTo(T[0]+d[0]*b+nn[0]*(oc+hw),T[1]+d[1]*b+nn[1]*(oc+hw));
+          c.lineTo(T[0]+d[0]*b+nn[0]*(oc-hw),T[1]+d[1]*b+nn[1]*(oc-hw));c.lineTo(T[0]+d[0]*a+nn[0]*(oc-hw),T[1]+d[1]*a+nn[1]*(oc-hw));c.closePath();c.fill();};
+        quad(-L,Math.min(to,-stopAt),.2*w*al*lerp(1,.5,S.prot));
+        quad(-stopAt,Math.min(to,stopAt),.2*w*al*lerp(1,2.6,S.prot));
+        quad(stopAt,to,.18*w*al*(1-S.prot));}});
+    c.restore();}
+  /* 방사선이 많이 모이는 범위 */
+  if(S.zone>.02){const half=R0*1.75;c.save();c.globalAlpha=S.zone;c.beginPath();
+    for(let i=0;i<=40;i++){const ph=i/40*6.2832,ca=Math.cos(ph),sa=Math.sin(ph),rs=half/Math.pow(Math.pow(Math.abs(ca),4)+Math.pow(Math.abs(sa),4),.25),ri=R0*1.3*tumR(ph,G),r=lerp(rs,ri,S.mod);
+      i?c.lineTo(T[0]+ca*r,T[1]+sa*r):c.moveTo(T[0]+ca*r,T[1]+sa*r);}
+    c.closePath();c.fillStyle='rgba(255,255,255,.08)';c.fill();c.setLineDash([6,5]);c.strokeStyle='#fff';c.lineWidth=1.8;c.stroke();c.restore();}
+  if(S.oar>.02){const p=U(G.cord[0],G.cord[1]);c.globalAlpha=S.oar;circ(c,p[0],p[1],sz*.032+1.5*Math.sin(now/300));c.strokeStyle='#EDC05A';c.lineWidth=2.2;c.stroke();c.globalAlpha=1;}
+  /* 암 */
+  if(S.tum>.02){c.globalAlpha=S.tum;c.beginPath();for(let i=0;i<=36;i++){const ph=i/36*6.2832,r=rt*tumR(ph,G)*(1+.02*Math.sin(now/500+i));i?c.lineTo(T[0]+Math.cos(ph)*r,T[1]+Math.sin(ph)*r):c.moveTo(T[0]+Math.cos(ph)*r,T[1]+Math.sin(ph)*r);}c.closePath();
+    const g=c.createRadialGradient(T[0]-rt*.3,T[1]-rt*.3,rt*.1,T[0],T[1],rt*1.2);g.addColorStop(0,'#F4A0C2');g.addColorStop(1,'#B5437B');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,215,232,.9)';c.lineWidth=1.4;c.stroke();c.globalAlpha=1;}
+  /* 깊이에 따른 방사선량 */
+  if(S.graph>.02){const xs=U(G.e0,0)[0],xe=U(G.e1,0)[0],gy1=H*.92,gh=H*.2,t1=(T[0]-R0-xs)/(xe-xs),t2=(T[0]+R0-xs)/(xe-xs);
+    c.save();c.globalAlpha=S.graph;
+    c.fillStyle='rgba(227,108,158,.16)';c.fillRect(T[0]-R0,T[1],R0*2,gy1-T[1]);
+    c.strokeStyle='rgba(166,181,202,.6)';c.lineWidth=1.2;c.beginPath();c.moveTo(xs,gy1-gh-8);c.lineTo(xs,gy1);c.lineTo(xe,gy1);c.stroke();
+    c.font=`600 11.5px ${FONT}`;c.fillStyle='#A6B5CA';c.textBaseline='alphabetic';c.textAlign='left';c.fillText('방사선량',xs+6,gy1-gh-2);c.textAlign='right';c.fillText('몸속 깊이',xe,gy1+14);
+    const curve=(f,pr,col)=>{if(pr<.01)return;c.strokeStyle=col;c.lineWidth=2.6;c.lineJoin='round';c.lineCap='round';c.beginPath();for(let i=0;i<=80*pr;i++){const t=i/80,x=lerp(xs,xe,t),y=gy1-gh*f(t);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();};
+    const fxr=t=>t<.04?lerp(.55,1,t/.04):Math.exp(-1.1*(t-.04));
+    const fpr=t=>t<t1-.03?lerp(.42,.58,t/Math.max(.01,t1-.03)):t<t1?lerp(.58,1,(t-(t1-.03))/.03):t<=t2?1:t<t2+.03?lerp(1,0,(t-t2)/.03):0;
+    curve(fxr,S.gx,'#EDC05A');curve(fpr,S.gp,'#86DCEB');
+    c.font=`700 12px ${FONT}`;
+    if(S.gx>.95){c.fillStyle='#EDC05A';c.textAlign='right';c.fillText('X선',xe-2,gy1-gh*fxr(1)-7);}
+    if(S.gp>.95){c.fillStyle='#86DCEB';c.textAlign='left';c.fillText('양성자',lerp(xs,xe,t2)+12,gy1-gh*.78);}
+    c.restore();}
+}
+function anchorPt(at,W,H,S){
+  if(at[0]==='c')return [.64*W+at[1]*H,.48*H+at[2]*H];
+  if(at[0]==='u'){const q=sceneGeo(W,H,S);return [q.x0+at[1]*q.sz,q.y0+at[2]*q.sz];}
+  if(at[0]==='g'){const q=sceneGeo(W,H,S);return [q.x0+at[1]*q.sz,H*.92-H*.2*at[2]];}
+  const im=IMG.body,iw=im.ok?im.el.naturalWidth:756,ih=im.ok?im.el.naturalHeight:1344,sc=H/(S.camV*ih);
+  return [W/2-S.camX*iw*sc+at[1]*iw*sc,H/2-S.camY*ih*sc+at[2]*ih*sc];
+}
 function render(now){
-  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k];
+  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=seq.scene==='cell'?drawCell:seq.scene==='beam'?drawBeam:drawVessel;
   c.setTransform(P.dpr,0,0,P.dpr,0,0);
   if(S.view<.999){drawBody(c,W,H,S,seq,now);if(S.org>.003)drawOrgan(c,W,H,S,seq,S.org,now);}
-  if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);drawVessel(o,W,H,S,seq,now);
+  if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);draw3(o,W,H,S,seq,now);
     c.save();c.globalAlpha=S.view;const z=1+.4*(1-S.view);c.translate(W/2,H/2);c.scale(z,z);c.drawImage(P.off,-W/2,-H/2,W,H);c.restore();}
-  if(st.labels&&P.lab>.02){c.globalAlpha=P.lab;for(const l of st.labels){const x=l.x*W,y=l.y*H;
-      if(l.tx!=null){c.strokeStyle=l.c||'rgba(134,220,235,.85)';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(l.tx*W,l.ty*H);c.stroke();circ(c,l.tx*W,l.ty*H,3);c.fillStyle=l.c||'#86DCEB';c.fill();}
+  if(st.labels&&P.lab>.02){c.globalAlpha=P.lab;for(const l of st.labels){let x,y,tx=null,ty=null;
+      if(l.at){const a=anchorPt(l.at,W,H,S),o=l.o||[0,0];x=clamp(a[0]+o[0]*H,40,W-40);y=clamp(a[1]+o[1]*H,18,H-18);if(o[0]||o[1]){tx=a[0];ty=a[1];}}
+      else{x=l.x*W;y=l.y*H;if(l.tx!=null){tx=l.tx*W;ty=l.ty*H;}}
+      if(tx!=null){c.strokeStyle=l.c||'rgba(134,220,235,.85)';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty);c.stroke();circ(c,tx,ty,3);c.fillStyle=l.c||'#86DCEB';c.fill();}
       pill(c,l.t,x,y,W,l.c);}c.globalAlpha=1;}
   if(S.big>.01&&st.big){c.globalAlpha=S.big;c.fillStyle='rgba(8,14,24,.78)';c.fillRect(0,0,W,H);const cx=W/2,cy=H*.47,r=H*.33;
-    circ(c,cx,cy,r);c.strokeStyle='rgba(134,220,235,.25)';c.lineWidth=6;c.stroke();c.beginPath();c.arc(cx,cy,r,-1.5708,-1.5708+6.2832*.375*S.big);c.strokeStyle='#86DCEB';c.lineCap='round';c.stroke();
-    c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font=`750 ${Math.round(H*.115)}px ${FONT}`;c.fillText(st.big.t,cx,cy-H*.02);
+    circ(c,cx,cy,r);c.strokeStyle='rgba(134,220,235,.25)';c.lineWidth=6;c.stroke();const arc=st.big.arc!=null?st.big.arc:.375;if(arc>0){c.beginPath();c.arc(cx,cy,r,-1.5708,-1.5708+6.2832*arc*S.big);c.strokeStyle='#86DCEB';c.lineCap='round';c.stroke();}
+    c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';let bf=Math.round(H*.115);c.font=`750 ${bf}px ${FONT}`;const bw=c.measureText(st.big.t).width;if(bw>r*1.7){bf=Math.floor(bf*r*1.7/bw);c.font=`750 ${bf}px ${FONT}`;}c.fillText(st.big.t,cx,cy-H*.02);
     c.fillStyle='#A6B5CA';c.font=`600 ${Math.max(13,Math.round(H*.052))}px ${FONT}`;c.fillText(st.big.s,cx,cy+H*.1);c.globalAlpha=1;}
   if(P.cut>.01){c.globalAlpha=P.cut;c.fillStyle=BG;c.fillRect(0,0,W,H);c.globalAlpha=1;}
 }
@@ -522,6 +839,7 @@ function size(){const cv=P.cv,r=cv.getBoundingClientRect();if(!r.width)return;P.
 function stop(){cancelAnimationFrame(P.raf);P.raf=0;if(P.ro){P.ro.disconnect();P.ro=null;}P.seq=null;}
 function start(seq){
   P.seq=seq;const r=resolve(seq);P.st=r.st;P.en=r.en;P.S=Object.assign({},r.st[0]);
+  P.rt=[];let cr=seq.route||null,cf=seq.routeFrom||null;seq.steps.forEach(x=>{if(x.route!==undefined){cr=x.route;cf=x.routeFrom||null;}P.rt.push({r:cr,f:cf});});
   P.cv=document.getElementById('cv');P.ctx=P.cv.getContext('2d');P.off=document.createElement('canvas');P.octx=P.off.getContext('2d');
   P.cells=Array.from({length:64},()=>({x:Math.random()*1.08-.04,lane:Math.random()*2-1,ph:Math.random()*6.28,sz:.8+Math.random()*.4,sp:.8+Math.random()*.4,j:Math.random()*9}));
   P.drugs=Array.from({length:34},()=>({x:-Math.random()*.6,lane:Math.random()*1.6-.8}));P.gph=0;P.lab=0;P.cut=0;
