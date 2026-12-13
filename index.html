@@ -137,7 +137,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ───── 그림 ───── */
 const IMG={};
-['body','heart','brain','chest','tumor','colon','thyroid','eye','wrist'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
+['body','heart','brain','chest','tumor','colon','thyroid','eye','wrist','ward','icu'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
 
 /* 몸 그림 위의 자리 (그림의 가로·세로를 0~1로 본 값) */
 const PT={brain:[.5,.112],heart:[.516,.30],cancer:[.45,.29]};
@@ -198,6 +198,23 @@ const SRC={
   amc_osteo:{n:'서울아산병원, 골접합술',u:'https://www.amc.seoul.kr/asan/healthinfo/management/managementDetail.do?managementId=269'},
   amc_union:{n:'서울아산병원 알기 쉬운 의학용어, 골유합',u:'https://www.amc.seoul.kr/asan/healthinfo/easymediterm/easyMediTermDetail.do?dictId=385'},
   koa_fx:{n:'대한정형외과학회, 골절 안내',u:'https://m.koa.or.kr/infor/index.php?mv1=9&mv2=13'},
+  law_adm:{n:'국가법령정보센터, 보험업감독업무시행세칙 별표 15 표준약관 (실손의료보험 용어의 정의: 입원)',u:'https://www.law.go.kr/행정규칙/보험업감독업무시행세칙'},
+  sc_2004:{n:'대법원 2006. 1. 12. 선고 2004도6557 판결 (국가법령정보센터)',u:'https://www.law.go.kr/LSW/precInfoP.do?precSeq=84256'},
+  fss_real25:{n:'금융감독원, 주요 분쟁사례로 알아보는 소비자 유의사항: 실손보험 관련 (2025.7.16)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=195776&menuNo=200218'},
+  fss_3rd24:{n:'금융감독원, 주요 민원사례로 알아보는 소비자 유의사항: 질병, 상해보험 등 제3보험 관련 (2024.1.3)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=132736&menuNo=200218'},
+  fss_case139:{n:'금융감독원 분쟁조정사례, 입원보험금 지급일수 최고한도(120일)를 넘긴 뒤 같은 질병으로 다시 입원한 사례 (2026.1.9 등록)',u:'https://www.fss.or.kr/fss/job/fncCnflCase/view.do?caseSlno=139&menuNo=201195'},
+  fss_tip17:{n:'금융감독원, 금융꿀팁 200선 (70) 암보험 가입자가 꼭 알아야 할 필수정보: 암진단비, 암입원비 (2017.11.3)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=13720&menuNo=200218'},
+  fss_care25:{n:'금융감독원, 주요 민원사례로 알아보는 소비자 유의사항: 간병보험 관련 (2025.4.9)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=192849&menuNo=200218'},
+  fss_care2411:{n:'금융감독원, 간병보험 약관 개선 추진 (제7차 공정금융 추진위원회, 2024.11.28)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=188473&menuNo=200218'},
+  mohw_oecd26:{n:'보건복지부 보도자료, OECD 보건통계 2026 (2026.7.23)',u:'https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1491405'},
+  mohw_icu26:{n:'보건복지부 보도참고자료, 중환자 진료 많이 할수록 더 보상한다 (2026.7.21)',u:'https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1491362'},
+  mohw_care2609:{n:'보건복지부 보도자료, 간호·간병통합서비스 현장목소리 듣는다 (2026.9.18)',u:'https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1492006'},
+  mohw_care2604:{n:'보건복지부 보도자료, 비수도권 상급종합병원 간호·간병통합서비스 제공 병동 확대 (2026.4.23)',u:'https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1490266'},
+  mohw_care2312:{n:'보건복지부 보도자료, 간병비 걱정 없는 나라, 국가가 중심이 되어 책임집니다 (2023.12.21)',u:'https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1479428'},
+  hira_icu4:{n:'건강보험심사평가원 보도자료, 2023년(4차) 중환자실 적정성 평가 결과 (2024.7.25)',u:'https://www.hira.or.kr/bbsDummy.do?pgmid=HIRAA020041000100&brdScnBltNo=4&brdBltNo=11228'},
+  ksccm_icu:{n:'대한중환자의학회, 중환자실은 어떤 곳인가요?',u:'https://general.ksccm.org/html/?pmode=pub_wndghkswk'},
+  ksccm_vent:{n:'대한중환자의학회, 인공호흡기',u:'https://general.ksccm.org/html/?pmode=pub_respirator'},
+  sev_icu:{n:'세브란스병원, 중환자실 이용안내',u:'https://sev.severance.healthcare/sev/patient-carer/guide/hospital-guide/intensive-care.do'},
   ncc_pfaq:{n:'국립암센터 양성자치료센터, 자주 묻는 질문',u:'https://www.ncc.re.kr/main.ncc?uri=proton_faq'},
   ca_def:{n:'국가암정보센터, 암의 정의',u:'https://www.cancer.go.kr/lay1/S1T273C274/contents.do'},
   ca_benign:{n:'국가암정보센터, 양성종양과 악성종양',u:'https://www.cancer.go.kr/lay1/S1T273C275/contents.do'},
@@ -631,6 +648,100 @@ const SEQ=[
   ['같은 치료, 다른 결과','수술분류표가 있는 상품과 수술의 정의만 둔 상품이 있어, 같은 치료를 받아도 상품에 따라 보장 여부가 달라질 수 있습니다(금융감독원).']],
  rangeTitle:'수술비 담보를 나누는 두 가지 기준',range:RANGE_OP,rangeNote:'담보 이름과 나누는 방식은 상품마다 다릅니다. 가입한 약관의 수술 정의와 수술분류표를 확인하세요.',
  cover:['질병수술비','상해수술비 (생명보험은 재해수술비)','1~5종 수술비','수술 1회당 금액, 같은 수술을 여러 번 받을 때의 한도는 약관마다 다릅니다.'],src:['fss_op24','fss_op2405','law_std','kiri_op']},
+
+{id:'adm-what',organ:'care',g:'stay',kind:'d',eyebrow:'입원일당의 기준',tag:'입원의 뜻',title:'보험에서 말하는 입원',sub:'병원에 머문 것만으로는 부족하고, 치료를 위해 입원이 필요했어야 합니다',chips:['치료가 목적인 입원','입원이 필요했는지','지급일수 한도'],
+ scene:'stay',img:'ward',pt:null,
+ steps:[
+  {cap:'입원일당은 치료를 위해 입원한 날수에 따라 약관에서 정한 금액을 주는 담보입니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.5,camY:.5,camV:1.02},dur:2200},
+  {cap:'실손보험 표준약관은 입원을, 집에서 치료하기 어려워 의료기관에 6시간 이상 머물며 의사의 관찰과 관리 아래 치료받는 것이라고 정합니다.',to:{org:1,orgX:.5,orgY:.5,orgV:1.05},dur:2400},
+  {cap:'머문 시간만 보지 않습니다. 증상과 치료 내용으로 입원이 필요했는지를 함께 봅니다.',dur:1600,labels:[{t:'입원실에 머문 시간',x:.3,y:.16,c:'#EDC05A'},{t:'입원이 필요했는지',x:.68,y:.9}]},
+  {cap:'입원한 날을 하루씩 셉니다. 그림은 10일 동안 입원한 예시입니다.',from:{view:1,sd:0},to:{sd:10},cut:true,dur:6000},
+  {cap:'센 날수만큼 입원일당을 받습니다. 첫날부터 세는 약관도 있고, 3일을 넘긴 날부터 세는 약관도 있습니다.',to:{big:1},big:{t:'10일',s:'입원한 날수만큼',arc:0}},
+  {cap:'한 번의 입원에 받을 수 있는 날수에는 한도가 있습니다. 같은 병으로 다시 입원하면 날수를 합쳐 셉니다.',from:{big:0},dur:1400}
+ ],
+ facts:[['입원의 뜻','실손의료보험 표준약관은 의사가 치료가 필요하다고 인정하고, 집 등에서 치료하기 어려워 의료기관에 들어가 6시간 이상 계속 머물며 의사의 관찰과 관리 아래 치료받는 것을 입원이라고 정합니다. 정액으로 주는 입원일당의 입원 정의는 약관마다 다를 수 있습니다.'],
+  ['의료기관이 아닌 곳','같은 표준약관은 요양원, 요양시설, 복지시설처럼 의료기관이 아닌 곳은 해당하지 않는다고 적고 있습니다.'],
+  ['머문 시간만 보지 않음','대법원은 입원실에 머문 시간만으로 입원 여부를 판단할 수 없고, 환자의 증상, 진단과 치료 내용 등을 종합해 판단해야 한다고 봤습니다 (2004도6557).'],
+  ['치료가 목적이어야','금융감독원은 입원비 보험금이 치료를 직접 목적으로 입원한 경우에 지급된다고 안내합니다. 통원으로 치료할 수 있어 입원이 필요하지 않았다면, 실제로 입원했어도 지급 사유가 아니라고 본 판결도 소개했습니다.'],
+  ['세기 시작하는 날','금융감독원 자료에 실린 약관 예시에는 1일 이상 입원부터 주는 것도 있고, 3일을 넘긴 입원일수를 기준으로 하는 것도 있습니다.'],
+  ['지급일수 한도','금융감독원 자료의 약관 예시는 1회 입원당 120일 또는 180일입니다. 같은 병이나 사고로 두 번 이상 입원하면 한 번의 입원으로 보고 날수를 합칩니다.'],
+  ['다시 세는 때','금융감독원 분쟁조정사례의 약관은 마지막 퇴원일부터 180일이 지나 시작한 입원을 새로운 입원으로 봤습니다. 약관마다 다릅니다.'],
+  ['암 입원비','금융감독원은 암수술, 항암치료처럼 암의 치료를 직접 목적으로 입원한 경우에만 지급될 수 있다고 안내합니다.'],
+  ['평균 입원 기간','2024년 우리나라 입원환자 1인당 평균 재원일수는 17.9일, 급성기 치료는 7.3일입니다 (보건복지부, OECD 보건통계 2026). 2025년 35개 주요수술의 건당 입원일수는 5.6일입니다 (국민건강보험공단).']],
+ cover:['질병입원일당, 상해입원일당 (생명보험은 재해입원일당)','암 입원일당 (암의 치료를 직접 목적으로 입원한 경우)','며칠째부터 세는지, 며칠까지 주는지는 약관마다 다릅니다.'],
+ src:['law_adm','sc_2004','fss_real25','fss_3rd24','fss_op2405','fss_case139','fss_tip17','mohw_oecd26','nhis_op25']},
+
+{id:'adm-icu',organ:'care',g:'icu',kind:'d',eyebrow:'중환자실 입원일당의 기준',tag:'중환자실',title:'중환자실',sub:'장비와 인력을 더 두고 집중 치료하는, 병원 안의 독립된 공간입니다',chips:['감시 장비 · 생명 유지 장비','간호사 1명당 0.92병상 (2023년 평가)','면회는 정해진 시간에'],
+ scene:'icu',img:'icu',pt:null,
+ steps:[
+  {cap:'중환자실 입원일당은 중환자실에서 치료받은 날을 따로 세는 담보입니다. 먼저 중환자실이 어떤 곳인지 봅니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.5,camY:.5,camV:1.02},dur:2200},
+  {cap:'중환자실은 감시 장비와 생명 유지 장비를 갖추고, 의료 인력을 더 배치해 집중 치료하는 독립된 공간입니다.',to:{org:1,orgX:.5,orgY:.5,orgV:1.05},dur:2400},
+  {cap:'중환자실의 침대를 옆에서 본 그림입니다. 장비를 하나씩 봅니다.',from:{view:1},cut:true,dur:1500},
+  {cap:'침대마다 환자 감시 모니터가 있습니다. 환자 상태를 계속 지켜봅니다.',to:{mon:1},dur:2600,labels:[{t:'환자 감시 모니터',at:['m',.29,-.3],o:[.13,.14]}]},
+  {cap:'스스로 쉬는 숨만으로 부족하면 인공호흡기가 호흡을 돕습니다.',to:{ven:1},dur:2800,labels:[{t:'인공호흡기',at:['m',-.565,-.07],o:[.06,-.3]}]},
+  {cap:'약과 수액은 자동 수액 주입기로 넣습니다.',to:{pmp:1},dur:2800,labels:[{t:'자동 수액 주입기',at:['m',.47,-.3],o:[-.2,.1],c:'#EDC05A'}]},
+  {cap:'의료 인력도 더 배치합니다. 2023년 평가에서 간호사 1명당 중환자실 병상은 0.92개였습니다.',to:{nur:1},dur:2400,labels:[{t:'간호 인력',at:['m',.33,.12],o:[.16,.16]}]},
+  {cap:'큰 수술 뒤나 중증 감염, 중증 외상처럼 집중 치료와 감시가 필요할 때 중환자실에서 치료합니다.',dur:1600}
+ ],
+ facts:[['어떤 곳','전문의와 간호사 등 의료 인력을 더 배치하고, 감시 장비와 생명 유지 장비로 집중 치료하는 병원 안의 독립된 공간입니다 (보건복지부).'],
+  ['누가 들어가나','중증 감염으로 인한 쇼크, 급성 의식장애, 심폐 기능의 급성 악화, 급성 중독, 심장수술이나 개복수술 같은 큰 수술 뒤, 중증 외상 등입니다 (대한중환자의학회).'],
+  ['장비','인공호흡기, 병상마다 있는 환자 감시 모니터, 자동 수액 주입기, 혈액투석 설비 등입니다 (세브란스병원 안내).'],
+  ['인공호흡기','스스로 쉬는 숨만으로 산소와 이산화탄소를 제대로 바꾸지 못할 때, 기관에 관을 넣고 기계로 호흡을 돕습니다 (대한중환자의학회).'],
+  ['인력','2023년 평가에서 간호사 1명당 중환자실 병상은 0.92개, 전담전문의 1명당 22.0개였습니다. 종합병원 이상 303기관을 평가한 결과입니다 (건강보험심사평가원).'],
+  ['병상 수','2024년 말 중환자실 병상은 12,023개로, 전체 급성기 병상의 4.1%입니다 (보건복지부).'],
+  ['면회','정해진 시간에만 할 수 있습니다. 세브란스병원 안내는 하루 두 번 20분씩, 보호자 1명입니다. 병원마다 다릅니다.'],
+  ['담보에서 확인할 것','어떤 병실을 중환자실로 보는지, 며칠까지 주는지는 가입한 약관에서 확인합니다.']],
+ cover:['중환자실 입원일당 (중환자실에 입원한 날수)','질병입원일당, 상해입원일당','어떤 병실을 중환자실로 보는지, 며칠까지 주는지는 약관에서 확인합니다.'],
+ src:['mohw_icu26','ksccm_icu','ksccm_vent','sev_icu','hira_icu4']},
+
+{id:'adm-care',organ:'care',g:'care',kind:'d',eyebrow:'간병인 담보의 기준',tag:'간병',title:'간병: 누가 곁에서 돌보나',sub:'가족, 간병인, 병원 간호 인력. 누가 돌보느냐에 따라 해당하는 담보가 다릅니다',chips:['간병인 사용일당','간병인 지원 입원일당','간호·간병통합서비스'],
+ scene:'care',img:'ward',pt:null,
+ steps:[
+  {cap:'입원하면 치료와 별개로, 곁에서 돌봐 줄 사람이 필요할 때가 있습니다.',from:{camX:.5,camY:.3,camV:.5},to:{camX:.5,camY:.5,camV:1.02},dur:2000},
+  {cap:'간병보험은 간병 서비스를 이용할 때 간병인 사용일당 같은 비용을 보장하는 보험입니다.',to:{org:1,orgX:.5,orgY:.5,orgV:1.05},dur:2200},
+  {cap:'곁에서 돌보는 사람은 크게 세 가지입니다.',from:{view:1},cut:true,dur:1400},
+  {cap:'가족이 돌보는 경우입니다. 간병인 사용일당은 비용을 내고 간병 서비스를 쓴 사실이 확인돼야 받을 수 있습니다.',to:{who:1},dur:2200,labels:[{t:'가족이 돌봄',at:['m',.27,-.12],o:[.1,-.22],c:'#EDC05A'}]},
+  {cap:'간병인을 쓰는 경우입니다. 간병인 사용일당은 쓴 뒤에 청구하고, 간병인 지원 입원일당은 보험사가 간병인을 보내 줍니다.',to:{who:2},dur:2400,labels:[{t:'간병인을 씀',at:['m',.27,-.12],o:[.1,-.22],c:'#8FD6A0'}]},
+  {cap:'간호·간병통합서비스 병동은 보호자가 머물지 않고, 간호사와 간호조무사, 지원 인력이 간호와 간병을 함께 합니다.',to:{who:3},dur:2600,labels:[{t:'간호·간병통합서비스 병동',at:['m',0,-.44]}]},
+  {cap:'이 병동을 이용하면 간병인 사용일당은 지급이 제한될 수 있습니다. 따로 보장하는 담보가 있으면 그 약관에 따라 받습니다.',dur:1600},
+  {cap:'간병인을 쓸 때는 영수증, 계약서, 이체 내역 같은 기록을 남겨 둡니다.',dur:1600}
+ ],
+ facts:[['간병인 사용일당','간병인을 쓴 뒤 보험금을 받는 담보입니다. 금융감독원은 간병 서비스에 비용을 낸 사실이 확인돼야 받을 수 있다고 안내합니다.'],
+  ['간병인 지원 입원일당','보험사가 간병인을 지원하는 담보입니다. 금융감독원이 소개한 약관은 최소 48시간 전에 보험사에 신청해야 했고, 신청 없이 간병인을 쓴 경우에는 입원일당을 지급했습니다. 약관마다 다릅니다.'],
+  ['증빙','금융감독원이 든 약관 예시는 사업자등록번호가 적힌 카드전표나 국세청에 통보된 현금영수증을 요구합니다. 부족하면 간병인사용계약서, 간병인사용확인서, 간병근무일지, 계좌이체내역 등을 요청받을 수 있습니다.'],
+  ['간호·간병통합서비스','보호자 등이 상주하지 않고 간호사, 간호조무사, 지원 인력이 팀을 이루어 간호와 간병을 하는 입원 서비스입니다. 2026년 6월 기준 829개 병원, 90,096병상입니다 (보건복지부).'],
+  ['통합서비스와 간병인 사용일당','금융감독원은 통합서비스가 급여 항목이라, 사적 간병 비용을 대상으로 하는 간병인 사용일당은 지급이 제한될 수 있다고 안내합니다. 이 서비스를 따로 보장하는 담보에 가입했다면 그 약관에 따라 받을 수 있습니다.'],
+  ['간병비 부담','보건복지부는 통합서비스로 환자 한 명당 하루 약 10.8만 원의 간병비가 줄어든다고 밝혔습니다. 입원료와 간병비 13만 원이 입원료 2.2만 원으로 줄어드는 계산입니다 (2025년). 사적 간병비는 2022년 10조 원으로 추정됩니다.']],
+ rangeTitle:'간병 담보를 나누는 기준',
+ range:`
+<div class="range"><p>간병인을 쓰는 경우</p><small>가족이 아닌 간병인이 곁에서 돌봅니다.</small>
+  <div class="range"><p>간병인 사용일당</p><small>간병인을 쓴 뒤에 보험금을 청구합니다. 비용을 낸 사실이 확인돼야 합니다.</small></div>
+  <div class="range"><p>간병인 지원 입원일당</p><small>보험사에 신청하면 보험사가 간병인을 지원합니다. 신청 없이 간병인을 쓰면 입원일당만 주는 약관이 있습니다.</small></div>
+</div>
+<div class="range" style="margin-top:10px;border-color:var(--plaque)"><p>간호·간병통합서비스 병동을 이용하는 경우</p><small>간병인 사용일당은 지급이 제한될 수 있습니다. 이 서비스를 따로 보장하는 담보에 가입했다면 그 약관에 따라 받습니다.</small></div>
+<p class="point">가입한 담보가 간병인을 쓴 뒤에 받는 것인지, 보험사가 간병인을 지원하는 것인지 먼저 확인합니다.</p>`,
+ rangeNote:'금융감독원 안내를 정리한 것입니다. 담보 이름과 지급 조건은 상품마다 다르니 가입한 약관을 확인하세요.',
+ cover:['간병인 사용일당 (간병인을 쓴 뒤 청구)','간병인 지원 입원일당 (보험사가 간병인을 지원)','간호·간병통합서비스를 따로 보장하는 담보 (약관에 있을 때)'],
+ src:['fss_care2411','fss_care25','fss_3rd24','mohw_care2609','mohw_care2604','mohw_care2312']},
+
+{id:'adm-days',organ:'care',g:'days',kind:'d',eyebrow:'담보가 겹치는 모습',tag:'하루씩 보기',title:'한 번의 입원을 하루씩',sub:'같은 입원 안에서도 날마다 해당하는 담보가 다릅니다',chips:['가상의 예시','입원 10일','중환자실 3일 · 간병인 6일'],
+ scene:'stay',base:{view:1},pt:null,
+ steps:[
+  {cap:'가상의 예시입니다. 1일째에 입원했습니다. 이 예시는 입원한 첫날부터 날수를 셉니다.',to:{sd:1},dur:1800},
+  {cap:'2일째에 수술을 받았습니다. 수술비 담보는 입원한 날수와 따로 봅니다.',to:{sd:2,sop:1},dur:2000},
+  {cap:'수술 뒤 3일 동안 중환자실에 있었습니다. 중환자실 입원일당은 이 3일을 셉니다.',to:{sd:4,sic:1},dur:3000},
+  {cap:'5일째에 일반 병실로 옮겼고, 퇴원할 때까지 6일 동안 간병인을 썼습니다.',to:{sd:10,scg:1},dur:4200},
+  {cap:'이 예시에서 세는 날수는 입원 10일, 중환자실 3일, 간병인 6일입니다. 실제로 받는 금액은 가입한 담보와 약관에 따릅니다.',to:{big:1},big:{t:'10 · 3 · 6',s:'입원 · 중환자실 · 간병인 날수',arc:0}},
+  {cap:'담보마다 세는 날이 다릅니다. 입원한 날, 중환자실에 있던 날, 간병인을 쓴 날을 따로 셉니다.',from:{big:0},dur:1400}
+ ],
+ facts:[['이 화면은 예시','날짜와 순서는 설명을 위해 만든 가상의 예시입니다. 실제 입원 기간과 경과는 병과 환자마다 다릅니다.'],
+  ['입원일당','입원한 날수를 셉니다. 이 예시는 10일입니다. 며칠째부터 세는지와 한도는 약관에 따릅니다.'],
+  ['수술비','입원한 날수와 따로 봅니다. 수술 편에서 자세히 볼 수 있습니다.'],
+  ['중환자실 입원일당','중환자실에 있던 날수를 셉니다. 이 예시는 3일입니다.'],
+  ['간병인 담보','간병인을 쓴 날수를 셉니다. 이 예시는 6일입니다. 보호자가 중환자실에 상주하지 않는 병원이 있어, 예시에서는 일반 병실로 옮긴 뒤부터 간병인을 썼습니다.'],
+  ['실제 입원 기간','2025년 35개 주요수술의 건당 입원일수는 5.6일입니다. 슬관절치환술 20.1일, 고관절치환술 18.6일처럼 긴 수술도 있습니다 (국민건강보험공단).']],
+ cover:['질병입원일당, 상해입원일당','수술비','중환자실 입원일당','간병인 사용일당 또는 간병인 지원 입원일당'],
+ src:['fss_op2405','fss_tip17','sev_icu','nhis_op25']}
 ];
 const ORG={
   heart:{name:'심장',img:'heart',lead:'심장 근육에 피를 보내는 관상동맥이 좁아지거나 막히는 병과 그 치료입니다.'},
@@ -640,7 +751,10 @@ const ORG={
     note:'어떤 치료를 쓸지는 암의 종류와 병기, 환자 상태를 보고 의사가 정합니다. 여러 치료를 함께 쓰기도 합니다.'},
   surgery:{name:'수술',img:'body',pos:'50% 21%',alt:'가슴과 팔의 동맥이 비쳐 보이는 인체 모형',lead:'보험에서 말하는 수술이 무엇인지, 병으로 받는 수술과 다쳐서 받는 수술이 어떻게 이루어지는지 봅니다.',
     groups:[['수술의 뜻 · 수술비 담보의 기준',s=>s.g==='basic'],['병으로 받는 수술 · 질병수술비',s=>s.g==='dis'],['다쳐서 받는 수술 · 상해수술비와 재해수술비',s=>s.g==='inj'],['담보를 나누는 방식 · 1~5종 수술비',s=>s.g==='grade']],
-    note:'여기서 본 수술은 이해를 돕는 예시입니다. 수술을 할지, 어떤 방법으로 할지는 의사가 환자 상태를 보고 정합니다.'}
+    note:'여기서 본 수술은 이해를 돕는 예시입니다. 수술을 할지, 어떤 방법으로 할지는 의사가 환자 상태를 보고 정합니다.'},
+  care:{name:'입원과 간병',img:'ward',alt:'병원 침대에 누운 환자와 수액 걸이를 그린 그림',lead:'보험에서 말하는 입원이 무엇인지, 중환자실은 일반 병실과 무엇이 다른지, 입원한 동안 누가 곁에서 돌보는지 봅니다.',
+    groups:[['입원의 뜻 · 입원일당',s=>s.g==='stay'],['중환자실 · 중환자실 입원일당',s=>s.g==='icu'],['간병 · 간병인 담보',s=>s.g==='care'],['한 번의 입원을 하루씩 · 담보가 겹치는 모습',s=>s.g==='days']],
+    note:'입원이 필요한지, 중환자실에서 치료할지는 의사가 환자 상태를 보고 정합니다. 담보 이름과 지급 조건은 상품마다 다릅니다.'}
 };
 const byId=Object.fromEntries(SEQ.map(s=>[s.id,s]));
 const METHODS=['주사','혈관 속 시술','몸을 여는 수술'];
@@ -651,7 +765,7 @@ function vHome(){
   const fy=y=>(y*142.22).toFixed(1);
   const small=s=>s.tag||(s.kind==='d'?'병이 생기는 과정':'치료 과정');
   return `
-  <header><p class="eyebrow">뇌 · 심장 · 암 · 수술</p>
+  <header><p class="eyebrow">뇌 · 심장 · 암 · 수술 · 입원</p>
     <h1>병과 치료 과정을 눈으로 봅니다</h1>
     <p class="lead">몸에서 보고 싶은 곳을 누르거나 아래 목록에서 고르세요.</p></header>
   <div class="home">
@@ -659,10 +773,10 @@ function vHome(){
       <img src="body.webp" alt="뇌와 심장, 온몸의 동맥이 비쳐 보이는 인체 모형">
       <a class="hot" href="#brain" style="left:${PT.brain[0]*100}%;top:${fy(PT.brain[1])}%"><span class="dot"></span><span class="tag">뇌 보기</span></a>
       <a class="hot" href="#heart" style="left:${PT.heart[0]*100}%;top:${fy(PT.heart[1])}%"><span class="dot"></span><span class="tag">심장 보기</span></a>
-      <div class="mores"><a class="more" href="#cancer">암 진단과 치료 ›</a><a class="more" href="#surgery">수술 ›</a></div>
+      <div class="mores"><a class="more" href="#cancer">암 진단과 치료 ›</a><a class="more" href="#surgery">수술 ›</a><a class="more" href="#care">입원과 간병 ›</a></div>
     </div>
     <div class="picks">
-      ${['brain','heart','cancer','surgery'].map(o=>`
+      ${['brain','heart','cancer','surgery','care'].map(o=>`
       <section class="card"><h2><a href="#${o}">${ORG[o].name}</a></h2>
         <ul class="list">${listFor(o).map(s=>`<li><a href="#${s.id}"><span>${esc(s.title)}</span><small>${small(s)} <span class="arrow">›</span></small></a></li>`).join('')}</ul>
       </section>`).join('')}
@@ -731,7 +845,7 @@ function lattice(c,x,y,len,rad,col,al){if(al<.01||rad<.5)return;const n=9,d=len/
 const COIL=(()=>{const o=[];for(let i=0;i<520;i++){const a=i*.115;let x=Math.cos(a*2.3+1.3*Math.sin(a*.7))*(.28+.62*Math.abs(Math.sin(a*.53+1))),y=Math.sin(a*1.9+1.1*Math.cos(a*.9))*(.28+.62*Math.abs(Math.cos(a*.47)));const grow=Math.min(1,.35+i/160);x*=grow;y=y*grow+(1-grow)*.55;const h=Math.hypot(x,y);if(h>.95){x*=.95/h;y*=.95/h;}o.push([x,y]);}return o;})();
 
 /* ───── 장면 값 ───── */
-const DEF={view:0,ion:0,dna:0,cat:0,lin:0,emu:0,iol:0,ray:0,apx:0,aclip:0,acut:0,abag:0,brk:0,red:0,plt:0,scr:0,heal:0,gv:0,gca:0,grd:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
+const DEF={view:0,sd:0,sop:0,sic:0,scg:0,mon:0,ven:0,pmp:0,nur:0,who:0,ion:0,dna:0,cat:0,lin:0,emu:0,iol:0,ray:0,apx:0,aclip:0,acut:0,abag:0,brk:0,red:0,plt:0,scr:0,heal:0,gv:0,gca:0,grd:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
   p:0,open:1,clot:0,xc:.56,isch:0,wire:0,cath:-.12,balloon:0,balloonOn:0,balX:-.3,stent:0,stentOn:0,stX:-.3,
   drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0,
   spread:0,fx:0,grow:1,mark:0,cdrug:0,kill:0,hurt:0,tc:0,tcn:0,brake:0,block:0,car:0,lab:0,labN:0,gene:0,
@@ -1314,6 +1428,118 @@ function drawGrade(c,W,H,S,seq,now){
     c.globalAlpha=1;}
 }
 
+/* ───── 입원 편: 입원한 날을 하루씩 세는 띠 ───── */
+const STAY={n:10,op:1,icu:[1,3],cg:[4,9]};
+function drawStay(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.textBaseline='middle';c.lineCap='round';c.lineJoin='round';
+  const n=STAY.n,gx=.215*W,gw=.685*W,cw=gw/n,rh=.135*H,y0=.4*H,fsS=Math.max(11,Math.round(H*.046)),fsM=Math.max(12,Math.round(H*.054));
+  const day=clamp(S.sd,0,n),nd=Math.round(day);
+  /* 위: 오늘이 며칠째인지 */
+  c.textAlign='left';c.fillStyle='#EAF0F8';c.font=`700 ${Math.max(15,Math.round(H*.075))}px ${FONT}`;
+  c.fillText(nd<1?'입원 전':(nd>=n&&S.sd>=n-.01?'입원 '+n+'일째 · 퇴원':'입원 '+Math.max(1,nd)+'일째'),gx-.16*W,.115*H);
+  c.textAlign='right';c.fillStyle='#6F8098';c.font=`600 ${fsS}px ${FONT}`;c.fillText('가상의 예시',gx+gw+.07*W,.115*H);
+  /* 날짜 눈금 */
+  c.textAlign='center';c.font=`600 ${fsS}px ${FONT}`;
+  for(let i=0;i<n;i++){c.fillStyle=i<day?'#A6B5CA':'#55657C';c.fillText(String(i+1),gx+cw*(i+.5),y0-.075*H);}
+  c.fillStyle='#6F8098';c.textAlign='left';c.fillText('일',gx+gw+.012*W,y0-.075*H);
+  /* 수술한 날 표시 */
+  if(S.sop>.02){const x=gx+cw*(STAY.op+.5),y=y0-.2*H,r=.036*H*(.7+.3*ease(clamp(S.sop)));c.globalAlpha=clamp(S.sop);
+    c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath();c.fillStyle='#fff';c.fill();
+    c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1.2;c.beginPath();c.moveTo(x,y+r+2);c.lineTo(x,y0-.11*H);c.stroke();
+    c.fillStyle='#EAF0F8';c.textAlign='left';c.font=`650 ${fsS}px ${FONT}`;c.fillText('수술',x+r+6,y);c.globalAlpha=1;}
+  const rows=[['입원','#86DCEB',[0,n-1],1,day],['중환자실','#EDC05A',STAY.icu,clamp(S.sic*2),clamp(S.sic*2-.6,0,1)*(STAY.icu[1]-STAY.icu[0]+1)+STAY.icu[0]],['간병인','#8FD6A0',STAY.cg,clamp(S.scg*2),clamp(S.scg*2-.6,0,1)*(STAY.cg[1]-STAY.cg[0]+1)+STAY.cg[0]]];
+  rows.forEach((r,k)=>{const a=r[3];if(a<.02)return;const y=y0+k*(rh+.045*H);c.globalAlpha=a;
+    c.textAlign='right';c.fillStyle=r[1];c.font=`700 ${fsM}px ${FONT}`;c.fillText(r[0],gx-.03*W,y+rh/2);
+    let cnt=0;
+    for(let i=0;i<n;i++){const x=gx+cw*i+1.5,inR=i>=r[2][0]&&i<=r[2][1];
+      rr(c,x,y,cw-3,rh,5);c.fillStyle=inR?'rgba(24,37,58,.95)':'rgba(24,37,58,.35)';c.fill();c.strokeStyle='rgba(39,55,79,.95)';c.lineWidth=1;c.stroke();
+      if(!inR)continue;const f=clamp(r[4]-i);if(f<.02)continue;if(f>.5)cnt++;
+      c.globalAlpha=a*f;rr(c,x+1.5,y+1.5,cw-6,rh-3,4);c.fillStyle=r[1];c.fill();c.globalAlpha=a;}
+    c.textAlign='left';c.fillStyle=cnt?'#EAF0F8':'#55657C';c.font=`700 ${fsM}px ${FONT}`;c.fillText(cnt+'일',gx+gw+.012*W,y+rh/2);});
+  c.globalAlpha=1;
+  /* 오늘 위치 */
+  if(day>.02&&day<n-.01){const x=gx+cw*Math.min(n,day);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.4;c.setLineDash([4,4]);c.beginPath();c.moveTo(x,y0-.04*H);c.lineTo(x,y0+rh+.01*H);c.stroke();c.setLineDash([]);}
+}
+
+/* ───── 입원 편: 중환자실의 침대와 장비 ───── */
+function bedSide(c,cx,cy,u,o){ /* 옆에서 본 침대와 누운 사람. o.breath: 가슴 오르내림 */
+  const bx0=cx-.46*u,bx1=cx+.5*u,by=cy+.14*u;
+  c.strokeStyle='rgba(166,181,202,.75)';c.lineWidth=2.2;c.beginPath();c.moveTo(bx0,by+.07*u);c.lineTo(bx1,by+.07*u);c.moveTo(bx0+.04*u,by+.07*u);c.lineTo(bx0+.04*u,by+.19*u);c.moveTo(bx1-.04*u,by+.07*u);c.lineTo(bx1-.04*u,by+.19*u);c.moveTo(bx0,by-.1*u);c.lineTo(bx0,by+.07*u);c.moveTo(bx1,by-.03*u);c.lineTo(bx1,by+.07*u);c.stroke();
+  rr(c,bx0+.01*u,by-.01*u,bx1-bx0-.02*u,.075*u,.03*u);c.fillStyle='rgba(134,220,235,.13)';c.fill();c.strokeStyle='rgba(134,220,235,.5)';c.lineWidth=1.4;c.stroke();
+  rr(c,bx0+.03*u,by-.05*u,.17*u,.05*u,.02*u);c.fillStyle='rgba(234,240,248,.22)';c.fill();c.strokeStyle='rgba(234,240,248,.55)';c.lineWidth=1.2;c.stroke();
+  const hx=bx0+.115*u,hy=by-.095*u,b=(o&&o.breath)||0;
+  c.beginPath();c.moveTo(hx+.07*u,by-.012*u);c.bezierCurveTo(hx+.16*u,by-(.1+.03*b)*u,hx+.36*u,by-(.105+.035*b)*u,hx+.48*u,by-.06*u);c.bezierCurveTo(hx+.62*u,by-.045*u,hx+.76*u,by-.05*u,bx1-.05*u,by-.012*u);c.closePath();
+  c.fillStyle='rgba(134,220,235,.2)';c.fill();c.strokeStyle='rgba(234,240,248,.8)';c.lineWidth=1.6;c.stroke();
+  circ(c,hx,hy,.052*u);c.fillStyle='rgba(134,220,235,.22)';c.fill();c.strokeStyle='rgba(234,240,248,.85)';c.lineWidth=1.6;c.stroke();
+  return {hx,hy,by,bx0,bx1,chest:[hx+.24*u,by-(.1+.03*b)*u],arm:[hx+.4*u,by-.07*u]};
+}
+function person(c,x,y,u,col,a,cross){ /* 서 있는 사람. (x,y)는 발 */
+  if(a<.02)return;c.save();c.globalAlpha*=a;c.strokeStyle=col;c.fillStyle=col.replace(')',',.16)').replace('rgb','rgba');c.lineWidth=2;
+  const h=.34*u;circ(c,x,y-h,.045*u);c.fillStyle='rgba(12,20,32,.9)';c.fill();c.stroke();
+  rr(c,x-.06*u,y-h+.055*u,.12*u,.17*u,.04*u);c.fillStyle='rgba(12,20,32,.9)';c.fill();c.stroke();
+  c.beginPath();c.moveTo(x-.03*u,y-h+.225*u);c.lineTo(x-.03*u,y);c.moveTo(x+.03*u,y-h+.225*u);c.lineTo(x+.03*u,y);c.stroke();
+  if(cross){c.lineWidth=1.8;c.beginPath();c.moveTo(x-.022*u,y-h+.13*u);c.lineTo(x+.022*u,y-h+.13*u);c.moveTo(x,y-h+.108*u);c.lineTo(x,y-h+.152*u);c.stroke();}
+  c.restore();
+}
+function drawIcu(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';
+  const cx=.5*W,cy=.5*H,u=H,br=S.ven>.5?.5+.5*Math.sin(now/900):.25+.25*Math.sin(now/1300);
+  /* 약을 넣는 펌프의 기둥은 침대 뒤에 있으므로 먼저 그린다 */
+  const px=cx+.47*u,py=cy-.44*u,pw=.15*u;
+  if(S.pmp>.02){c.globalAlpha=clamp(S.pmp);c.strokeStyle='rgba(166,181,202,.55)';c.lineWidth=2;c.beginPath();c.moveTo(px+pw/2,py-.03*u);c.lineTo(px+pw/2,cy+.33*u);c.stroke();c.globalAlpha=1;}
+  const g=bedSide(c,cx+.05*u,cy,u,{breath:br});
+  /* 환자감시장치 */
+  if(S.mon>.02){const a=clamp(S.mon),x=cx-.05*u,y=cy-.45*u,w=.34*u,h=.19*u;c.globalAlpha=a;
+    c.strokeStyle='rgba(166,181,202,.6)';c.lineWidth=2;c.beginPath();c.moveTo(x+w*.5,y);c.lineTo(x+w*.5,0);c.stroke();
+    rr(c,x,y,w,h,8);c.fillStyle='#0A1626';c.fill();c.strokeStyle='#86DCEB';c.lineWidth=1.8;c.stroke();
+    c.save();rr(c,x+3,y+3,w-6,h-6,6);c.clip();
+    const tr=(yy,col,fn)=>{c.strokeStyle=col;c.lineWidth=1.7;c.beginPath();for(let i=0;i<=60;i++){const t=i/60,ph=(((t*3-now/1100)%1)+1)%1,qx=x+6+t*(w-12),qy=yy-fn(ph)*h*.16;i?c.lineTo(qx,qy):c.moveTo(qx,qy);}c.stroke();};
+    tr(y+h*.34,'#8FD6A0',p=>p<.08?p/.08*.25:p<.14?1.2-(p-.08)/.06*1.7:p<.2?-.5+(p-.14)/.06*.5:(p>.32&&p<.42)?.22*Math.sin((p-.32)/.1*3.1416):0);
+    tr(y+h*.62,'#86DCEB',p=>.55*Math.max(0,Math.sin(p*6.2832))+.12*Math.sin(p*12.566));
+    tr(y+h*.86,'#EDC05A',p=>p<.4?.5*Math.sin(p/.4*3.1416):0);
+    c.restore();
+    c.strokeStyle='rgba(143,214,160,.75)';c.lineWidth=1.2;c.setLineDash([3,4]);poly(c,bez([x+w*.2,y+h],[x+w*.1,cy-.1*u],[g.chest[0]-.04*u,cy-.06*u],g.chest,18));c.stroke();c.setLineDash([]);c.globalAlpha=1;}
+  /* 인공호흡기 */
+  if(S.ven>.02){const a=clamp(S.ven),w=.16*u,h=.4*u,x=cx-.645*u,y=g.by+.19*u-h;c.globalAlpha=a;
+    rr(c,x,y,w,h,8);c.fillStyle='#0F1B2C';c.fill();c.strokeStyle='#86DCEB';c.lineWidth=1.8;c.stroke();
+    rr(c,x+w*.14,y+h*.08,w*.72,h*.3,5);c.fillStyle='#0A1626';c.fill();c.strokeStyle='rgba(134,220,235,.6)';c.lineWidth=1.2;c.stroke();
+    const bh=h*.3*(.35+.65*br);rr(c,x+w*.3,y+h*.88-bh,w*.4,bh,4);c.fillStyle='rgba(134,220,235,.55)';c.fill();
+    c.strokeStyle='rgba(134,220,235,.8)';c.lineWidth=1.3;c.beginPath();c.moveTo(x+w*.22,y+h*.27);for(let i=0;i<=20;i++){const t=i/20;c.lineTo(x+w*.22+t*w*.56,y+h*.27-Math.max(0,Math.sin((t*2-now/900)*3.1416))*h*.12);}c.stroke();
+    const tube=bez([x+w,y+h*.45],[x+w+.08*u,y+h*.1],[g.hx-.1*u,g.hy-.2*u],[g.hx+.02*u,g.hy-.045*u],22);
+    c.strokeStyle='#86DCEB';c.lineWidth=3.4;poly(c,tube);c.stroke();c.strokeStyle='rgba(12,20,32,.9)';c.lineWidth=1;c.setLineDash([1.5,4]);poly(c,tube);c.stroke();c.setLineDash([]);c.globalAlpha=1;}
+  /* 약을 넣는 펌프 */
+  if(S.pmp>.02){const a=clamp(S.pmp);
+    for(let i=0;i<3;i++){const s=clamp(S.pmp*3-i),yy=py+i*.095*u;if(s<.02)continue;c.globalAlpha=a*s;rr(c,px,yy,pw,.078*u,5);c.fillStyle='#0F1B2C';c.fill();c.strokeStyle='#EDC05A';c.lineWidth=1.6;c.stroke();
+      rr(c,px+pw*.12,yy+.02*u,pw*.45,.038*u,3);c.fillStyle='rgba(237,192,90,.35)';c.fill();circ(c,px+pw*.8,yy+.039*u,.012*u);c.fillStyle='#EDC05A';c.fill();
+      const ln=bez([px,yy+.04*u],[px-.12*u,yy+.07*u+i*.02*u],[g.arm[0]+.12*u,g.arm[1]-.16*u],g.arm,20);c.strokeStyle='rgba(237,192,90,.7)';c.lineWidth=1.3;poly(c,ln);c.stroke();
+      const k=((now/1400+i*.33)%1),q=ln[Math.min(20,Math.floor(k*20))];circ(c,q[0],q[1],2.4);c.fillStyle='#fff';c.fill();}
+    c.globalAlpha=1;}
+  /* 간호 인력 */
+  if(S.nur>.02)person(c,cx+.27*u,g.by+.2*u,u,'#86DCEB',clamp(S.nur),true);
+}
+
+/* ───── 간병 편: 누가 곁에서 돌보나 ───── */
+function drawCare(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';c.textBaseline='middle';
+  const cx=.5*W,cy=.5*H,u=H,w=S.who,m3=clamp(w-2);
+  /* 통합서비스 병동: 뒤쪽에 다른 침대들과 간호 인력 */
+  if(m3>.02){[-.36,.36].forEach(dx=>{c.save();c.globalAlpha=.34*m3;c.translate(cx+dx*u,cy-.36*u);c.scale(.5,.5);bedSide(c,0,0,u,{breath:.3});c.restore();});
+    person(c,cx,cy-.2*u,u*.5,'#86DCEB',m3*.6,true);}
+  const g=bedSide(c,cx-.07*u,cy-.07*u,u,{breath:.3+.2*Math.sin(now/1300)});
+  const fy=g.by+.2*u,pxx=cx+.27*u;
+  const a1=clamp(1-Math.abs(w-1)*1.6),a2=clamp(1-Math.abs(w-2)*1.6),a3=clamp((w-2.3)/.7);
+  person(c,pxx,fy,u,'#EDC05A',a1,false);person(c,pxx,fy,u,'#8FD6A0',a2,false);person(c,pxx,fy,u,'#86DCEB',a3,true);
+  /* 손을 내미는 팔 */
+  const aa=Math.max(a1,a2,a3);if(aa>.05){c.globalAlpha=aa;c.strokeStyle=a3>.5?'#86DCEB':a2>.5?'#8FD6A0':'#EDC05A';c.lineWidth=2;c.beginPath();c.moveTo(pxx-.055*u,fy-.24*u);c.quadraticCurveTo(pxx-.13*u,fy-.2*u+.012*u*Math.sin(now/500),pxx-.19*u,g.by-.07*u);c.stroke();c.globalAlpha=1;}
+  /* 아래: 세 가지 가운데 지금 무엇인지 */
+  const names=['가족','간병인','병원 간호 인력'],cols=['#EDC05A','#8FD6A0','#86DCEB'],fs=Math.max(11,Math.round(H*.046));
+  if(w>.3){c.font=`650 ${fs}px ${FONT}`;c.textAlign='center';
+    const ws=names.map(t=>c.measureText(t).width+22),tot=ws.reduce((p,q)=>p+q,0)+16;let x=cx-tot/2;
+    names.forEach((t,i)=>{const on=clamp(1-Math.abs(w-1-i)*1.6),bw=ws[i],y=.92*H;c.globalAlpha=clamp(w/.6)*(.45+.55*on);
+      rr(c,x,y-fs*.95,bw,fs*1.9,fs*.95);c.fillStyle=on>.5?'rgba(24,37,58,.95)':'rgba(24,37,58,.5)';c.fill();c.strokeStyle=on>.5?cols[i]:'rgba(39,55,79,.95)';c.lineWidth=on>.5?1.8:1;c.stroke();
+      c.fillStyle=on>.5?'#EAF0F8':'#8496AE';c.fillText(t,x+bw/2,y);x+=bw+8;});c.globalAlpha=1;}
+}
+
 function anchorPt(at,W,H,S){
   if(at[0]==='m')return [.5*W+at[1]*H,.5*H+at[2]*H];
   if(at[0]==='c')return [.64*W+at[1]*H,.48*H+at[2]*H];
@@ -1323,7 +1549,7 @@ function anchorPt(at,W,H,S){
   return [W/2-S.camX*iw*sc+at[1]*iw*sc,H/2-S.camY*ih*sc+at[2]*ih*sc];
 }
 function render(now){
-  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal,ion:drawIon,lens:drawLens,appx:drawAppx,bone:drawBone,grade:drawGrade})[seq.scene]||drawVessel;
+  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal,ion:drawIon,lens:drawLens,appx:drawAppx,bone:drawBone,grade:drawGrade,stay:drawStay,icu:drawIcu,care:drawCare})[seq.scene]||drawVessel;
   c.setTransform(P.dpr,0,0,P.dpr,0,0);
   if(S.view<.999){drawBody(c,W,H,S,seq,now);if(S.org>.003)drawOrgan(c,W,H,S,seq,S.org,now);}
   if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);draw3(o,W,H,S,seq,now);
