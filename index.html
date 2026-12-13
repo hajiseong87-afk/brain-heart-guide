@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뇌·심장 치료 한눈에</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="뇌와 심장의 병과 치료 과정을 움직이는 그림으로 보여 주는 설명 페이지입니다. 인체 모형에서 뇌나 심장을 누르면 협심증, 심근경색, 뇌경색, 뇌출혈이 생기는 과정과 스텐트삽입술, 관상동맥우회술, 혈전용해술, 혈전제거술, 코일색전술을 단계별 애니메이션으로 볼 수 있습니다. 어두운 의료 영상 느낌의 화면이며 치료마다 마취, 걸리는 시간, 주의할 점, 진단비 범위와 출처가 붙어 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  /* 한 가지 어두운 화면. 몸 그림의 배경색과 페이지 배경을 맞춰 그림이 화면에 녹아들게 한다.
+     배치: 위에 움직이는 그림, 바로 아래 한 줄 설명, 그 아래 사실 정리. */
+  --ink:#0C1420; --panel:#111C2D; --raise:#18253A; --line:#27374F;
+  --text:#EAF0F8; --muted:#A6B5CA;
+  --artery:#F2646A; --device:#86DCEB; --plaque:#EDC05A;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--device);outline-offset:3px;border-radius:6px}
+.wrap{max-width:780px;margin:0 auto;padding:22px 18px 56px}
+.eyebrow{font-size:14px;font-weight:650;color:var(--device);margin:0 0 6px}
+h1{font-size:clamp(24px,6.3vw,32px);line-height:1.3;font-weight:750;margin:0 0 8px;text-wrap:balance}
+h2{font-size:19px;line-height:1.4;font-weight:700;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--muted);margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 6px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--text)}
+
+/* 첫 화면 */
+.home{display:grid;gap:22px;margin-top:20px}
+.figure{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--ink);max-width:420px;width:100%;justify-self:center}
+.figure img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.hot{position:absolute;display:flex;align-items:center;gap:8px;transform:translate(-15px,-50%);text-decoration:none}
+.hot .dot{position:relative;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(242,100,106,.35);flex:none}
+.hot .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--artery);animation:ping 1.8s ease-out infinite}
+.hot .tag{background:rgba(8,14,26,.88);border:1px solid var(--device);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;white-space:nowrap}
+.hot:hover .tag{background:var(--device);color:var(--ink)}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.picks{display:grid;gap:14px;align-content:start}
+@media (min-width:740px){.home{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h2 a{text-decoration:none}
+.card h2 a:hover{color:var(--device)}
+.list{list-style:none;margin:0;padding:0;display:grid}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600}
+.list a small{color:var(--muted);font-weight:500;font-size:14px;flex:none}
+.list a:hover{color:var(--device)}
+.arrow{color:var(--device);flex:none}
+
+/* 장기 화면 */
+.organ{display:grid;gap:8px 20px;align-items:center;margin:6px 0 20px}
+.organ img{width:170px;height:170px;object-fit:cover;border-radius:18px;border:1px solid var(--line);display:block}
+@media (min-width:560px){.organ{grid-template-columns:170px minmax(0,1fr)}}
+.group{margin:22px 0 0}
+.group > p{margin:0 0 10px;font-size:14px;font-weight:650;color:var(--muted)}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 18px;text-decoration:none}
+.item:hover{border-color:var(--device)}
+.item b{font-size:18px;font-weight:700}
+.item span{grid-column:1;color:var(--muted);font-size:15px}
+.item .go{grid-column:2;grid-row:1 / span 3;font-weight:700;color:var(--ink);background:var(--device);border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap}
+.chips{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--text);background:var(--raise)}
+.alert{margin:22px 0 0;border:1px solid var(--artery);border-radius:14px;padding:12px 16px;font-size:15px;background:rgba(242,100,106,.08)}
+.alert b{color:var(--artery)}
+
+/* 보는 화면 */
+.stage{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--ink);margin-top:14px}
+@media (min-width:620px){.stage{aspect-ratio:16/10}}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{display:flex;align-items:center;gap:12px;margin-top:8px}
+.count{flex:none;font-size:13.5px;font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums}
+.segs{display:flex;gap:5px;flex:1;min-width:0}
+.seg{flex:1;min-width:0;height:22px;padding:9px 0;background:none;border:0;cursor:pointer}
+.seg i{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.seg i b{display:block;height:100%;width:0;background:var(--device)}
+.seg.past i b{width:100%}
+.cap{min-height:5.6em;font-size:18px;font-weight:600;line-height:1.55;margin:6px 0 10px}
+@media (min-width:620px){.cap{min-height:3.4em;font-size:19px}}
+.ctrl{display:flex;gap:10px}
+.btn{flex:1;min-height:50px;border-radius:13px;border:1px solid var(--line);background:var(--raise);font-weight:650;cursor:pointer}
+.btn:hover{border-color:var(--device)}
+.btn:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+.btn.main{flex:1.5;background:var(--text);color:var(--ink);border-color:var(--text);font-weight:750}
+
+.sec{margin-top:30px}
+.facts{margin:0;display:grid;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.facts div{display:grid;gap:2px 16px;padding:12px 16px;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font-size:14px;font-weight:650;color:var(--muted)}
+.facts dd{margin:0}
+@media (min-width:560px){.facts div{grid-template-columns:150px minmax(0,1fr)}}
+.method{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.method span{flex:1 1 0;min-width:96px;text-align:center;font-size:14px;font-weight:650;padding:8px 6px;border-radius:10px;border:1px solid var(--line);color:var(--muted)}
+.method span.on{background:var(--device);border-color:var(--device);color:var(--ink)}
+.range{border:1.5px solid var(--device);border-radius:16px;padding:12px 12px 12px}
+.range .range{margin-top:10px;border-color:var(--plaque)}
+.range .range .range{border-color:var(--artery)}
+.range > p{margin:0;font-weight:700;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.range > p code{font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.range > small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.point{margin:12px 0 0;padding:12px 16px;border-left:3px solid var(--plaque);background:var(--panel);border-radius:0 12px 12px 0}
+.cover{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cover li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fine{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.src{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.src a{color:var(--device)}
+.next{display:grid;gap:8px;margin-top:10px}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.foot p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.hot .dot::after{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+(()=>{
+'use strict';
+const app=document.getElementById('app');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const BG='#0C1420';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+/* ───── 그림 ───── */
+const IMG={};
+['body','heart','brain'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
+
+/* 몸 그림 위의 자리 (그림의 가로·세로를 0~1로 본 값) */
+const PT={brain:[.5,.112],heart:[.516,.30]};
+const R_WRIST=[[.23,.506],[.255,.455],[.285,.40],[.31,.33],[.335,.27],[.42,.247],[.49,.258],[.516,.295]];
+const R_GROIN_H=[[.437,.52],[.47,.47],[.5,.435],[.5,.36],[.492,.262],[.516,.295]];
+const R_GROIN_B=[[.437,.52],[.47,.47],[.5,.435],[.5,.36],[.49,.258],[.485,.21],[.49,.16],[.5,.118]];
+const R_IV=[[.25,.47],[.285,.40],[.31,.33],[.335,.27],[.42,.247],[.516,.295],[.49,.258],[.485,.21],[.49,.16],[.5,.118]];
+
+/* ───── 출처 ───── */
+const SRC={
+  snuh:{n:'서울대학교병원 의학정보, 관상동맥성형술',u:'https://www.snuh.org/health/nMedInfo/nView.do?medid=BB000357'},
+  mi:{n:'질병관리청 국가건강정보포털, 심근경색에 대해서',u:'https://health.kdca.go.kr/healthinfo/biz/health/ccvdInfo/cvcdInfo/miInfoMain.do'},
+  stroke:{n:'질병관리청 국가건강정보포털, 뇌졸중',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5495'},
+  an:{n:'질병관리청 국가건강정보포털, 뇌동맥류',u:'https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5963'},
+  cabg:{n:'서울아산병원 건강TV, 관상동맥 우회술 시술 방법',u:'https://www.amc.seoul.kr/asan/healthtv/video/videoDetail.do?videoId=1509'},
+  msd:{n:'MSD 매뉴얼 일반인용, 허혈성 뇌졸중',u:'https://www.msdmanuals.com/ko/home/%EB%87%8C-%EC%B2%99%EC%88%98-%EC%8B%A0%EA%B2%BD-%EC%9E%A5%EC%95%A0/%EB%87%8C%EC%A1%B8%EC%A4%91/%ED%97%88%ED%98%88%EC%84%B1-%EB%87%8C%EC%A1%B8%EC%A4%91'},
+  dm:{n:'데일리메디, 서울아산병원 뇌동맥류 치료 2만례 달성 (병원 발표 보도)',u:'https://dailymedi.com/news/news_view.php?wr_id=937363'}
+};
+
+const RANGE_HEART=`
+<div class="range"><p>허혈성심장질환 진단비 <code>I20~I25</code></p>
+  <small>협심증(I20), 그 밖의 급성·만성 허혈심장병(I24, I25)까지 넣은 넓은 범위</small>
+  <div class="range"><p>급성심근경색증 진단비 <code>I21~I23</code></p>
+    <small>혈관이 막혀 심장 근육이 죽는 심근경색만</small></div>
+</div>
+<p class="point">급성심근경색증 진단비만 있으면 협심증 진단은 보장되지 않습니다. 협심증은 허혈성심장질환 진단비의 범위입니다.</p>`;
+const RANGE_BRAIN=`
+<div class="range"><p>뇌혈관질환 진단비 <code>I60~I69</code></p>
+  <small>터지지 않은 뇌동맥류(I67.1) 같은 그 밖의 뇌혈관 병과 후유증까지 넣은 가장 넓은 범위</small>
+  <div class="range"><p>뇌졸중 진단비 <code>I60~I63, I65, I66</code></p>
+    <small>뇌출혈에 더해 뇌경색(I63), 뇌로 가는 동맥이 막히거나 좁아진 경우(I65, I66)</small>
+    <div class="range"><p>뇌출혈 진단비 <code>I60~I62</code></p>
+      <small>거미막밑출혈, 뇌내출혈처럼 혈관이 터진 경우만</small></div></div>
+</div>
+<p class="point">뇌출혈 진단비만 있으면 뇌경색은 보장되지 않습니다. 뇌졸중의 70~80%는 뇌경색입니다.</p>`;
+const RANGE_NOTE='흔히 쓰는 기준입니다. 질병코드 범위는 상품마다 다르니 가입한 약관의 대상 질병 분류표를 확인하세요.';
+
+/* ───── 내용 ─────
+   to: 이 단계가 끝났을 때의 값, from: 단계를 시작할 때 바로 바꿔 둘 값 */
+const HEART_ZOOM={camX:.516,camY:.30,camV:.17};
+const BRAIN_ZOOM={camX:.5,camY:.112,camV:.17};
+const H_SPOT=[.60,.585], B_SPOT=[.455,.55];
+
+const SEQ=[
+{id:'heart-disease',organ:'heart',kind:'d',title:'협심증과 심근경색',sub:'혈관이 좁아지는 병과 막히는 병',chips:['진단비 범위 함께 보기'],
+ tissue:'심장 근육',spot:H_SPOT,spotLabel:'관상동맥',
+ steps:[
+  {cap:'심장은 가슴 가운데에서 약간 왼쪽에 있습니다. 쉬지 않고 뛰려면 심장 근육도 피를 받아야 합니다.',from:{camX:.5,camY:.3,camV:.5},to:HEART_ZOOM,dur:2600},
+  {cap:'심장 겉을 감싼 붉은 혈관이 관상동맥입니다. 심장 근육에 산소와 영양을 나릅니다.',to:{org:1,spot:1,orgX:.58,orgY:.56,orgV:.72},dur:2400},
+  {cap:'관상동맥의 안쪽입니다. 건강한 혈관은 피가 막힘 없이 흐릅니다.',to:{view:1}},
+  {cap:'혈관 벽에 콜레스테롤이 쌓이면 통로가 좁아집니다. 동맥경화입니다.',to:{p:.5,open:.75},labels:[{t:'쌓인 콜레스테롤',x:.56,y:.14,tx:.56,ty:.42}]},
+  {cap:'더 좁아지면 심장 근육으로 가는 피가 모자랍니다. 이것이 협심증입니다.',to:{p:.85,open:.3,isch:.45},labels:[{t:'협심증: 좁아짐',x:.56,y:.14,tx:.56,ty:.44}]},
+  {cap:'쌓인 덩어리가 터지면 그 자리에 피떡(혈전)이 생깁니다.',to:{clot:.6,open:.12,isch:.65},labels:[{t:'혈전',x:.56,y:.14,tx:.56,ty:.5}]},
+  {cap:'혈전이 혈관을 완전히 막으면 심근경색입니다. 2~3시간 안에 심장 근육이 죽기 시작하고, 24시간이 지나면 돌이킬 수 없습니다.',to:{clot:1,open:0,isch:1},labels:[{t:'심근경색: 막힘',x:.56,y:.14,tx:.56,ty:.5,c:'#F2646A'}]}
+ ],
+ rangeTitle:'진단비는 어디까지 보장하나',range:RANGE_HEART,
+ cover:['허혈성심장질환 진단비','급성심근경색증 진단비'],src:['mi']},
+
+{id:'heart-stent',organ:'heart',kind:'t',title:'스텐트삽입술',sub:'좁아진 관상동맥을 금속 그물망으로 넓힙니다',chips:['국소마취','혈관 속 시술'],method:1,
+ tissue:'심장 근육',spot:H_SPOT,spotLabel:'좁아진 곳',route:R_WRIST,routeFrom:'손목 동맥',route2:R_GROIN_H,route2From:'또는 사타구니',
+ steps:[
+  {cap:'손목이나 사타구니의 동맥을 국소마취하고 가는 관(카테터)을 넣습니다. 가슴을 열지 않습니다.',from:{camX:.42,camY:.385,camV:.44,route:0},to:{route:.45},dur:2400},
+  {cap:'X선 영상을 보면서 관을 심장의 관상동맥 입구까지 올립니다.',to:{route:1,camX:.47,camY:.33,camV:.3},dur:2600},
+  {cap:'조영제를 넣으면 관상동맥이 X선에 보입니다. 좁아진 곳을 찾습니다.',to:{org:1,spot:1,orgX:.58,orgY:.56,orgV:.72},dur:2200},
+  {cap:'좁아진 자리의 안쪽입니다. 그 너머 심장 근육은 피가 모자랍니다.',from:{p:.85,open:.3,isch:.45},to:{view:1},labels:[{t:'좁아진 곳',x:.56,y:.14,tx:.56,ty:.44}]},
+  {cap:'가는 철선을 좁아진 곳 너머까지 먼저 통과시킵니다.',to:{wire:1},labels:[{t:'철선',x:.24,y:.9,tx:.24,ty:.56}]},
+  {cap:'철선을 따라 풍선과 스텐트(금속 그물망)를 좁아진 곳에 놓습니다.',from:{balloonOn:1,stentOn:1,balX:-.25,stX:-.25},to:{balX:.56,stX:.56},labels:[{t:'접힌 스텐트와 풍선',x:.56,y:.14,tx:.56,ty:.5}]},
+  {cap:'풍선을 부풀리면 스텐트가 펴지면서 좁아진 혈관을 넓힙니다.',to:{balloon:1,stent:1,p:.16,open:.05},dur:2600,labels:[{t:'풍선',x:.4,y:.9,tx:.47,ty:.62}]},
+  {cap:'풍선과 철선을 빼면 스텐트만 남아 혈관을 받칩니다. 피가 다시 잘 흐릅니다.',to:{balloon:0,balX:-.3,wire:0,open:1,isch:0},dur:2600,labels:[{t:'스텐트',x:.56,y:.14,tx:.56,ty:.385}]},
+  {cap:'스텐트 안에 혈전이 생기거나 다시 좁아지지 않도록, 처방받은 약을 꾸준히 먹어야 합니다.',to:{balloonOn:0},labels:[{t:'스텐트',x:.56,y:.14,tx:.56,ty:.385}]}
+ ],
+ facts:[['마취','국소마취입니다. 가슴을 열지 않습니다.'],['들어가는 길','손목 동맥 또는 사타구니 동맥'],['걸리는 시간','좁아진 곳을 찾는 검사에 30분~1시간, 넓히는 치료는 상태에 따라 몇 시간이 더 걸릴 수 있습니다.'],['흔한 불편','관을 넣은 자리에 피멍(혈종)이 생길 수 있습니다. 대부분 저절로 없어집니다.'],['드문 합병증','부정맥, 뇌경색·뇌출혈, 조영제 알레르기. 고령이거나 동맥경화가 심하면 더 잘 생깁니다.'],['시술 뒤','처방약을 꾸준히 먹고, 직후에는 무거운 물건 들기와 무리한 운동을 피합니다.'],['입원 기간','병원과 상태에 따라 다릅니다. 참고한 자료에는 숫자가 없습니다.']],
+ cover:['심장 수술·치료비','질병수술비, 1~5종 수술비 (몇 종인지는 약관마다 다릅니다)'],src:['snuh']},
+
+{id:'heart-bypass',organ:'heart',kind:'t',title:'관상동맥우회술',sub:'막힌 곳을 돌아가는 새 혈관 길을 만듭니다',chips:['전신마취','가슴뼈를 여는 수술','3~5시간'],method:2,y0:.6,
+ tissue:'심장 근육',spot:H_SPOT,spotLabel:'막힌 곳',
+ steps:[
+  {cap:'스텐트로 해결하기 어려울 때 하는 수술입니다. 전신마취를 하고 가슴뼈를 열어 진행합니다.',from:{camX:.5,camY:.3,camV:.46,incision:0},to:{incision:1,camX:.5,camY:.3,camV:.3},dur:2600},
+  {cap:'여러 곳이 막혔거나 막힌 모양이 복잡하면, 뚫는 대신 돌아가는 길을 만듭니다.',to:{org:1,spot:1,orgX:.58,orgY:.56,orgV:.72},dur:2200},
+  {cap:'꽉 막힌 관상동맥의 안쪽입니다. 그 너머 심장 근육은 피를 받지 못합니다.',from:{p:.85,clot:1,open:0,isch:1},to:{view:1},labels:[{t:'막힌 곳',x:.56,y:.9,tx:.56,ty:.64}]},
+  {cap:'몸의 다른 곳에서 떼어 온 혈관을 막힌 곳 너머에 이어 붙입니다.',to:{graft:1},dur:3000,labels:[{t:'새로 이은 혈관',x:.4,y:.32}]},
+  {cap:'피가 새 길로 돌아서 심장 근육까지 갑니다. 막힌 곳은 그대로 두고 길을 새로 낸 것입니다.',to:{gflow:1,isch:0},dur:2600,labels:[{t:'새로 이은 혈관',x:.4,y:.32}]}
+ ],
+ facts:[['마취','전신마취'],['방법','가슴뼈(흉골)를 열고 수술합니다.'],['걸리는 시간','보통 3~5시간'],['중환자실','수술 뒤 1~2일. 인공호흡기를 단 채로 지냅니다.'],['일반 병실','약 1주일 회복한 뒤 퇴원합니다.'],['회복','가슴뼈가 다시 붙기까지 약 2개월. 그동안 격렬한 운동은 피합니다.'],['합병증','출혈, 절개 부위 감염, 뇌졸중, 전신마취 부작용, 수술 뒤 폐렴']],
+ cover:['심장 수술·치료비','질병수술비, 1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','입원비, 중환자실 입원비, 간병비 (중환자실 1~2일과 병실 약 1주일)'],src:['cabg','snuh']},
+
+{id:'brain-disease',organ:'brain',kind:'d',title:'뇌경색과 뇌출혈',sub:'뇌혈관이 막히는 병과 터지는 병',chips:['진단비 범위 함께 보기'],y0:.62,
+ tissue:'뇌 조직',spot:B_SPOT,spotLabel:'뇌동맥',
+ steps:[
+  {cap:'뇌는 목을 지나 올라온 동맥으로 피를 받습니다.',from:{camX:.5,camY:.22,camV:.46},to:BRAIN_ZOOM,dur:2600},
+  {cap:'뇌 속으로 가지를 뻗은 붉은 혈관이 뇌동맥입니다. 피가 끊기면 몇 시간 안에 돌이킬 수 없는 손상이 남습니다.',to:{org:1,spot:1,orgX:.48,orgY:.52,orgV:.8},dur:2400},
+  {cap:'뇌혈관의 안쪽입니다. 건강한 혈관은 피가 막힘 없이 흐릅니다.',from:{p:.22},to:{view:1}},
+  {cap:'피떡(혈전)이 뇌혈관을 막으면 뇌경색입니다. 뇌졸중의 70~80%가 뇌경색입니다.',from:{xc:-.15,clot:1},to:{xc:.56,open:0,isch:1},dur:2600,labels:[{t:'뇌경색: 막힘',x:.56,y:.3,tx:.56,ty:.58}]},
+  {cap:'혈관이 터지면 뇌출혈입니다. 뇌 안에 피가 고입니다. 뇌내출혈은 대부분 고혈압이 원인입니다.',cut:true,from:{clot:0,open:1,isch:0,p:0},to:{bleed:1,isch:.5},dur:2600,labels:[{t:'뇌출혈: 터짐',x:.82,y:.12,tx:.66,ty:.26,c:'#F2646A'}]},
+  {cap:'혈관 벽이 약해져 꽈리처럼 부푼 것이 뇌동맥류입니다. 터지기 전에는 대부분 증상이 없습니다.',cut:true,from:{bleed:0,isch:0},to:{an:1},dur:2600,labels:[{t:'뇌동맥류',x:.84,y:.12,tx:.68,ty:.24}]},
+  {cap:'뇌동맥류가 터지면 거미막밑출혈이 됩니다. 병원에 닿기 전에 숨질 수도 있는 위급한 출혈입니다.',to:{bleedA:1,isch:.6},dur:2200,labels:[{t:'거미막밑출혈',x:.84,y:.3,tx:.72,ty:.16,c:'#F2646A'}]}
+ ],
+ rangeTitle:'진단비는 어디까지 보장하나',range:RANGE_BRAIN,
+ cover:['뇌혈관질환 진단비','뇌졸중 진단비','뇌출혈 진단비'],src:['stroke','an']},
+
+{id:'brain-thrombolysis',organ:'brain',kind:'t',title:'혈전용해술',sub:'뇌혈관을 막은 혈전을 약으로 녹입니다',chips:['정맥 주사','4시간 30분 안에'],method:0,
+ tissue:'뇌 조직',spot:B_SPOT,spotLabel:'막힌 곳',route:R_IV,routeFrom:'팔 정맥 주사',
+ steps:[
+  {cap:'팔 정맥에 주사로 혈전을 녹이는 약(tPA)을 넣습니다. 몸을 여는 수술이 아닙니다.',from:{camX:.42,camY:.3,camV:.5,route:0},to:{route:1},dur:3400},
+  {cap:'약은 피를 타고 온몸을 돌아 뇌의 막힌 혈관까지 갑니다.',to:{org:1,spot:1,orgX:.48,orgY:.52,orgV:.8},dur:2200},
+  {cap:'뇌혈관을 막고 있는 혈전입니다. 그 너머 뇌 조직은 피를 받지 못하고 있습니다.',from:{p:.22,clot:1,open:0,isch:1},to:{view:1},labels:[{t:'혈전',x:.56,y:.14,tx:.56,ty:.5}]},
+  {cap:'약이 혈전에 닿아 녹이기 시작합니다.',to:{drug:1,clot:.6,open:.12},dur:3000,labels:[{t:'혈전을 녹이는 약',x:.22,y:.14,tx:.22,ty:.46}]},
+  {cap:'혈전이 녹아 길이 열리면 피가 다시 흐릅니다. 잘 되면 증상이 바로 좋아지기 시작합니다.',to:{clot:0,open:1,isch:.15,drug:.25},dur:3200},
+  {cap:'이 약은 뇌경색이 생기고 4시간 30분 안에만 쓸 수 있습니다. 증상이 보이면 바로 119에 전화해야 하는 이유입니다.',to:{big:1,drug:0},big:{t:'4시간 30분',s:'약을 쓸 수 있는 시간'}}
+ ],
+ facts:[['방법','정맥 주사로 약을 넣습니다.'],['쓸 수 있는 시간','뇌경색이 생긴 때부터 4시간 30분까지'],['실제로 받는 사람','전체 뇌졸중 환자의 10.7%'],['위험','약이 뇌와 다른 부위에 출혈을 일으킬 수 있습니다. 뇌출혈이 있거나 출혈 위험이 큰 사람에게는 쓰지 못합니다.'],['잘 되면','증상이 바로 좋아지기 시작하고, 며칠 안에 회복되는 것을 기대할 수 있습니다.']],
+ cover:['혈전용해치료비','주사 치료라서 수술비 담보로는 보장되지 않을 수 있습니다. 혈전용해치료비 담보가 따로 있는지 확인하세요.'],src:['stroke','msd']},
+
+{id:'brain-thrombectomy',organ:'brain',kind:'t',title:'혈전제거술',sub:'관을 넣어 혈전을 직접 꺼냅니다',chips:['혈관 속 시술','6시간, 길게는 24시간 안에'],method:1,
+ tissue:'뇌 조직',spot:B_SPOT,spotLabel:'막힌 곳',route:R_GROIN_B,routeFrom:'허벅지 동맥',
+ steps:[
+  {cap:'허벅지나 손목의 동맥으로 긴 관(카테터)을 넣어 뇌혈관까지 올립니다.',from:{camX:.5,camY:.32,camV:.52,route:0},to:{route:1},dur:3400},
+  {cap:'큰 뇌혈관이 혈전으로 막힌 환자에게 시도합니다.',to:{org:1,spot:1,orgX:.48,orgY:.52,orgV:.8},dur:2200},
+  {cap:'큰 뇌혈관을 막은 혈전입니다. 그 너머 뇌 조직은 피를 받지 못하고 있습니다.',from:{p:.2,clot:1,open:0,isch:1},to:{view:1},labels:[{t:'혈전',x:.56,y:.14,tx:.56,ty:.5}]},
+  {cap:'가는 관이 혈전을 뚫고 지나갑니다.',to:{cath:.7},dur:2400,labels:[{t:'카테터',x:.2,y:.9,tx:.2,ty:.58}]},
+  {cap:'관 끝에서 그물망 모양의 기구를 펼쳐 혈전을 붙잡습니다.',to:{ret:1,cath:.44},dur:2400,labels:[{t:'그물망 기구',x:.56,y:.9,tx:.56,ty:.66}]},
+  {cap:'그물망째 당겨 혈전을 몸 밖으로 꺼냅니다.',to:{xc:-.3,cath:-.12,open:.9,isch:.35},dur:3200},
+  {cap:'막힌 길이 열리고 피가 다시 흐릅니다.',to:{open:1,isch:.12}}
+ ],
+ facts:[['대상','큰 뇌혈관이 혈전으로 막힌 일부 환자'],['할 수 있는 시간','증상이 생기고 6시간 이내. 환자 상황에 따라 24시간까지 시도합니다.'],['들어가는 길','허벅지나 손목의 동맥'],['실제로 받는 사람','전체 뇌졸중 환자의 3.6%'],['4시간 30분이 지났어도','이 시술은 할 수 있는 경우가 있으니 빨리 병원에 가야 합니다.']],
+ cover:['뇌혈관 수술·치료비','질병수술비, 1~5종 수술비 (몇 종인지는 약관마다 다릅니다)'],src:['stroke']},
+
+{id:'brain-coil',organ:'brain',kind:'t',title:'코일색전술',sub:'뇌동맥류를 코일로 메워 터지지 않게 합니다',chips:['혈관 속 시술','머리뼈를 열지 않음'],method:1,y0:.62,
+ tissue:'뇌 조직',spot:[.43,.52],spotLabel:'뇌동맥류',route:R_GROIN_B,routeFrom:'다리 혈관',
+ steps:[
+  {cap:'다리나 손목의 혈관으로 가는 관을 넣어 뇌혈관까지 올립니다. 머리뼈를 열지 않습니다.',from:{camX:.5,camY:.32,camV:.52,route:0},to:{route:1},dur:3400},
+  {cap:'뇌동맥류는 주로 뇌혈관이 갈라지는 자리의 약한 벽에 생깁니다.',to:{org:1,spot:1,orgX:.46,orgY:.52,orgV:.8},dur:2200},
+  {cap:'혈관 벽이 꽈리처럼 부푼 뇌동맥류입니다. 피가 안으로 돌아 들어가며 벽을 누릅니다.',from:{an:1},to:{view:1},labels:[{t:'뇌동맥류',x:.84,y:.12,tx:.68,ty:.24}]},
+  {cap:'아주 가는 관(미세도관)을 꽈리 안으로 넣습니다.',to:{mc:1},dur:2600,labels:[{t:'미세도관',x:.2,y:.94,tx:.2,ty:.69}]},
+  {cap:'백금으로 만든 얇고 부드러운 코일을 꽈리 안에 채워 넣습니다.',to:{coil:1},dur:4200,labels:[{t:'백금 코일',x:.84,y:.12,tx:.66,ty:.26}]},
+  {cap:'코일이 꽈리를 메우면 피가 더 들어가지 못합니다. 관은 빼고 코일만 남깁니다.',to:{mc:0},dur:2200},
+  {cap:'다른 방법도 있습니다. 머리뼈를 열고 꽈리의 목을 클립으로 집는 수술, 클립결찰술입니다.',cut:true,from:{coil:0},to:{clip:1},dur:2800,labels:[{t:'클립',x:.86,y:.6,tx:.78,ty:.45}]}
+ ],
+ facts:[['코일색전술','머리뼈를 열지 않습니다. 몸에 부담이 덜하고 입원 기간이 짧아 고령에서도 할 수 있습니다.'],['코일의 단점','수술보다 재발률이 높습니다. 오랜 기간 추적검사와 항혈소판제 복용이 필요할 수 있습니다.'],['클립결찰술','머리뼈를 여는 수술이라 부담이 더 크지만, 성공하면 재발률이 낮습니다.'],['터지기 전 치료','터지지 않은 뇌동맥류는 수술 뒤 특별한 합병증이 없는 것이 일반적입니다.'],['참고 성적','서울아산병원 2016~2025년, 터지지 않은 뇌동맥류. 주요 합병증 또는 사망·중증 후유장애가 코일색전술 1.7%, 클립결찰술 3.5%. 한 병원의 성적입니다.']],
+ cover:['뇌혈관 수술·치료비','질병수술비, 1~5종 수술비 (몇 종인지는 약관마다 다릅니다)','터지지 않은 뇌동맥류 진단(I67.1)은 뇌혈관질환 진단비의 범위입니다.'],src:['an','dm']}
+];
+const ORG={
+  heart:{name:'심장',img:'heart',lead:'심장 근육에 피를 보내는 관상동맥이 좁아지거나 막히는 병과 그 치료입니다.'},
+  brain:{name:'뇌',img:'brain',lead:'뇌혈관이 막히거나 터지는 병과 그 치료입니다.'}
+};
+const byId=Object.fromEntries(SEQ.map(s=>[s.id,s]));
+const METHODS=['주사','혈관 속 시술','몸을 여는 수술'];
+
+/* ───── 화면 만들기 ───── */
+function listFor(o){return SEQ.filter(s=>s.organ===o);}
+function vHome(){
+  const fy=y=>(y*142.22).toFixed(1);
+  return `
+  <header><p class="eyebrow">뇌·심장 편</p>
+    <h1>뇌와 심장의 병, 치료 과정을 눈으로 봅니다</h1>
+    <p class="lead">몸에서 보고 싶은 곳을 누르세요.</p></header>
+  <div class="home">
+    <div class="figure">
+      <img src="body.webp" alt="뇌와 심장, 온몸의 동맥이 비쳐 보이는 인체 모형">
+      <a class="hot" href="#brain" style="left:${PT.brain[0]*100}%;top:${fy(PT.brain[1])}%"><span class="dot"></span><span class="tag">뇌 보기</span></a>
+      <a class="hot" href="#heart" style="left:${PT.heart[0]*100}%;top:${fy(PT.heart[1])}%"><span class="dot"></span><span class="tag">심장 보기</span></a>
+    </div>
+    <div class="picks">
+      ${['brain','heart'].map(o=>`
+      <section class="card"><h2><a href="#${o}">${ORG[o].name}</a></h2>
+        <ul class="list">${listFor(o).map(s=>`<li><a href="#${s.id}"><span>${esc(s.title)}</span><small>${s.kind==='d'?'병이 생기는 과정':'치료 과정'} <span class="arrow">›</span></small></a></li>`).join('')}</ul>
+      </section>`).join('')}
+    </div>
+  </div>${foot()}`;
+}
+function vOrgan(o){
+  const g=ORG[o], ds=listFor(o).filter(s=>s.kind==='d'), ts=listFor(o).filter(s=>s.kind==='t');
+  const item=s=>`<a class="item" href="#${s.id}"><b>${esc(s.title)}</b><span>${esc(s.sub)}</span>
+    <div class="chips">${s.chips.map(c=>`<i class="chip" style="font-style:normal">${esc(c)}</i>`).join('')}</div><em class="go" style="font-style:normal">보기</em></a>`;
+  return `
+  <a class="back" href="#home">‹ 몸 전체로</a>
+  <div class="organ"><img src="${g.img}.webp" alt="${g.name} 모형">
+    <div><h1>${g.name}</h1><p class="lead">${g.lead}</p></div></div>
+  <section class="group"><p>병이 생기는 과정 · 진단비</p><div class="items">${ds.map(item).join('')}</div></section>
+  <section class="group"><p>치료 과정 · 수술비와 치료비</p><div class="items">${ts.map(item).join('')}</div></section>
+  ${o==='brain'?'<p class="alert"><b>뇌졸중이 의심되면 바로 119.</b> 혈전을 녹이거나 꺼내는 치료는 정해진 시간 안에만 할 수 있습니다.</p>':''}
+  ${foot()}`;
+}
+function vPlayer(s){
+  const g=ORG[s.organ], others=listFor(s.organ).filter(x=>x.id!==s.id);
+  return `
+  <a class="back" href="#${s.organ}">‹ ${g.name}</a>
+  <p class="eyebrow">${s.kind==='d'?'병이 생기는 과정':'치료 과정'}</p>
+  <h1>${esc(s.title)}</h1><p class="lead">${esc(s.sub)}</p>
+  <div class="stage"><canvas id="cv" role="img" aria-label="${esc(s.title)} 과정을 보여 주는 움직이는 그림"></canvas></div>
+  <div class="bar"><div class="segs" id="segs">${s.steps.map((_,i)=>`<button class="seg" type="button" data-i="${i}" aria-label="${i+1}번째 장면으로"><i><b></b></i></button>`).join('')}</div><span class="count" id="count"></span></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <div class="ctrl"><button class="btn" id="prev" type="button">‹ 이전</button><button class="btn main" id="play" type="button">재생</button><button class="btn" id="next" type="button">다음 ›</button></div>
+  ${s.facts?`<section class="sec"><h2>한눈에 보기</h2>
+    ${s.method!=null?`<div class="method" aria-label="치료 방식">${METHODS.map((m,i)=>`<span class="${i===s.method?'on':''}">${m}</span>`).join('')}</div>`:''}
+    <dl class="facts">${s.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl></section>`:''}
+  ${s.range?`<section class="sec"><h2>${s.rangeTitle}</h2>${s.range}<p class="fine">${RANGE_NOTE}</p></section>`:''}
+  <section class="sec"><h2>${s.kind==='d'?'관련된 담보':'함께 확인할 담보'}</h2>
+    <ul class="cover">${s.cover.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+    <p class="fine">보장 여부와 금액은 가입한 상품의 약관을 따릅니다.</p></section>
+  <section class="sec"><h2>출처</h2><ul class="src">${s.src.map(k=>`<li><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].n)}</a></li>`).join('')}</ul></section>
+  <section class="sec"><h2>${g.name}의 다른 내용</h2><div class="next">${others.map(x=>`<a class="item" href="#${x.id}"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span><em class="go" style="font-style:normal">보기</em></a>`).join('')}</div></section>
+  ${foot()}`;
+}
+function foot(){return `<footer class="foot"><p>일반적인 의학 정보를 이해하기 쉽게 그린 것입니다. 그림은 실제 모습을 단순하게 바꾼 것이며, 진단과 치료는 의사가 환자 상태를 보고 정합니다.</p><p>특정 보험 상품의 안내가 아닙니다.</p></footer>`;}
+
+/* ───── 그리기 도구 ───── */
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0,r),0,6.2832);}
+function bez(p0,p1,p2,p3,n){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]);}return o;}
+function smooth(p,n=10){if(p.length<3)return p;const o=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c2=p[i+1],d=p[Math.min(p.length-1,i+2)];for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;o.push([.5*((2*b[0])+(-a[0]+c2[0])*t+(2*a[0]-5*b[0]+4*c2[0]-d[0])*t2+(-a[0]+3*b[0]-3*c2[0]+d[0])*t3),.5*((2*b[1])+(-a[1]+c2[1])*t+(2*a[1]-5*b[1]+4*c2[1]-d[1])*t2+(-a[1]+3*b[1]-3*c2[1]+d[1])*t3)]);}}o.push(p[p.length-1]);return o;}
+function partial(pts,f){f=clamp(f);let tot=0;const L=[0];for(let i=1;i<pts.length;i++){tot+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(tot);}const tg=tot*f,o=[pts[0]];for(let i=1;i<pts.length;i++){if(L[i]<=tg)o.push(pts[i]);else{const k=(tg-L[i-1])/((L[i]-L[i-1])||1);o.push([lerp(pts[i-1][0],pts[i][0],k),lerp(pts[i-1][1],pts[i][1],k)]);break;}}return o;}
+function poly(c,pts){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));}
+function pill(c,t,x,y,W,col){const fs=13;c.font=`650 ${fs}px ${FONT}`;const w=c.measureText(t).width+20,h=fs+13;const px=clamp(x-w/2,6,W-w-6),py=y-h/2;
+  c.fillStyle='rgba(8,14,26,.88)';rr(c,px,py,w,h,h/2);c.fill();c.strokeStyle=col||'rgba(134,220,235,.85)';c.lineWidth=1.2;c.stroke();
+  c.fillStyle='#EAF0F8';c.textBaseline='middle';c.textAlign='left';c.fillText(t,px+10,py+h/2+.5);return {x:px,y:py,w,h};}
+function feather(c,x,y,w,h){const e=Math.min(w,h)*.07;let g;
+  g=c.createLinearGradient(x,0,x+e,0);g.addColorStop(0,BG);g.addColorStop(1,'rgba(12,20,32,0)');c.fillStyle=g;c.fillRect(x-1,y-1,e+1,h+2);
+  g=c.createLinearGradient(x+w,0,x+w-e,0);g.addColorStop(0,BG);g.addColorStop(1,'rgba(12,20,32,0)');c.fillStyle=g;c.fillRect(x+w-e,y-1,e+1,h+2);
+  g=c.createLinearGradient(0,y,0,y+e);g.addColorStop(0,BG);g.addColorStop(1,'rgba(12,20,32,0)');c.fillStyle=g;c.fillRect(x-1,y-1,w+2,e+1);
+  g=c.createLinearGradient(0,y+h,0,y+h-e);g.addColorStop(0,BG);g.addColorStop(1,'rgba(12,20,32,0)');c.fillStyle=g;c.fillRect(x-1,y+h-e,w+2,e+1);}
+const NOI=[1,.9,1.08,.86,1.04,.95,1.1,.88,1.02,.92,1.07,.87,1,.94,1.09,.9];
+function blob(c,x,y,r,now,k){if(r<1)return;const n=16,p=[];for(let i=0;i<n;i++){const a=i/n*6.2832,q=r*(.84+.24*NOI[(i+k)%16])*(1+.035*Math.sin(now/600+i*1.7));p.push([x+Math.cos(a)*q,y+Math.sin(a)*q]);}
+  c.beginPath();for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(!i){const z=p[n-1];c.moveTo((z[0]+a[0])/2,(z[1]+a[1])/2);}c.quadraticCurveTo(a[0],a[1],m[0],m[1]);}c.closePath();
+  const g=c.createRadialGradient(x,y,r*.1,x,y,r*1.1);g.addColorStop(0,'rgba(226,58,70,.96)');g.addColorStop(1,'rgba(150,22,38,.9)');c.fillStyle=g;c.fill();}
+function lattice(c,x,y,len,rad,col,al){if(al<.01||rad<.5)return;const n=9,d=len/n,x0=x-len/2;c.save();c.strokeStyle=col;c.lineCap='round';
+  c.globalAlpha=al*.42;c.lineWidth=1;c.beginPath();for(let i=0;i<n;i++){c.moveTo(x0+i*d,y-rad);c.lineTo(x0+(i+1)*d,y+rad);c.moveTo(x0+i*d,y+rad);c.lineTo(x0+(i+1)*d,y-rad);}c.stroke();
+  c.globalAlpha=al;c.lineWidth=2.2;const z=Math.min(4,rad*.3);c.beginPath();for(let i=0;i<n;i++){c.moveTo(x0+i*d,y-rad);c.lineTo(x0+(i+.5)*d,y-rad+z);c.lineTo(x0+(i+1)*d,y-rad);c.moveTo(x0+i*d,y+rad);c.lineTo(x0+(i+.5)*d,y+rad-z);c.lineTo(x0+(i+1)*d,y+rad);}c.stroke();c.restore();}
+const COIL=(()=>{const o=[];for(let i=0;i<520;i++){const a=i*.115;let x=Math.cos(a*2.3+1.3*Math.sin(a*.7))*(.28+.62*Math.abs(Math.sin(a*.53+1))),y=Math.sin(a*1.9+1.1*Math.cos(a*.9))*(.28+.62*Math.abs(Math.cos(a*.47)));const grow=Math.min(1,.35+i/160);x*=grow;y=y*grow+(1-grow)*.55;const h=Math.hypot(x,y);if(h>.95){x*=.95/h;y*=.95/h;}o.push([x,y]);}return o;})();
+
+/* ───── 장면 값 ───── */
+const DEF={view:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
+  p:0,open:1,clot:0,xc:.56,isch:0,wire:0,cath:-.12,balloon:0,balloonOn:0,balX:-.3,stent:0,stentOn:0,stX:-.3,
+  drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0};
+const P={seq:null,k:0,t:0,auto:false,done:false,S:{},raf:0,last:0,cells:[],drugs:[],gph:0};
+
+function drawBody(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const im=IMG.body,iw=im.ok?im.el.naturalWidth:756,ih=im.ok?im.el.naturalHeight:1344;
+  const sc=H/(S.camV*ih),dx=W/2-S.camX*iw*sc,dy=H/2-S.camY*ih*sc;
+  if(im.ok){c.drawImage(im.el,dx,dy,iw*sc,ih*sc);feather(c,dx,dy,iw*sc,ih*sc);}
+  const M=p=>[dx+p[0]*iw*sc,dy+p[1]*ih*sc];
+  c.lineCap='round';c.lineJoin='round';
+  if(seq.route2){const q=smooth(seq.route2.map(M));c.save();c.globalAlpha=.75;c.setLineDash([3,7]);c.strokeStyle='rgba(134,220,235,.9)';c.lineWidth=2;poly(c,q);c.stroke();c.restore();
+    const a=q[0];circ(c,a[0],a[1],5);c.fillStyle='rgba(134,220,235,.9)';c.fill();if(seq.route2From)pill(c,seq.route2From,a[0]+8,a[1]+26,W,'rgba(134,220,235,.5)');}
+  if(seq.route){const q=smooth(seq.route.map(M));const a=q[0];
+    if(S.route>.004){const d=partial(q,S.route);c.strokeStyle='rgba(134,220,235,.35)';c.lineWidth=9;poly(c,d);c.stroke();c.strokeStyle='#86DCEB';c.lineWidth=3.4;poly(c,d);c.stroke();c.strokeStyle='#fff';c.lineWidth=1.2;poly(c,d);c.stroke();
+      const e=d[d.length-1];circ(c,e[0],e[1],6);c.fillStyle='#fff';c.fill();circ(c,e[0],e[1],10+2*Math.sin(now/200));c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.5;c.stroke();}
+    circ(c,a[0],a[1],7);c.fillStyle='#86DCEB';c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();
+    if(seq.routeFrom)pill(c,seq.routeFrom,a[0]-10,a[1]-24,W);}
+  const o=M(PT[seq.organ]);const pr=15+3*Math.sin(now/260);c.globalAlpha=clamp(1-S.org*2)*clamp((S.camV-.2)/.1+.35);circ(c,o[0],o[1],pr);c.fillStyle='rgba(242,100,106,.18)';c.fill();c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.stroke();c.globalAlpha=1;
+  if(S.incision>.01){const d=partial([M([.5,.243]),M([.5,.35])],S.incision);c.save();c.setLineDash([7,6]);c.strokeStyle='#fff';c.lineWidth=3;poly(c,d);c.stroke();c.restore();
+    if(S.incision>.6){const e=d[d.length-1];c.globalAlpha=clamp((S.incision-.6)/.4);pill(c,'가슴뼈를 여는 자리',e[0]+78,e[1]-18,W);c.globalAlpha=1;}}
+}
+function drawOrgan(c,W,H,S,seq,a,now){
+  c.globalAlpha=a;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const im=IMG[seq.organ];if(!im.ok){c.globalAlpha=1;return;}
+  const iw=im.el.naturalWidth,ih=im.el.naturalHeight,sc=H/(S.orgV*ih),dx=W/2-S.orgX*iw*sc,dy=H/2-S.orgY*ih*sc;
+  c.drawImage(im.el,dx,dy,iw*sc,ih*sc);feather(c,dx,dy,iw*sc,ih*sc);
+  if(S.spot>.01&&seq.spot){const x=dx+seq.spot[0]*iw*sc,y=dy+seq.spot[1]*ih*sc;c.globalAlpha=a*S.spot;
+    const r=H*.075+3*Math.sin(now/260);circ(c,x,y,r);c.strokeStyle='#fff';c.lineWidth=2.2;c.stroke();circ(c,x,y,r+7);c.strokeStyle='rgba(134,220,235,.55)';c.lineWidth=1.5;c.stroke();
+    if(seq.spotLabel)pill(c,seq.spotLabel,x,y-r-22,W);}
+  c.globalAlpha=1;
+}
+function drawVessel(c,W,H,S,seq,now){
+  const y0=H*(seq.y0||.54),R=H*.165,T=Math.max(6,H*.04),xb=.56*W,wp=W*.11;
+  const gs=u=>Math.exp(-u*u);
+  const tp=x=>S.p*R*.98*gs((x-xb)/wp),bp=x=>S.p*R*.8*gs((x-xb-.03*W)/(wp*.9));
+  const yT=x=>y0-R+tp(x),yB=x=>y0+R-bp(x);
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(132,50,64,.09)';c.fillRect(0,0,W,H);
+  /* 혈관 너머의 조직: 피가 모자라면 잿빛으로 */
+  const tc=[lerp(140,66,S.isch),lerp(52,74,S.isch),lerp(66,96,S.isch)].map(Math.round).join(',');
+  let g=c.createLinearGradient(.56*W,0,.78*W,0);g.addColorStop(0,`rgba(${tc},0)`);g.addColorStop(1,`rgba(${tc},.6)`);
+  c.fillStyle=g;c.fillRect(.56*W,0,.44*W,y0-R-T-2);c.fillRect(.56*W,y0+R+T+2,.44*W,H);
+  c.font=`650 12.5px ${FONT}`;c.textAlign='right';c.textBaseline='alphabetic';c.fillStyle=S.isch>.3?'#D3DBEA':'#F0C4C9';
+  c.fillText(seq.tissue+(S.isch>.75?' · 피가 끊김':S.isch>.3?' · 피가 모자람':''),W-12,H-11);
+  /* 꽈리, 새어 나온 피, 우회 혈관은 혈관 벽보다 먼저 */
+  const xa=.56*W,rs=S.an*H*.19,cy=y0-R-T-rs*.92;
+  if(S.bleedA>.01)blob(c,xa+rs*.8,cy-rs*.55,S.bleedA*H*.2,now,3);
+  if(S.an>.01){circ(c,xa,cy,rs+T*.75);c.fillStyle='#A84855';c.fill();c.strokeStyle='rgba(255,200,205,.3)';c.lineWidth=1;c.stroke();}
+  if(S.bleed>.01)blob(c,xb+W*.02,y0-R-T-S.bleed*H*.1,S.bleed*H*.22,now,0);
+  const gw=H*.085,gin=gw-Math.max(6,gw*.4);let gpts=null;
+  if(S.graft>.004){gpts=bez([.14*W,-16],[.18*W,y0-R-T-.10*H],[.60*W,y0-R-T-.36*H],[.80*W,y0-R-T*.3],44);c.lineCap='round';c.lineJoin='round';
+    const d=partial(gpts,S.graft);c.strokeStyle='#BF6875';c.lineWidth=gw;poly(c,d);c.stroke();c.strokeStyle='#7A1828';c.lineWidth=gin;poly(c,d);c.stroke();}
+  /* 혈관 벽 */
+  g=c.createLinearGradient(0,y0-R-T,0,y0-R);g.addColorStop(0,'#C65E6A');g.addColorStop(1,'#8E3442');c.fillStyle=g;c.fillRect(-2,y0-R-T,W+4,T+1);
+  g=c.createLinearGradient(0,y0+R,0,y0+R+T);g.addColorStop(0,'#8E3442');g.addColorStop(1,'#C65E6A');c.fillStyle=g;c.fillRect(-2,y0+R-1,W+4,T+1);
+  c.strokeStyle='rgba(255,205,210,.4)';c.lineWidth=1;c.beginPath();c.moveTo(0,y0-R-T);c.lineTo(W,y0-R-T);c.moveTo(0,y0+R+T);c.lineTo(W,y0+R+T);c.stroke();
+  /* 피가 흐르는 통로 */
+  const lum=new Path2D();lum.moveTo(-2,yT(-2));for(let x=0;x<=W+4;x+=5)lum.lineTo(x,yT(x));for(let x=W+4;x>=-2;x-=5)lum.lineTo(x,yB(x));lum.closePath();
+  g=c.createLinearGradient(0,y0-R,0,y0+R);g.addColorStop(0,'#4A0C17');g.addColorStop(.5,'#8A1B2D');g.addColorStop(1,'#4A0C17');c.fillStyle=g;c.fill(lum);
+  if(S.p>.01){const x1=xb-3*wp,x2=xb+3.2*wp;
+    g=c.createLinearGradient(0,y0-R,0,y0);g.addColorStop(0,'#D6A03E');g.addColorStop(1,'#F6DA8C');
+    c.beginPath();c.moveTo(x1,y0-R);for(let x=x1;x<=x2;x+=4)c.lineTo(x,yT(x));c.lineTo(x2,y0-R);c.closePath();c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,246,214,.6)';c.lineWidth=1;c.stroke();
+    g=c.createLinearGradient(0,y0+R,0,y0);g.addColorStop(0,'#D6A03E');g.addColorStop(1,'#F6DA8C');
+    c.beginPath();c.moveTo(x1,y0+R);for(let x=x1;x<=x2;x+=4)c.lineTo(x,yB(x));c.lineTo(x2,y0+R);c.closePath();c.fillStyle=g;c.fill();c.stroke();}
+  if(S.an>.01){g=c.createRadialGradient(xa,cy,rs*.1,xa,cy,rs);g.addColorStop(0,'#8A1B2D');g.addColorStop(1,'#56101C');circ(c,xa,cy,rs);c.fillStyle=g;c.fill();
+    const nk=rs*.8;c.globalAlpha=1-S.clip;c.fillStyle='#5E111E';c.fillRect(xa-nk/2,cy+rs*.6,nk,(y0-R+1)-(cy+rs*.6));c.globalAlpha=1;
+    const dk=Math.max(S.coil*.5,S.clip*.6);if(dk>.01){circ(c,xa,cy,rs);c.fillStyle=`rgba(18,4,8,${dk})`;c.fill();}
+    if(S.bleedA>.01){circ(c,xa+rs*.68,cy-rs*.68,T*.9*Math.min(1,S.bleedA*3));c.fillStyle='#C2303E';c.fill();}}
+  if(S.bleed>.01){const gp=W*.022*Math.min(1,S.bleed*3);c.fillStyle='#8A1B2D';c.fillRect(xb+W*.02-gp,y0-R-T-1,gp*2,T+3);}
+  if(gpts&&S.graft>.97){c.fillStyle='#7A1828';c.fillRect(.80*W-gin/2,y0-R-T-1,gin,T+3);}
+  /* 적혈구 */
+  for(const k of P.cells){const x=k.x*W;if(x<-12||x>W+12)continue;const t=yT(x),b=yB(x),half=(b-t)/2,cr=H*.021*k.sz;
+    const yy=(t+b)/2+k.lane*Math.max(0,half-cr)+Math.sin(k.j*3+k.ph)*1.1;const down=k.x>.56,f=down?Math.max(S.open,S.gflow):1;
+    c.globalAlpha=down?clamp(.3+f*1.4):1;c.fillStyle=down&&f<.3?'#9A4A5E':'#F2646A';c.beginPath();c.ellipse(x,yy,cr,cr*.72,k.ph,0,6.2832);c.fill();
+    c.fillStyle='rgba(120,20,34,.45)';c.beginPath();c.ellipse(x,yy,cr*.42,cr*.3,k.ph,0,6.2832);c.fill();}
+  c.globalAlpha=1;
+  if(S.an>.01){const al=S.an*(1-S.coil)*(1-S.clip);if(al>.02){c.globalAlpha=al;for(let i=0;i<9;i++){const a=now*.0017+i*.698,q=rs*(.25+.5*((i*37)%10)/10);c.fillStyle='#F2646A';c.beginPath();c.ellipse(xa+Math.cos(a)*q,cy+Math.sin(a)*q,H*.019,H*.014,a,0,6.2832);c.fill();}c.globalAlpha=1;}}
+  if(gpts&&S.gflow>.02){c.globalAlpha=S.gflow;for(let i=0;i<8;i++){const d=partial(gpts,(P.gph+i/8)%1),e=d[d.length-1];c.fillStyle='#F2646A';c.beginPath();c.ellipse(e[0],e[1],H*.019,H*.014,i,0,6.2832);c.fill();}c.globalAlpha=1;}
+  if(S.bleed>.05){c.globalAlpha=S.bleed;for(let i=0;i<6;i++){const u=((now*.0005)+i/6)%1;c.fillStyle='#F2646A';c.beginPath();c.ellipse(xb+W*.02+Math.sin(i*2.1)*W*.012*(1+u*3),y0-R+2-u*(T+S.bleed*H*.2),H*.017,H*.012,i,0,6.2832);c.fill();}c.globalAlpha=1;}
+  /* 혈전 */
+  if(S.clot>.02){const x=S.xc*W,t=yT(x),b=yB(x),yc=(t+b)/2,hh=(b-t)/2*1.14*Math.pow(S.clot,.7),hw=W*.075*(.45+.55*S.clot);
+    c.save();c.clip(lum);c.globalAlpha=Math.min(1,S.clot*3);const n=16,pp=[];for(let i=0;i<n;i++){const a=i/n*6.2832,q=NOI[i];pp.push([x+Math.cos(a)*hw*q,yc+Math.sin(a)*hh*q*1.06]);}
+    c.beginPath();for(let i=0;i<n;i++){const a=pp[i],d=pp[(i+1)%n];if(!i){const z=pp[n-1];c.moveTo((z[0]+a[0])/2,(z[1]+a[1])/2);}c.quadraticCurveTo(a[0],a[1],(a[0]+d[0])/2,(a[1]+d[1])/2);}c.closePath();
+    g=c.createRadialGradient(x-hw*.3,yc-hh*.3,2,x,yc,Math.max(hw,hh)*1.1);g.addColorStop(0,'#3A0C18');g.addColorStop(1,'#120308');c.fillStyle=g;c.fill();c.strokeStyle='rgba(255,150,160,.55)';c.lineWidth=1.4;c.stroke();
+    c.strokeStyle='rgba(255,170,178,.22)';c.lineWidth=1;c.beginPath();for(let i=0;i<5;i++){c.moveTo(x-hw*.7+i*hw*.3,yc-hh*.6*NOI[i]);c.lineTo(x-hw*.5+i*hw*.32,yc+hh*.6*NOI[i+5]);}c.stroke();c.restore();}
+  /* 기구 */
+  c.lineCap='round';c.lineJoin='round';
+  const mid=x=>(yT(x)+yB(x))/2;
+  if(S.wire>.01){c.strokeStyle='#DDE5EF';c.lineWidth=1.7;c.beginPath();c.moveTo(-4,y0);for(let x=0;x<=S.wire*(W+6);x+=6)c.lineTo(x,mid(x));c.stroke();}
+  if(S.cath>-.1){const xe=S.cath*W;c.strokeStyle='rgba(134,220,235,.95)';c.lineWidth=H*.036;c.beginPath();c.moveTo(-6,y0);c.lineTo(xe,mid(Math.max(0,xe)));c.stroke();c.strokeStyle='rgba(10,24,36,.7)';c.lineWidth=H*.018;c.beginPath();c.moveTo(-6,y0);c.lineTo(xe,mid(Math.max(0,xe)));c.stroke();}
+  if(S.ret>.02){const x=S.xc*W,t=yT(x),b=yB(x);c.strokeStyle='rgba(200,238,246,.9)';c.lineWidth=1.5;c.beginPath();c.moveTo(Math.min(S.cath*W,x-W*.09),mid(Math.max(0,x-W*.09)));c.lineTo(x-W*.09,(t+b)/2);c.stroke();
+    lattice(c,x,(t+b)/2,W*.18,(b-t)/2*.86*S.ret,'#C8EEF6',clamp(S.ret*2));}
+  if(S.balloonOn>.01){const x=S.balX*W,len=W*.25,rb=lerp(H*.014,R*.93,S.balloon);c.globalAlpha=S.balloonOn;
+    c.strokeStyle='rgba(134,220,235,.8)';c.lineWidth=3;c.beginPath();c.moveTo(-6,y0);c.lineTo(x-len/2,y0);c.stroke();
+    rr(c,x-len/2,y0-rb,len,rb*2,rb);c.fillStyle='rgba(134,220,235,.2)';c.fill();c.strokeStyle='rgba(170,234,245,.95)';c.lineWidth=1.6;c.stroke();
+    if(rb>8){c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=2;c.beginPath();c.moveTo(x-len*.3,y0-rb*.55);c.lineTo(x+len*.3,y0-rb*.55);c.stroke();}c.globalAlpha=1;}
+  lattice(c,S.stX*W,y0,W*.22,lerp(H*.024,R*.97,S.stent),'#E8EEF6',S.stentOn);
+  if(S.mc>.01){const a=bez([-6,y0+R*.35],[xa-rs*1.5,y0+R*.35],[xa-rs*.1,y0+R*.3],[xa-rs*.02,y0-R-T*.5],22),q=a.concat([[xa+rs*.06,cy+rs*.35]]);
+    const d=partial(q,S.mc);c.strokeStyle='rgba(134,220,235,.98)';c.lineWidth=3.4;poly(c,d);c.stroke();c.strokeStyle='rgba(10,24,36,.65)';c.lineWidth=1.2;poly(c,d);c.stroke();}
+  if(S.coil>.004&&rs>2){const n=Math.floor(S.coil*COIL.length);c.strokeStyle='#F1F3F7';c.lineWidth=Math.max(1.7,H*.0085);c.shadowColor='rgba(255,255,255,.55)';c.shadowBlur=3;c.beginPath();
+    for(let i=0;i<n;i++){const p=COIL[i],x=xa+p[0]*rs*.88,y=cy+p[1]*rs*.88;i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.shadowBlur=0;}
+  if(S.clip>.01){const yn=y0-R-T-2,x1=lerp(xa+rs*2.6,xa-rs*.7,S.clip),x2=x1+rs*1.7;c.strokeStyle='#DCE2EC';c.lineWidth=3.2;c.beginPath();c.moveTo(x1,yn-3.5);c.lineTo(x2,yn-3.5);c.moveTo(x1,yn+3.5);c.lineTo(x2,yn+3.5);c.stroke();
+    c.lineWidth=3;circ(c,x2+8,yn,8);c.stroke();}
+  if(S.drug>.02){const front=S.clot>.05?S.xc-.075*(.45+.55*S.clot)-.01:2;c.fillStyle='#A8ECF7';c.shadowColor='rgba(134,220,235,.9)';c.shadowBlur=6;
+    for(const d of P.drugs){if(d.x>front||d.x<0)continue;const x=d.x*W,t=yT(x),b=yB(x);c.globalAlpha=S.drug*clamp((front-d.x)*30+.4);circ(c,x,(t+b)/2+d.lane*((b-t)/2-5),H*.0095);c.fill();}
+    c.shadowBlur=0;c.globalAlpha=1;}
+}
+function render(now){
+  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k];
+  c.setTransform(P.dpr,0,0,P.dpr,0,0);
+  if(S.view<.999){drawBody(c,W,H,S,seq,now);if(S.org>.003)drawOrgan(c,W,H,S,seq,S.org,now);}
+  if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);drawVessel(o,W,H,S,seq,now);
+    c.save();c.globalAlpha=S.view;const z=1+.4*(1-S.view);c.translate(W/2,H/2);c.scale(z,z);c.drawImage(P.off,-W/2,-H/2,W,H);c.restore();}
+  if(st.labels&&P.lab>.02){c.globalAlpha=P.lab;for(const l of st.labels){const x=l.x*W,y=l.y*H;
+      if(l.tx!=null){c.strokeStyle=l.c||'rgba(134,220,235,.85)';c.lineWidth=1.3;c.beginPath();c.moveTo(x,y);c.lineTo(l.tx*W,l.ty*H);c.stroke();circ(c,l.tx*W,l.ty*H,3);c.fillStyle=l.c||'#86DCEB';c.fill();}
+      pill(c,l.t,x,y,W,l.c);}c.globalAlpha=1;}
+  if(S.big>.01&&st.big){c.globalAlpha=S.big;c.fillStyle='rgba(8,14,24,.78)';c.fillRect(0,0,W,H);const cx=W/2,cy=H*.47,r=H*.33;
+    circ(c,cx,cy,r);c.strokeStyle='rgba(134,220,235,.25)';c.lineWidth=6;c.stroke();c.beginPath();c.arc(cx,cy,r,-1.5708,-1.5708+6.2832*.375*S.big);c.strokeStyle='#86DCEB';c.lineCap='round';c.stroke();
+    c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font=`750 ${Math.round(H*.115)}px ${FONT}`;c.fillText(st.big.t,cx,cy-H*.02);
+    c.fillStyle='#A6B5CA';c.font=`600 ${Math.max(13,Math.round(H*.052))}px ${FONT}`;c.fillText(st.big.s,cx,cy+H*.1);c.globalAlpha=1;}
+  if(P.cut>.01){c.globalAlpha=P.cut;c.fillStyle=BG;c.fillRect(0,0,W,H);c.globalAlpha=1;}
+}
+
+/* ───── 재생 ───── */
+function resolve(seq){let cur=Object.assign({},DEF,seq.base||{});const st=[],en=[];for(const s of seq.steps){const a=Object.assign({},cur,s.from||{}),b=Object.assign({},a,s.to||{});st.push(a);en.push(b);cur=b;}return {st,en};}
+const stepDur=s=>s.dur||1900, stepHold=s=>s.hold||(1600+s.cap.length*62);
+function go(k,auto){P.k=k;P.t=0;P.auto=auto;P.done=false;ui();}
+function ui(){const seq=P.seq,n=seq.steps.length;
+  P.el.cap.textContent=seq.steps[P.k].cap;P.el.count.textContent=(P.k+1)+' / '+n;
+  P.el.segs.forEach((b,i)=>{b.classList.toggle('past',i<P.k);const f=b.querySelector('b');f.style.width=i<P.k?'100%':'0';if(i===P.k)P.fill=f;b.setAttribute('aria-current',i===P.k?'step':'false');});
+  P.el.prev.disabled=P.k===0;P.el.next.disabled=P.k===n-1;
+  P.el.play.textContent=P.done?'처음부터 다시':P.auto?'잠시 멈춤':'재생';}
+function frame(now){
+  P.raf=requestAnimationFrame(frame);
+  const dt=Math.min(.05,((now-P.last)/1000)||0);P.last=now;
+  const seq=P.seq,st=seq.steps[P.k],dur=stepDur(st),hold=stepHold(st);
+  if(REDUCED)P.t=Math.max(P.t,dur);else P.t+=dt*1000;
+  const e=ease(clamp(P.t/dur)),a=P.st[P.k],b=P.en[P.k];
+  for(const key in DEF)P.S[key]=lerp(a[key],b[key],e);
+  P.lab=e;P.cut=st.cut?clamp(1-P.t/420):0;
+  const S=P.S,m=REDUCED?0:dt;
+  for(const k of P.cells){const f=k.x<.56?S.open:Math.max(S.open,S.gflow);let nx=k.x+.17*f*k.sp*m;k.j+=m;
+    if(nx>1.04){nx=(S.open<.05&&S.gflow>.05)?.80:-.04;k.lane=Math.random()*2-1;}k.x=nx;}
+  for(const d of P.drugs){d.x+=.21*m;const front=S.clot>.05?S.xc-.075*(.45+.55*S.clot)-.01:1.1;if(d.x>front||d.x>1.05){d.x=-Math.random()*.35;d.lane=Math.random()*1.6-.8;}}
+  P.gph=(P.gph+.3*S.gflow*m)%1;
+  render(now);
+  if(P.fill)P.fill.style.width=(P.auto?clamp(P.t/(dur+hold))*100:100)+'%';
+  if(P.auto&&P.t>dur+hold){if(P.k<seq.steps.length-1)go(P.k+1,true);else{P.auto=false;P.done=true;ui();}}
+}
+function size(){const cv=P.cv,r=cv.getBoundingClientRect();if(!r.width)return;P.dpr=Math.min(2,window.devicePixelRatio||1);P.W=r.width;P.H=r.height;
+  cv.width=Math.round(r.width*P.dpr);cv.height=Math.round(r.height*P.dpr);P.off.width=cv.width;P.off.height=cv.height;}
+function stop(){cancelAnimationFrame(P.raf);P.raf=0;if(P.ro){P.ro.disconnect();P.ro=null;}P.seq=null;}
+function start(seq){
+  P.seq=seq;const r=resolve(seq);P.st=r.st;P.en=r.en;P.S=Object.assign({},r.st[0]);
+  P.cv=document.getElementById('cv');P.ctx=P.cv.getContext('2d');P.off=document.createElement('canvas');P.octx=P.off.getContext('2d');
+  P.cells=Array.from({length:64},()=>({x:Math.random()*1.08-.04,lane:Math.random()*2-1,ph:Math.random()*6.28,sz:.8+Math.random()*.4,sp:.8+Math.random()*.4,j:Math.random()*9}));
+  P.drugs=Array.from({length:34},()=>({x:-Math.random()*.6,lane:Math.random()*1.6-.8}));P.gph=0;P.lab=0;P.cut=0;
+  P.el={cap:document.getElementById('cap'),count:document.getElementById('count'),prev:document.getElementById('prev'),next:document.getElementById('next'),play:document.getElementById('play'),segs:[...document.querySelectorAll('#segs .seg')]};
+  P.el.prev.onclick=()=>go(Math.max(0,P.k-1),false);
+  P.el.next.onclick=()=>go(Math.min(seq.steps.length-1,P.k+1),false);
+  P.el.play.onclick=()=>{if(P.done)go(0,true);else if(P.auto){P.auto=false;ui();}else{const s=seq.steps[P.k];if(P.t>stepDur(s)+stepHold(s)&&P.k<seq.steps.length-1)go(P.k+1,true);else{P.auto=true;P.t=Math.min(P.t,stepDur(s));ui();}}};
+  P.el.segs.forEach(b=>b.onclick=()=>go(+b.dataset.i,false));
+  size();P.ro=new ResizeObserver(size);P.ro.observe(P.cv);
+  go(0,!REDUCED);P.last=performance.now();P.raf=requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{if(!P.seq)return;if(document.hidden){cancelAnimationFrame(P.raf);P.raf=0;}else if(!P.raf){P.last=performance.now();P.raf=requestAnimationFrame(frame);}});
+
+/* ───── 화면 바꾸기 ───── */
+function route(){
+  stop();
+  const h=(location.hash||'').replace('#','');
+  if(byId[h]){app.innerHTML=vPlayer(byId[h]);start(byId[h]);}
+  else if(ORG[h])app.innerHTML=vOrgan(h);
+  else app.innerHTML=vHome();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
