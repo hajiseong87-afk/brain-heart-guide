@@ -137,7 +137,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ───── 그림 ───── */
 const IMG={};
-['body','heart','brain','chest','tumor','colon','thyroid','eye','wrist','ward','icu'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
+['body','heart','brain','chest','tumor','colon','thyroid','eye','wrist','ward','icu','home'].forEach(n=>{const el=new Image();const o={el,ok:false};el.onload=()=>{o.ok=true};el.src=n+'.webp';IMG[n]=o;});
 
 /* 몸 그림 위의 자리 (그림의 가로·세로를 0~1로 본 값) */
 const PT={brain:[.5,.112],heart:[.516,.30],cancer:[.45,.29]};
@@ -215,6 +215,22 @@ const SRC={
   ksccm_icu:{n:'대한중환자의학회, 중환자실은 어떤 곳인가요?',u:'https://general.ksccm.org/html/?pmode=pub_wndghkswk'},
   ksccm_vent:{n:'대한중환자의학회, 인공호흡기',u:'https://general.ksccm.org/html/?pmode=pub_respirator'},
   sev_icu:{n:'세브란스병원, 중환자실 이용안내',u:'https://sev.severance.healthcare/sev/patient-carer/guide/hospital-guide/intensive-care.do'},
+  mods_cod25:{n:'국가데이터처, 2025년 사망원인통계 결과 (2026. 9. 22.)',u:'https://mods.go.kr/board.es?mid=a10301060200&bid=218&act=view&list_no=447102'},
+  mods_hh25:{n:'국가데이터처, 2025년 4/4분기 및 연간 가계동향조사 결과 (2026. 2. 26.)',u:'https://mods.go.kr/board.es?mid=a10301040400&bid=214&act=view&list_no=443727'},
+  mods_shfl26:{n:'국가데이터처·금융감독원·한국은행, 2026년 가계금융복지조사 결과 (2026. 12. 3.)',u:'https://mods.go.kr/board.es?mid=a10301040300&bid=215&act=view&list_no=448199'},
+  law_civil:{n:'국가법령정보센터, 민법 제5편 상속 (제1000조, 제1003조, 제1005조, 제1009조, 제1019조, 제1026조, 제1028조, 제1030조, 제1041조, 제1043조)',u:'https://www.law.go.kr/법령/민법'},
+  law_comm733:{n:'국가법령정보센터, 상법 제733조 (보험수익자의 지정 또는 변경의 권리)',u:'https://www.law.go.kr/법령/상법/제733조'},
+  law_inhtax8:{n:'국가법령정보센터, 상속세 및 증여세법 제8조 (상속재산으로 보는 보험금)',u:'https://www.law.go.kr/법령/상속세및증여세법/제8조'},
+  law_std_life:{n:'국가법령정보센터, 보험업감독업무시행세칙 별표 15 표준약관 (생명보험: 보험금의 지급사유)',u:'https://www.law.go.kr/행정규칙/보험업감독업무시행세칙'},
+  sc_2003da29463:{n:'대법원 2004. 7. 9. 선고 2003다29463 판결',u:'https://www.law.go.kr/판례/(2003다29463)'},
+  sc_2019da300934:{n:'대법원 2023. 6. 29. 선고 2019다300934 판결',u:'https://www.law.go.kr/판례/(2019다300934)'},
+  sc_2020geu42:{n:'대법원 2023. 3. 23.자 2020그42 전원합의체 결정',u:'https://www.law.go.kr/판례/(2020그42)'},
+  fss_tip71:{n:'금융감독원, 금융꿀팁 200선: 보험금 청구에 관한 필수정보 6가지 (2017. 11. 9.)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=13730&menuNo=200218'},
+  fss_benef14:{n:'금융감독원, 사망보험금 수익자 지정·변경권 안내 강화 (2014. 6. 30.)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=11075&menuNo=200218'},
+  fss_heir24:{n:'금융감독원, 상속인 금융거래 조회서비스, 알아두면 편리합니다 (2024. 3. 27.)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=134985&menuNo=200218'},
+  fss_whole18:{n:'금융감독원, 금융꿀팁 200선: 종신보험 가입시 유의사항 (2018. 8. 13.)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=14397&menuNo=200218'},
+  fss_whole21:{n:'금융감독원, 소비자경보: 종신보험은 사회초년생의 목돈 마련에 적합하지 않습니다 (2021. 6. 9.)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=16365&menuNo=200218'},
+  fss_whole26:{n:'금융감독원, 최근 민원사례로 알아보는 종신보험 가입시 유의사항 (2026. 4. 17.)',u:'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217278&menuNo=200218'},
   ncc_pfaq:{n:'국립암센터 양성자치료센터, 자주 묻는 질문',u:'https://www.ncc.re.kr/main.ncc?uri=proton_faq'},
   ca_def:{n:'국가암정보센터, 암의 정의',u:'https://www.cancer.go.kr/lay1/S1T273C274/contents.do'},
   ca_benign:{n:'국가암정보센터, 양성종양과 악성종양',u:'https://www.cancer.go.kr/lay1/S1T273C275/contents.do'},
@@ -741,7 +757,127 @@ const SEQ=[
   ['간병인 담보','간병인을 쓴 날수를 셉니다. 이 예시는 6일입니다. 보호자가 중환자실에 상주하지 않는 병원이 있어, 예시에서는 일반 병실로 옮긴 뒤부터 간병인을 썼습니다.'],
   ['실제 입원 기간','2025년 35개 주요수술의 건당 입원일수는 5.6일입니다. 슬관절치환술 20.1일, 고관절치환술 18.6일처럼 긴 수술도 있습니다 (국민건강보험공단).']],
  cover:['질병입원일당, 상해입원일당','수술비','중환자실 입원일당','간병인 사용일당 또는 간병인 지원 입원일당'],
- src:['fss_op2405','fss_tip17','sev_icu','nhis_op25']}
+ src:['fss_op2405','fss_tip17','sev_icu','nhis_op25']},
+
+{id:'life-what',organ:'life',g:'what',kind:'d',eyebrow:'사망 담보의 기준',tag:'일반사망의 뜻',title:'일반사망 담보',sub:'병이든 사고든, 원인을 한정하지 않고 사망을 보장합니다',chips:['원인을 한정하지 않음','상해사망은 사고만','증권에서 담보 이름 확인'],
+ scene:'cause',img:'home',base:{org:1,orgX:.5,orgY:.5,orgV:1.3},pt:null,
+ steps:[
+  {cap:'일반사망 담보는 피보험자가 보험기간 중에 사망하면 약속한 보험금을 주는 담보입니다.',to:{orgV:1.05},dur:2400},
+  {cap:'사망 원인을 나눠 보면 대부분은 병입니다. 2025년 사망자 100명 가운데 약 92명은 병 등으로, 약 8명은 사고 같은 질병 이외의 외부 요인으로 사망했습니다.',from:{view:1,cb:0},to:{cb:1},cut:true,dur:3200},
+  {cap:'상해사망 담보는 외부 요인 가운데 급격하고 우연한 사고로 다쳐서 사망했을 때 보험금을 줍니다. 생명보험에는 비슷한 재해사망 담보가 있습니다.',to:{cv:1},dur:1500},
+  {cap:'질병사망 담보는 병으로 사망했을 때 보험금을 줍니다.',to:{cv:2},dur:1500},
+  {cap:'일반사망 담보는 사망 원인을 병이나 사고로 한정하지 않습니다. 보험기간 중에 사망하면 보험금을 줍니다.',to:{cv:3},dur:1500},
+  {cap:'사망 담보가 상해사망뿐이라면 병으로 사망했을 때는 보험금이 없습니다. 증권에 적힌 담보 이름을 확인해 보세요.',dur:1400}
+ ],
+ facts:[['일반사망이라는 말','법이나 표준약관에 정의된 말은 아니고, 보험업계에서 쓰는 담보 이름입니다. 생명보험 표준약관은 피보험자가 보험기간 중 사망한 경우 사망보험금을 준다고 정하고, 사망 원인을 병이나 사고로 한정하지 않습니다.'],
+  ['상해사망','질병·상해보험 표준약관은 상해를 보험기간 중에 발생한 급격하고도 우연한 외래의 사고로 신체에 입은 상해로 정합니다. 상해의 직접 결과로 사망한 경우에 사망보험금을 주고, 질병으로 인한 사망은 제외한다고 적고 있습니다.'],
+  ['재해사망','생명보험 표준약관은 재해를 재해분류표에서 정한 재해로 정하고, 재해분류표는 우발적인 외래의 사고 등을 듭니다.'],
+  ['사망 원인 통계','2025년 사망자는 362,968명입니다. 질병 이외의 외부 요인에 의한 사망은 29,088명으로 전체의 8.0%였습니다. 사망 원인 1위부터 4위는 암 24.9%, 심장 질환 9.3%, 폐렴 8.5%, 뇌혈관 질환 6.8%입니다.'],
+  ['보험금을 주지 않는 경우','약관에는 보험금을 주지 않는 사유가 정해져 있습니다. 가입한 상품의 약관을 확인해 주세요.']],
+ rangeTitle:'사망 담보는 원인으로 나뉩니다',
+ range:`
+<div class="range"><p>일반사망</p><small>사망 원인을 병이나 사고로 한정하지 않습니다.</small>
+  <div class="range"><p>질병사망</p><small>병으로 사망한 경우</small></div>
+  <div class="range"><p>상해사망 · 재해사망</p><small>우연한 사고로 사망한 경우. 손해보험 약관은 상해, 생명보험 약관은 재해라는 말을 씁니다.</small></div>
+</div>
+<p class="point">증권에 상해사망만 있다면 병으로 사망했을 때는 사망보험금이 나오지 않습니다.</p>`,
+ rangeNote:'담보 이름과 보장 범위, 보험금을 주지 않는 사유는 상품마다 다릅니다. 가입한 약관을 확인하세요.',
+ cover:['일반사망','질병사망','상해사망 (생명보험은 재해사망)','담보 이름과 보장 범위는 상품마다 다릅니다.'],
+ src:['mods_cod25','law_std_life','law_std']},
+
+{id:'life-gap',organ:'life',g:'gap',kind:'d',eyebrow:'사망보험금이 하는 일',tag:'남는 살림',title:'가장이 없을 때 남는 살림',sub:'소득은 끊기고, 생활비와 대출은 그대로 남습니다',chips:['끊기는 소득','남는 생활비와 대출','평균값으로 만든 예시'],
+ scene:'gap',img:'home',base:{org:1,orgX:.5,orgY:.5,orgV:1.3,gi:1},pt:null,
+ steps:[
+  {cap:'가장의 소득으로 생활비를 쓰고 대출을 갚아 온 집을 생각해 봅니다.',to:{orgV:1.05},dur:2400},
+  {cap:'소득이 매달 들어오는 동안에는 생활비를 쓰고 대출을 갚아 나갑니다.',from:{view:1},cut:true,dur:1600},
+  {cap:'가장이 사망하면 그 소득이 끊깁니다.',to:{gi:0},dur:1500},
+  {cap:'생활비는 계속 듭니다. 2025년 가구당 월평균 소비지출은 293만 9천 원, 1년이면 약 3,527만 원입니다.',to:{gl:1},dur:2000},
+  {cap:'대출도 그대로 남습니다. 2026년 3월 말 가구당 평균 금융부채는 7,009만 원입니다.',to:{gd:1},dur:2000},
+  {cap:'사망보험금 1억 원을 준비해 둔 경우를 봅니다.',to:{gb:1},dur:1800},
+  {cap:'대출을 갚고 나면 2,991만 원이 남고, 평균 생활비로 약 10개월을 쓸 수 있습니다.',to:{gp:1},dur:2000},
+  {cap:'필요한 금액은 집마다 다릅니다. 남은 대출에, 가족이 자리를 잡을 때까지 쓸 생활비를 더해 보세요.',dur:1400}
+ ],
+ facts:[['생활비','2025년 가구당 월평균 소비지출은 293만 9천 원입니다. 1인 가구를 포함한 전체 가구의 평균이고, 1년으로 계산하면 약 3,527만 원입니다.'],
+  ['대출','2026년 3월 말 가구당 평균 부채는 9,679만 원입니다. 이 가운데 금융부채가 7,009만 원, 임대보증금이 2,670만 원입니다. 빚이 없는 가구까지 포함한 평균입니다.'],
+  ['빚이 있는 가구만 보면','부채가 있는 가구는 전체의 57.9%입니다. 이 가구들의 평균 부채는 1억 6,705만 원, 중앙값은 8,300만 원입니다.'],
+  ['빚이 많은 가구','가구주 나이로는 40대 가구의 평균 부채가 1억 4,294만 원으로 가장 많습니다. 가구주의 일로는 자영업자 가구가 1억 3,485만 원으로 가장 많습니다.'],
+  ['그림 속 계산','보험금 1억 원에서 평균 금융부채 7,009만 원을 빼면 2,991만 원이 남습니다. 월평균 소비지출 293만 9천 원으로 나누면 약 10개월입니다. 평균값으로 만든 예시이고, 실제로 필요한 금액은 집마다 다릅니다.']],
+ cover:['일반사망','정기보험과 종신보험의 사망보험금','필요한 보장 금액은 대출, 생활비, 가족 상황에 따라 다릅니다.'],
+ src:['mods_hh25','mods_shfl26']},
+
+{id:'life-debt',organ:'life',g:'debt',kind:'d',eyebrow:'빚의 상속',tag:'상속되는 빚',title:'빚도 상속됩니다',sub:'재산과 함께 빚도 가족에게 넘어갑니다. 3개월 안에 세 가지 가운데 고를 수 있습니다',chips:['법정상속분','단순승인 · 한정승인 · 상속포기','3개월'],
+ scene:'tree',img:'home',base:{org:1,orgX:.5,orgY:.5,orgV:1.3},pt:null,
+ steps:[
+  {cap:'사람이 사망하면 재산만이 아니라 빚도 상속인에게 넘어갑니다.',to:{orgV:1.05},dur:2400},
+  {cap:'가상의 예시입니다. 배우자와 자녀 1명을 둔 가장에게 대출 1억 원이 남아 있었습니다.',from:{view:1,fam:0},to:{fam:1,dbt:.28},cut:true,dur:2200},
+  {cap:'배우자의 상속분은 자녀보다 50% 많습니다. 대출 1억 원은 배우자 6,000만 원, 자녀 4,000만 원으로 나뉩니다.',to:{dbt:1},dur:2600},
+  {cap:'3개월 안에 한정승인이나 포기를 하지 않으면 재산과 빚을 모두 이어받은 것으로 봅니다. 단순승인이라고 합니다.',to:{cho:1},dur:1400},
+  {cap:'한정승인은 물려받은 재산의 한도 안에서만 빚을 갚는 것입니다.',to:{cho:2},dur:1400},
+  {cap:'상속포기는 재산도 빚도 받지 않는 것입니다.',to:{cho:3,cutp:1},dur:1400},
+  {cap:'한정승인과 상속포기는 상속이 시작된 것을 안 날부터 3개월 안에 가정법원에 신고해야 합니다.',to:{tmr:1},dur:2400},
+  {cap:'상속을 포기하면 그 몫은 다른 상속인에게 돌아갑니다. 고르기 전에 고인의 재산과 빚을 먼저 조회해 보세요.',dur:1400}
+ ],
+ facts:[['빚도 상속','상속인은 상속이 시작된 때부터 고인의 재산에 관한 권리와 의무를 함께 이어받습니다(민법 제1005조).'],
+  ['누가 상속인인가','1순위는 자녀 같은 직계비속, 2순위는 부모 같은 직계존속, 3순위는 형제자매, 4순위는 4촌 이내의 방계혈족입니다. 배우자는 1순위나 2순위 상속인이 있으면 그들과 함께, 없으면 혼자 상속합니다(민법 제1000조, 제1003조).'],
+  ['법정상속분','같은 순위의 상속인끼리는 똑같이 나눕니다. 배우자는 직계비속이나 직계존속과 함께 상속할 때 그 상속분에 5할을 더합니다(민법 제1009조).'],
+  ['3개월','상속이 시작된 것을 안 날부터 3개월 안에 단순승인, 한정승인, 포기 가운데 고를 수 있습니다. 이 기간에 한정승인이나 포기를 하지 않으면 단순승인을 한 것으로 봅니다(민법 제1019조, 제1026조).'],
+  ['상속포기 뒤','상속인이 여럿일 때 한 사람이 포기하면 그 상속분은 다른 상속인에게 돌아갑니다(민법 제1043조). 대법원은 배우자와 자녀 가운데 자녀가 모두 포기하면 배우자가 단독상속인이 된다고 판단했습니다(2023년 3월 23일 2020그42 전원합의체 결정).'],
+  ['재산과 빚 조회','상속인 금융거래 조회서비스로 고인의 예금과 채무를 금융회사별로 확인할 수 있습니다. 사망신고를 할 때 주민센터에서 금융거래, 토지, 자동차, 세금을 한 번에 조회 신청하는 안심상속 서비스도 있고, 사망일이 속한 달의 말일부터 1년 안에 신청할 수 있습니다.'],
+  ['상담','금융감독원은 상속에 관한 자세한 안내를 대한법률구조공단(전화 132) 등에 문의하라고 안내합니다.']],
+ rangeTitle:'3개월 안에 고르는 세 가지',
+ range:`
+<div class="range"><p>단순승인</p><small>재산과 빚을 모두 이어받습니다. 3개월 안에 한정승인이나 포기를 하지 않으면 단순승인을 한 것으로 봅니다.</small></div>
+<div class="range" style="margin-top:10px"><p>한정승인</p><small>물려받은 재산의 한도 안에서만 고인의 빚을 갚습니다. 상속재산 목록을 붙여 가정법원에 신고합니다.</small></div>
+<div class="range" style="margin-top:10px"><p>상속포기</p><small>재산도 빚도 받지 않습니다. 가정법원에 신고합니다. 포기한 몫은 다른 상속인에게 돌아갑니다.</small></div>
+<p class="point">상속재산을 처분하면 단순승인을 한 것으로 봅니다(민법 제1026조).</p>`,
+ rangeNote:'민법 조문을 정리한 것입니다. 실제로는 재산과 가족 상황에 따라 결과가 달라지니 변호사나 법무사와 상의하세요.',
+ cover:['일반사망','사망보험금으로 남은 대출을 갚을 수 있습니다. 보험금을 대출 상환에 쓰는 방식은 약관마다 다릅니다.'],
+ src:['law_civil','sc_2020geu42','fss_heir24','fss_tip71']},
+
+{id:'life-who',organ:'life',g:'who',kind:'d',eyebrow:'사망보험금을 받는 사람',tag:'보험수익자',title:'사망보험금은 누가 받나',sub:'보험금은 수익자에게 직접 가고, 상속재산과는 다른 길로 갑니다',chips:['보험수익자','상속재산과 다른 길','세금 계산은 따로'],
+ scene:'tree',tree:'who',img:'home',base:{org:1,orgX:.5,orgY:.5,orgV:1.3},pt:null,
+ steps:[
+  {cap:'사망보험금은 보험수익자가 받습니다. 수익자는 보험계약자가 정하고 바꿀 수 있습니다.',to:{orgV:1.05},dur:2400},
+  {cap:'가상의 예시입니다. 가장이 자신을 피보험자로, 배우자를 사망보험금 수익자로 정해 두었습니다.',from:{view:1,fam:0},to:{fam:1},cut:true,dur:1800},
+  {cap:'가장이 사망하면 보험사는 보험금을 수익자에게 직접 줍니다.',to:{ben:1},dur:2600},
+  {cap:'가장의 재산과 빚은 상속으로 넘어갑니다. 보험금과는 다른 길입니다.',to:{dbt:1},dur:2400},
+  {cap:'대법원은 상속인이 수익자로서 받는 사망보험금을 상속재산이 아니라 그 사람의 고유재산으로 봅니다. 그래서 상속을 포기해도 받을 수 있습니다.',to:{cutp:1},dur:1600},
+  {cap:'수익자를 정해 두지 않았다면 피보험자의 법정상속인이 수익자가 됩니다.',dur:1400},
+  {cap:'세금은 다르게 봅니다. 가장이 계약자이거나 보험료를 실제로 냈다면, 상속세를 계산할 때 이 보험금을 상속재산으로 봅니다.',dur:1400}
+ ],
+ facts:[['보험수익자','보험계약자는 보험수익자를 지정하거나 변경할 권리가 있습니다(상법 제733조).'],
+  ['수익자를 정하지 않았을 때','사망보험금 수익자가 지정되어 있지 않으면 민법상 법정상속인이 수익자가 됩니다. 금융감독원은 2014년 4월 말 기준으로 사망을 보장하는 계약 가운데 수익자가 지정된 계약이 19.9%라고 밝혔습니다.'],
+  ['고유재산','대법원은 피보험자의 상속인이 보험수익자로서 갖는 보험금청구권을 상속재산이 아니라 상속인의 고유재산으로 봅니다(2004년 7월 9일 선고 2003다29463 판결, 2023년 6월 29일 선고 2019다300934 판결).'],
+  ['빚이 많을 때','금융감독원은 고인의 빚이 많아 상속을 포기하거나 한정승인을 한 경우에도, 상속인이 수익자로 지정되어 있거나 수익자가 법정상속인으로 지정되어 있으면 사망보험금을 청구할 수 있다고 안내합니다.'],
+  ['상속재산에 해당하는 돈','같은 안내에 따르면 교통사고 가해자 쪽 보험사가 고인 몫으로 지급하는 위자료나 일실수입 손해액 등은 상속재산에 해당합니다.'],
+  ['상속세','고인이 보험계약자인 계약에서 고인의 사망으로 받는 보험금은 상속세를 계산할 때 상속재산으로 봅니다. 계약자가 다른 사람이어도 고인이 실제로 보험료를 냈다면 같습니다(상속세 및 증여세법 제8조).']],
+ cover:['일반사망','정기보험과 종신보험의 사망보험금','수익자를 지정하고 바꾸는 방법은 가입한 보험사에 확인해 주세요. 세금은 세무사와 상의해 주세요.'],
+ src:['law_comm733','fss_benef14','sc_2003da29463','sc_2019da300934','fss_tip71','law_inhtax8']},
+
+{id:'life-term',organ:'life',g:'term',kind:'d',eyebrow:'보장 기간',tag:'정기와 종신',title:'정기보험과 종신보험',sub:'언제까지 보장하느냐가 다릅니다',chips:['정기: 정해 둔 기간','종신: 평생','보험료 차이'],
+ scene:'term',img:'home',base:{org:1,orgX:.5,orgY:.5,orgV:1.3},pt:null,
+ steps:[
+  {cap:'사망을 보장하는 보험은 언제까지 보장하느냐에 따라 정기보험과 종신보험으로 나뉩니다.',to:{orgV:1.05},dur:2400},
+  {cap:'정기보험은 정해 둔 기간에만 사망을 보장합니다. 그림은 40세에 가입해 70세까지 30년 동안 보장받는 예시입니다.',from:{view:1,tk:0},to:{tk:1},cut:true,dur:2400},
+  {cap:'보험기간 안에 사망하면 보험금이 나옵니다.',from:{ta:40},to:{ta:60},dur:2200},
+  {cap:'만기가 지난 뒤에 사망하면 보험금이 없습니다.',to:{ta:80},dur:2200},
+  {cap:'종신보험은 가입한 뒤 평생 사망을 보장합니다. 언제 사망해도 보험금이 나옵니다.',to:{tk:2},dur:2200},
+  {cap:'보험기간이 긴 만큼 종신보험의 보험료가 더 높습니다. 금융감독원의 2018년 자료에 실린 예시에서는 종신 193,500원, 정기 49,400원이었습니다.',to:{tp:1},dur:2000},
+  {cap:'금융감독원은 가입 목적과 형편에 맞게 두 가지를 비교해 보라고 안내합니다. 일하는 동안의 가족 생계를 대비하는 것이 목적이라면 정기보험이 대안이 될 수 있다고 설명합니다.',dur:1400}
+ ],
+ facts:[['정기보험','일정 기간(예: 60세, 70세, 80세까지) 동안 사망을 보장하는 보험입니다.'],
+  ['종신보험','가입한 뒤 평생 동안 사망을 보장하는 보험입니다.'],
+  ['보험료 차이','금융감독원은 종신보험이 보험기간이 긴 만큼 정기보험보다 보험료가 높다고 설명합니다. 2018년 자료의 예시(한 보험사, 가입금액 1억 원, 40세 남자, 20년 납입, 정기보험은 70세 만기)에서 종신보험은 193,500원, 정기보험은 49,400원이었습니다. 지금의 보험료와는 다를 수 있습니다.'],
+  ['저축이 아닙니다','금융감독원은 종신보험이 사망했을 때 유족에게 보험금을 주기 위한 보장성 보험이고, 저축이나 노후 대비 목적으로는 적합하지 않다고 안내합니다.'],
+  ['가입 전에','금융감독원은 자산과 소득 수준, 부양가족이 있는지를 고려하고 보장 내용을 정확히 이해한 뒤 신중하게 가입하라고 안내합니다.']],
+ rangeTitle:'정기보험과 종신보험 비교',
+ range:`
+<div class="range"><p>정기보험</p><small>보장 기간: 정해 둔 기간(예: 60세, 70세, 80세까지). 보험료: 상대적으로 저렴.</small></div>
+<div class="range" style="margin-top:10px"><p>종신보험</p><small>보장 기간: 평생(가입한 뒤 사망할 때까지). 보험료: 상대적으로 비쌈.</small></div>
+<p class="point">같은 사망 보장이라도 보장 기간이 길수록 보험료가 높아집니다.</p>`,
+ rangeNote:'금융감독원 자료(2018년, 2021년, 2026년)를 정리한 것입니다. 보험기간, 납입기간, 보험료는 상품마다 다릅니다.',
+ cover:['일반사망','정기보험과 종신보험의 주된 보장이 사망입니다.','보험기간과 납입기간은 상품마다 다릅니다.'],
+ src:['fss_whole18','fss_whole21','fss_whole26']}
 ];
 const ORG={
   heart:{name:'심장',img:'heart',lead:'심장 근육에 피를 보내는 관상동맥이 좁아지거나 막히는 병과 그 치료입니다.'},
@@ -754,7 +890,10 @@ const ORG={
     note:'여기서 본 수술은 이해를 돕는 예시입니다. 수술을 할지, 어떤 방법으로 할지는 의사가 환자 상태를 보고 정합니다.'},
   care:{name:'입원과 간병',img:'ward',alt:'병원 침대에 누운 환자와 수액 걸이를 그린 그림',lead:'보험에서 말하는 입원이 무엇인지, 중환자실은 일반 병실과 무엇이 다른지, 입원한 동안 누가 곁에서 돌보는지 봅니다.',
     groups:[['입원의 뜻 · 입원일당',s=>s.g==='stay'],['중환자실 · 중환자실 입원일당',s=>s.g==='icu'],['간병 · 간병인 담보',s=>s.g==='care'],['한 번의 입원을 하루씩 · 담보가 겹치는 모습',s=>s.g==='days']],
-    note:'입원이 필요한지, 중환자실에서 치료할지는 의사가 환자 상태를 보고 정합니다. 담보 이름과 지급 조건은 상품마다 다릅니다.'}
+    note:'입원이 필요한지, 중환자실에서 치료할지는 의사가 환자 상태를 보고 정합니다. 담보 이름과 지급 조건은 상품마다 다릅니다.'},
+  life:{name:'사망 보장',img:'home',alt:'창으로 따뜻한 불빛이 비치는 작은 집 모형',lead:'일반사망 담보가 무엇을 보장하는지, 가장이 없을 때 가족에게 무엇이 남는지, 빚과 보험금이 누구에게 가는지 봅니다.',
+    groups:[['일반사망의 뜻 · 상해사망과의 차이',s=>s.g==='what'],['남는 살림 · 사망보험금이 하는 일',s=>s.g==='gap'],['빚의 상속 · 세 가지 선택',s=>s.g==='debt'],['보험수익자 · 보험금을 받는 사람',s=>s.g==='who'],['보장 기간 · 정기보험과 종신보험',s=>s.g==='term']],
+    note:'이 화면의 내용은 일반 정보입니다. 상속과 세금은 집마다 사정이 달라, 실제로 결정할 때는 변호사, 법무사, 세무사와 상담하세요. 담보 이름과 지급 조건은 상품마다 다릅니다.'}
 };
 const byId=Object.fromEntries(SEQ.map(s=>[s.id,s]));
 const METHODS=['주사','혈관 속 시술','몸을 여는 수술'];
@@ -765,7 +904,7 @@ function vHome(){
   const fy=y=>(y*142.22).toFixed(1);
   const small=s=>s.tag||(s.kind==='d'?'병이 생기는 과정':'치료 과정');
   return `
-  <header><p class="eyebrow">뇌 · 심장 · 암 · 수술 · 입원</p>
+  <header><p class="eyebrow">뇌 · 심장 · 암 · 수술 · 입원 · 사망 보장</p>
     <h1>병과 치료 과정을 눈으로 봅니다</h1>
     <p class="lead">몸에서 보고 싶은 곳을 누르거나 아래 목록에서 고르세요.</p></header>
   <div class="home">
@@ -773,10 +912,10 @@ function vHome(){
       <img src="body.webp" alt="뇌와 심장, 온몸의 동맥이 비쳐 보이는 인체 모형">
       <a class="hot" href="#brain" style="left:${PT.brain[0]*100}%;top:${fy(PT.brain[1])}%"><span class="dot"></span><span class="tag">뇌 보기</span></a>
       <a class="hot" href="#heart" style="left:${PT.heart[0]*100}%;top:${fy(PT.heart[1])}%"><span class="dot"></span><span class="tag">심장 보기</span></a>
-      <div class="mores"><a class="more" href="#cancer">암 진단과 치료 ›</a><a class="more" href="#surgery">수술 ›</a><a class="more" href="#care">입원과 간병 ›</a></div>
+      <div class="mores"><a class="more" href="#cancer">암 진단과 치료 ›</a><a class="more" href="#surgery">수술 ›</a><a class="more" href="#care">입원과 간병 ›</a><a class="more" href="#life">사망 보장 ›</a></div>
     </div>
     <div class="picks">
-      ${['brain','heart','cancer','surgery','care'].map(o=>`
+      ${['brain','heart','cancer','surgery','care','life'].map(o=>`
       <section class="card"><h2><a href="#${o}">${ORG[o].name}</a></h2>
         <ul class="list">${listFor(o).map(s=>`<li><a href="#${s.id}"><span>${esc(s.title)}</span><small>${small(s)} <span class="arrow">›</span></small></a></li>`).join('')}</ul>
       </section>`).join('')}
@@ -845,7 +984,7 @@ function lattice(c,x,y,len,rad,col,al){if(al<.01||rad<.5)return;const n=9,d=len/
 const COIL=(()=>{const o=[];for(let i=0;i<520;i++){const a=i*.115;let x=Math.cos(a*2.3+1.3*Math.sin(a*.7))*(.28+.62*Math.abs(Math.sin(a*.53+1))),y=Math.sin(a*1.9+1.1*Math.cos(a*.9))*(.28+.62*Math.abs(Math.cos(a*.47)));const grow=Math.min(1,.35+i/160);x*=grow;y=y*grow+(1-grow)*.55;const h=Math.hypot(x,y);if(h>.95){x*=.95/h;y*=.95/h;}o.push([x,y]);}return o;})();
 
 /* ───── 장면 값 ───── */
-const DEF={view:0,sd:0,sop:0,sic:0,scg:0,mon:0,ven:0,pmp:0,nur:0,who:0,ion:0,dna:0,cat:0,lin:0,emu:0,iol:0,ray:0,apx:0,aclip:0,acut:0,abag:0,brk:0,red:0,plt:0,scr:0,heal:0,gv:0,gca:0,grd:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
+const DEF={view:0,cb:0,cv:0,gi:0,gl:0,gd:0,gb:0,gp:0,fam:0,dbt:0,cho:0,tmr:0,ben:0,cutp:0,ta:0,tk:0,tp:0,sd:0,sop:0,sic:0,scg:0,mon:0,ven:0,pmp:0,nur:0,who:0,ion:0,dna:0,cat:0,lin:0,emu:0,iol:0,ray:0,apx:0,aclip:0,acut:0,abag:0,brk:0,red:0,plt:0,scr:0,heal:0,gv:0,gca:0,grd:0,camX:.5,camY:.3,camV:.5,route:0,incision:0,org:0,orgX:.5,orgY:.5,orgV:1.05,spot:0,
   p:0,open:1,clot:0,xc:.56,isch:0,wire:0,cath:-.12,balloon:0,balloonOn:0,balX:-.3,stent:0,stentOn:0,stX:-.3,
   drug:0,ret:0,bleed:0,an:0,mc:0,coil:0,clip:0,bleedA:0,graft:0,gflow:0,big:0,
   spread:0,fx:0,grow:1,mark:0,cdrug:0,kill:0,hurt:0,tc:0,tcn:0,brake:0,block:0,car:0,lab:0,labN:0,gene:0,
@@ -1540,6 +1679,146 @@ function drawCare(c,W,H,S,seq,now){
       c.fillStyle=on>.5?'#EAF0F8':'#8496AE';c.fillText(t,x+bw/2,y);x+=bw+8;});c.globalAlpha=1;}
 }
 
+/* ───── 사망 보장 편: 사망 원인과 담보가 보장하는 범위 ───── */
+const CAUSE={ext:.080,yr:'2025년 사망원인통계'};
+const pc1=v=>String(Math.round(v*1000)/10);
+function drawCause(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.textBaseline='middle';c.lineCap='round';c.lineJoin='round';
+  const fsS=Math.max(11,Math.round(H*.046)),fsM=Math.max(12,Math.round(H*.054)),fsL=Math.max(14,Math.round(H*.066));
+  const gx=.06*W,gw=.88*W,by=.17*H,bh=.17*H,e=CAUSE.ext,f=ease(clamp(S.cb)),w1=gw*(1-e),w2=gw*e,x2=gx+w1;
+  c.textAlign='left';c.fillStyle='#A6B5CA';c.font=`650 ${fsM}px ${FONT}`;c.fillText('사망 원인',gx,.075*H);
+  c.textAlign='right';c.fillStyle='#6F8098';c.font=`600 ${fsS}px ${FONT}`;c.fillText(CAUSE.yr,gx+gw,.075*H);
+  rr(c,gx,by,gw,bh,10);c.fillStyle='rgba(24,37,58,.6)';c.fill();c.strokeStyle='rgba(39,55,79,.95)';c.lineWidth=1;c.stroke();
+  if(f>.01){c.save();rr(c,gx,by,gw,bh,10);c.clip();
+    c.fillStyle='rgba(134,220,235,.85)';c.fillRect(gx,by,Math.min(w1,gw*f),bh);
+    if(gw*f>w1+1.5){c.fillStyle='#EDC05A';c.fillRect(x2+1.5,by,gw*f-w1-1.5,bh);}
+    c.restore();}
+  const a1=clamp(S.cb*2-.6),a2=clamp(S.cb*2-1);
+  if(a1>.02){c.globalAlpha=a1;c.fillStyle='#0C1420';c.textAlign='center';c.font=`750 ${fsL}px ${FONT}`;c.fillText('병 등 '+pc1(1-e)+'%',gx+w1/2,by+bh/2);c.globalAlpha=1;}
+  if(a2>.02){c.globalAlpha=a2;c.strokeStyle='#EDC05A';c.lineWidth=1.3;c.beginPath();c.moveTo(x2+w2/2,by+bh+3);c.lineTo(x2+w2/2,by+bh+.045*H);c.stroke();
+    c.fillStyle='#EDC05A';c.textAlign='right';c.font=`700 ${fsM}px ${FONT}`;c.fillText('사고 등 외부 요인 '+pc1(e)+'%',gx+gw,by+bh+.095*H);c.globalAlpha=1;}
+  /* 담보마다 보장하는 범위 */
+  const rows=[['상해사망 · 재해사망','우연한 사고','#EDC05A',x2,w2],['질병사망','병','#86DCEB',gx,w1],['일반사망','원인을 가리지 않음','#8FD6A0',gx,gw]],ry=.515*H,rh=.105*H,rg=.045*H;
+  rows.forEach((r,i)=>{const a=clamp(S.cv-i);if(a<.02)return;const on=clamp(1-Math.abs(S.cv-1-i)*1.4),y=ry+i*(rh+rg)+(1-ease(a))*.03*H;
+    c.globalAlpha=a*(.55+.45*on);rr(c,r[3],y,Math.max(r[4],6),rh,7);c.fillStyle=on>.5?r[2]:'rgba(24,37,58,.95)';c.fill();c.strokeStyle=r[2];c.lineWidth=on>.5?2:1.3;c.stroke();
+    c.font=`700 ${fsM}px ${FONT}`;
+    if(i===0){c.textAlign='right';c.fillStyle=r[2];c.fillText(r[0]+': '+r[1],r[3]-.02*W,y+rh/2);}
+    else{c.textAlign='center';c.fillStyle=on>.5?'#0C1420':r[2];c.fillText(r[0]+': '+r[1],r[3]+r[4]/2,y+rh/2);}
+    c.globalAlpha=1;});
+}
+
+/* ───── 사망 보장 편: 소득이 끊긴 뒤 남는 살림 ───── */
+const GAP={live:293.9,debt:7009,ben:10000};
+function won(v){v=Math.round(v);const e=Math.floor(v/10000),m=v%10000;return (e?e+'억':'')+(e&&m?' ':'')+(m?m.toLocaleString('ko-KR')+'만':'')+' 원';}
+function drawGap(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.textBaseline='middle';c.lineCap='round';c.lineJoin='round';
+  const fsS=Math.max(11,Math.round(H*.046)),fsM=Math.max(12,Math.round(H*.054));
+  const lx=.045*W,gx=.27*W,gw=.685*W,mx=Math.max(GAP.ben,GAP.debt,GAP.live*12)*1.02,sc=gw/mx,rh=.115*H,ys=[.2*H,.4*H,.6*H,.8*H];
+  const name=(i,t,col,a)=>{c.globalAlpha=a;c.textAlign='left';c.fillStyle=col;c.font=`700 ${fsM}px ${FONT}`;c.fillText(t,lx,ys[i]);c.globalAlpha=1;};
+  const amt=(x,w,y,t,dark,a)=>{c.globalAlpha=a;c.font=`700 ${fsM}px ${FONT}`;const tw=c.measureText(t).width;
+    if(w>tw+18){c.textAlign='right';c.fillStyle=dark?'#0C1420':'#EAF0F8';c.fillText(t,x+w-9,y);}else{c.textAlign='left';c.fillStyle='#EAF0F8';c.fillText(t,x+w+8,y);}c.globalAlpha=1;};
+  c.textAlign='right';c.fillStyle='#6F8098';c.font=`600 ${fsS}px ${FONT}`;c.fillText('평균값으로 만든 예시',gx+gw,.065*H);
+  /* 소득: 흐르다가 끊긴다 */
+  const gi=clamp(S.gi),iw=gw*.62;name(0,'소득','#8FD6A0',1);
+  rr(c,gx,ys[0]-rh/2,iw,rh,7);c.fillStyle='rgba(24,37,58,.6)';c.fill();c.strokeStyle=gi>.5?'rgba(143,214,160,.9)':'rgba(111,128,152,.8)';c.lineWidth=1.4;if(gi<=.5)c.setLineDash([5,5]);c.stroke();c.setLineDash([]);
+  if(gi>.02){c.save();rr(c,gx,ys[0]-rh/2,iw,rh,7);c.clip();c.globalAlpha=gi;c.fillStyle='rgba(143,214,160,.28)';c.fillRect(gx,ys[0]-rh/2,iw,rh);
+    c.strokeStyle='rgba(143,214,160,.95)';c.lineWidth=2.2;const st=.07*W,off=(now/26)%st;for(let x=gx-st+off;x<gx+iw+st;x+=st){c.beginPath();c.moveTo(x-rh*.18,ys[0]-rh*.24);c.lineTo(x,ys[0]);c.lineTo(x-rh*.18,ys[0]+rh*.24);c.stroke();}c.restore();}
+  c.globalAlpha=1;c.textAlign='left';c.font=`700 ${fsM}px ${FONT}`;c.fillStyle=gi>.5?'#8FD6A0':'#A6B5CA';c.fillText(gi>.5?'매달 들어옴':'끊김',gx+iw+10,ys[0]);
+  /* 생활비 1년 치 */
+  if(S.gl>.02){const a=clamp(S.gl*2),w=GAP.live*12*sc*ease(clamp(S.gl));name(1,'생활비','#EDC05A',a);c.globalAlpha=a;rr(c,gx,ys[1]-rh/2,Math.max(w,4),rh,7);c.fillStyle='#EDC05A';c.fill();c.globalAlpha=1;
+    amt(gx,w,ys[1],'1년 '+won(GAP.live*12),true,clamp(S.gl*2-1));}
+  /* 대출 */
+  if(S.gd>.02){const a=clamp(S.gd*2),w=GAP.debt*sc*ease(clamp(S.gd));name(2,'대출','#F2A0A0',a);c.globalAlpha=a;rr(c,gx,ys[2]-rh/2,Math.max(w,4),rh,7);c.fillStyle='#F2A0A0';c.fill();c.globalAlpha=1;
+    amt(gx,w,ys[2],won(GAP.debt),true,clamp(S.gd*2-1));}
+  /* 사망보험금 */
+  if(S.gb>.02){const a=clamp(S.gb*2),w=GAP.ben*sc*ease(clamp(S.gb)),gp=ease(clamp(S.gp)),wd=Math.min(GAP.debt,GAP.ben)*sc,y=ys[3];name(3,'보험금','#86DCEB',a);
+    c.globalAlpha=a;rr(c,gx,y-rh/2,Math.max(w,4),rh,7);c.fillStyle='#86DCEB';c.fill();
+    if(gp>.02){c.save();rr(c,gx,y-rh/2,w,rh,7);c.clip();c.globalAlpha=a*gp;c.fillStyle='#F2A0A0';c.fillRect(gx,y-rh/2,wd,rh);c.fillStyle='#EDC05A';c.fillRect(gx+wd+2,y-rh/2,w-wd-2,rh);c.restore();
+      c.globalAlpha=a*gp;c.strokeStyle='rgba(242,160,160,.7)';c.lineWidth=1.3;c.setLineDash([3,4]);c.beginPath();c.moveTo(gx+wd,ys[2]+rh/2+2);c.lineTo(gx+wd,y-rh/2-2);c.stroke();c.setLineDash([]);
+      const mo=Math.floor((GAP.ben-GAP.debt)/GAP.live);c.font=`700 ${fsS}px ${FONT}`;c.textAlign='center';c.fillStyle='#F2A0A0';c.fillText('대출 상환',gx+wd/2,y+rh/2+.058*H);
+      c.textAlign='right';c.fillStyle='#EDC05A';c.fillText('생활비 약 '+mo+'개월',gx+w,y+rh/2+.058*H);}
+    c.globalAlpha=1;if(gp<.5)amt(gx,w,y,won(GAP.ben)+' (예시)',true,clamp(S.gb*2-1)*(1-gp*2));}
+}
+
+/* ───── 사망 보장 편: 빚과 보험금이 가족에게 가는 길 ───── */
+function drawTree(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.textBaseline='middle';c.lineCap='round';c.lineJoin='round';
+  const who=seq.tree==='who',fsS=Math.max(11,Math.round(H*.046)),fsM=Math.max(12,Math.round(H*.054)),fsL=Math.max(15,Math.round(H*.07));
+  const u=H*.8,px=.36*W,py=.37*H,kx=.2*W,sx=.52*W,hy=.855*H,br=.43*H,top=hy-.39*u,topK=hy-.39*u*.82,fam=clamp(S.fam),cut=clamp(S.cutp);
+  /* 재산과 빚이 내려가는 길 */
+  const d=clamp(S.dbt),seg=(x0,y0,x1,y1,f)=>{if(f<=0)return;f=clamp(f);c.beginPath();c.moveTo(x0,y0);c.lineTo(lerp(x0,x1,f),lerp(y0,y1,f));c.stroke();};
+  c.globalAlpha=fam*(1-.7*cut);c.strokeStyle='rgba(111,128,152,.7)';c.lineWidth=1.6;seg(px,py+4,px,br,1);seg(px,br,kx,br,1);seg(px,br,sx,br,1);seg(kx,br,kx,topK,1);seg(sx,br,sx,top,1);
+  if(d>.01){c.strokeStyle='#EDC05A';c.lineWidth=3;seg(px,py+4,px,br,d/.3);seg(px,br,kx,br,(d-.3)/.35);seg(px,br,sx,br,(d-.3)/.35);seg(kx,br,kx,topK,(d-.65)/.3);seg(sx,br,sx,top,(d-.65)/.3);}
+  c.globalAlpha=1;
+  /* 사람 */
+  c.setLineDash([4,4]);person(c,px,py,u,'#A6B5CA',fam*.8,false);c.setLineDash([]);
+  person(c,kx,hy,u*.82,'#EAF0F8',fam,false);person(c,sx,hy,u,'#EAF0F8',fam,false);
+  c.globalAlpha=fam;c.textAlign='center';c.font=`650 ${fsS}px ${FONT}`;c.fillStyle='#A6B5CA';c.fillText('자녀',kx,.935*H);c.fillText(who&&S.ben>.5?'배우자 · 수익자':'배우자',sx,.935*H);
+  c.textAlign='left';c.fillText('가장',px+.075*u,py-.3*u);c.globalAlpha=1;
+  /* 위쪽 이름표: 무엇이 내려가나 */
+  if(d>.02){c.globalAlpha=clamp(d*4)*(1-.6*cut);pill(c,who?'재산과 빚':'대출 1억 원',px+.19*W,py-.13*u,W,'#EDC05A');c.globalAlpha=1;}
+  /* 끊긴 길 */
+  if(cut>.02){c.globalAlpha=cut;const x=px,y=(py+br)/2+2,r=.028*H;circ(c,x,y,r*1.7);c.fillStyle=BG;c.fill();c.strokeStyle='#fff';c.lineWidth=2.6;c.beginPath();c.moveTo(x-r,y-r);c.lineTo(x+r,y+r);c.moveTo(x+r,y-r);c.lineTo(x-r,y+r);c.stroke();c.globalAlpha=1;}
+  /* 나뉜 금액 */
+  if(!who&&d>.8){const ch=S.cho,aN=Math.max(clamp(1-ch*1.6),clamp(1-Math.abs(ch-1)*1.6)),aL=clamp(1-Math.abs(ch-2)*1.6),k=clamp((d-.8)*5),yy=(br+top)/2+.012*H;
+    if(aN>.02){c.globalAlpha=k*aN;pill(c,'4,000만 원',kx,yy,W,'#EDC05A');pill(c,'6,000만 원',sx,yy,W,'#EDC05A');}
+    if(aL>.02){c.globalAlpha=k*aL;pill(c,'재산만큼만',kx,yy,W,'#8FD6A0');pill(c,'재산만큼만',sx,yy,W,'#8FD6A0');}
+    c.globalAlpha=1;}
+  /* 오른쪽: 세 가지 선택과 기한 */
+  if(!who){const ch=S.cho,tm=clamp(S.tmr),cx=.815*W,cw=.31*W,x0=cx-cw/2,y0=.5*H,chh=.36*H,ca=clamp(ch*2)*(1-tm);
+    if(ca>.02){const i=clamp(Math.round(ch),1,3)-1,T=[['단순승인','재산과 빚을','모두 이어받음','#EDC05A'],['한정승인','물려받은 재산','범위 안에서만 갚음','#8FD6A0'],['상속포기','재산도 빚도','받지 않음','#86DCEB']][i],on=clamp(1-Math.abs(ch-1-i)*2.2);
+      c.globalAlpha=ca*on;rr(c,x0,y0,cw,chh,12);c.fillStyle='rgba(24,37,58,.95)';c.fill();c.strokeStyle=T[3];c.lineWidth=1.8;c.stroke();
+      c.textAlign='center';c.fillStyle=T[3];c.font=`750 ${fsL}px ${FONT}`;c.fillText(T[0],cx,y0+chh*.27);c.fillStyle='#EAF0F8';c.font=`600 ${fsS}px ${FONT}`;c.fillText(T[1],cx,y0+chh*.58);c.fillText(T[2],cx,y0+chh*.8);
+      c.globalAlpha=ca;[0,1,2].forEach(j=>{circ(c,cx+(j-1)*.035*W,y0-.045*H,j===i?4:3);c.fillStyle=j===i?T[3]:'rgba(111,128,152,.8)';c.fill();});c.globalAlpha=1;}
+    if(tm>.02){const r=.15*H,cy=.66*H;c.globalAlpha=clamp(tm*3);circ(c,cx,cy,r);c.strokeStyle='rgba(134,220,235,.25)';c.lineWidth=6;c.stroke();c.beginPath();c.arc(cx,cy,r,-1.5708,-1.5708+6.2832*ease(tm));c.strokeStyle='#86DCEB';c.stroke();
+      c.textAlign='center';c.fillStyle='#fff';c.font=`750 ${fsL}px ${FONT}`;c.fillText('3개월',cx,cy-.012*H);c.fillStyle='#A6B5CA';c.font=`600 ${fsS}px ${FONT}`;c.fillText('안에 신고',cx,cy+.065*H);c.globalAlpha=1;}}
+  /* 보험금이 가는 길 */
+  if(who&&S.ben>.02){const b=clamp(S.ben),bx=.8*W,bw=.3*W,bh=.15*H,byy=.09*H;c.globalAlpha=clamp(b*3);
+    rr(c,bx-bw/2,byy,bw,bh,10);c.fillStyle='rgba(24,37,58,.95)';c.fill();c.strokeStyle='#86DCEB';c.lineWidth=1.8;c.stroke();c.textAlign='center';c.fillStyle='#EAF0F8';c.font=`700 ${fsM}px ${FONT}`;c.fillText('보험사',bx,byy+bh/2);
+    const pts=bez([bx,byy+bh],[bx,.6*H],[sx+.3*W,hy-.2*u],[sx+.075*u,hy-.2*u],28),pr=partial(pts,(b-.25)/.75);
+    c.strokeStyle='rgba(134,220,235,.28)';c.lineWidth=8;poly(c,pr);c.stroke();c.strokeStyle='#86DCEB';c.lineWidth=2.6;poly(c,pr);c.stroke();
+    if(b>.98){const q=pts[Math.floor(((now/1500)%1)*28)];circ(c,q[0],q[1],3.4);c.fillStyle='#fff';c.fill();
+      c.beginPath();const e=pts[28];c.moveTo(e[0]+.03*H,e[1]-.022*H);c.lineTo(e[0],e[1]);c.lineTo(e[0]+.03*H,e[1]+.022*H);c.strokeStyle='#86DCEB';c.lineWidth=2.6;c.stroke();
+      pill(c,'사망보험금',.82*W,.52*H,W,'#86DCEB');}
+    c.globalAlpha=1;}
+}
+
+/* ───── 사망 보장 편: 정기보험과 종신보험의 보장 기간 ───── */
+const TERM={a0:40,a1:100,end:70,pt:49400,pw:193500};
+function drawTerm(c,W,H,S,seq,now){
+  c.globalAlpha=1;c.fillStyle=BG;c.fillRect(0,0,W,H);c.textBaseline='middle';c.lineCap='round';c.lineJoin='round';
+  const fsS=Math.max(11,Math.round(H*.046)),fsM=Math.max(12,Math.round(H*.054));
+  const lx=.045*W,gx=.2*W,gw=.72*W,ax=a=>gx+gw*(a-TERM.a0)/(TERM.a1-TERM.a0),ay=.24*H,rh=.11*H,y1=.385*H,y2=.6*H,tk=S.tk;
+  c.textAlign='left';c.fillStyle='#A6B5CA';c.font=`650 ${fsM}px ${FONT}`;c.fillText('보험금이 나오는 기간',lx,.075*H);
+  c.textAlign='right';c.fillStyle='#6F8098';c.font=`600 ${fsS}px ${FONT}`;c.fillText('가상의 예시 · 40세 가입',gx+gw+.035*W,.075*H);
+  c.strokeStyle='rgba(166,181,202,.5)';c.lineWidth=1.3;c.beginPath();c.moveTo(gx,ay);c.lineTo(gx+gw,ay);c.stroke();
+  c.textAlign='center';c.font=`600 ${fsS}px ${FONT}`;for(let a=TERM.a0;a<=TERM.a1;a+=10){const x=ax(a);c.beginPath();c.moveTo(x,ay-3);c.lineTo(x,ay+3);c.stroke();c.fillStyle='#A6B5CA';c.fillText(a+(a===TERM.a1?'세':''),x,ay-.06*H);}
+  const row=(y,t,col,a,endA,open)=>{if(a<.02)return;c.globalAlpha=clamp(a*2);c.textAlign='left';c.fillStyle=col;c.font=`700 ${fsM}px ${FONT}`;c.fillText(t,lx,y);
+    rr(c,gx,y-rh/2,gw,rh,7);c.fillStyle='rgba(24,37,58,.5)';c.fill();c.strokeStyle='rgba(39,55,79,.95)';c.lineWidth=1;c.setLineDash([4,4]);c.stroke();c.setLineDash([]);
+    const w=(ax(endA)-gx)*ease(clamp(a));c.save();rr(c,gx,y-rh/2,gw,rh,7);c.clip();c.fillStyle=col;c.fillRect(gx,y-rh/2,w,rh);c.restore();
+    if(a>.9){c.globalAlpha=clamp((a-.9)*10);c.font=`700 ${fsS}px ${FONT}`;
+      if(open){c.textAlign='right';c.fillStyle='#0C1420';c.fillText('평생 보장',gx+gw-10,y);}
+      else{c.textAlign='center';c.fillStyle='#0C1420';c.fillText('30년 보장',(gx+ax(endA))/2,y);c.fillStyle='#8496AE';c.fillText('보장 끝',(ax(endA)+gx+gw)/2,y);}}
+    c.globalAlpha=1;};
+  row(y1,'정기','#86DCEB',clamp(tk),TERM.end,false);row(y2,'종신','#8FD6A0',clamp(tk-1),TERM.a1,true);
+  /* 사망한 나이를 옮겨 보는 선 */
+  if(S.ta>TERM.a0+.5){const age=clamp(S.ta,TERM.a0,TERM.a1),x=ax(age),a=clamp((S.ta-TERM.a0-.5)/3);c.globalAlpha=a;
+    c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=1.5;c.setLineDash([4,4]);c.beginPath();c.moveTo(x,ay+4);c.lineTo(x,(tk>1.95?y2:y1)+rh/2+.03*H);c.stroke();c.setLineDash([]);
+    pill(c,Math.round(age)+'세에 사망',x,ay+.012*H,W,'#fff');
+    const badge=(y,ok,show)=>{if(!show)return;const t=ok?'보험금 지급':'보험금 없음';c.font=`700 ${fsS}px ${FONT}`;const w=c.measureText(t).width+16,h=fsS+10,bx=clamp(x-w/2,gx+2,gx+gw-w-2);
+      rr(c,bx,y-h/2,w,h,h/2);c.fillStyle=ok?'#0C1420':'rgba(8,14,26,.92)';c.fill();c.strokeStyle=ok?'#fff':'#F2A0A0';c.lineWidth=1.5;c.stroke();c.fillStyle=ok?'#fff':'#F2A0A0';c.textAlign='center';c.fillText(t,bx+w/2,y+.5);};
+    badge(y1+rh/2+.052*H,age<TERM.end,tk>.95);badge(y2+rh/2+.052*H,true,tk>1.95);c.globalAlpha=1;}
+  /* 보험료 비교: 금융감독원 2018년 자료의 예시 */
+  if(S.tp>.02){const a=clamp(S.tp*2),f=ease(clamp(S.tp)),bh=.05*H,ya=.885*H,yb=.95*H,wb=.44*W;c.globalAlpha=a;
+    c.textAlign='left';c.fillStyle='#A6B5CA';c.font=`650 ${fsS}px ${FONT}`;c.fillText('보험료 예시 (1억 원 보장)',lx,.815*H);
+    c.textAlign='right';c.fillStyle='#6F8098';c.font=`600 ${fsS}px ${FONT}`;c.fillText('금융감독원 2018년 자료',gx+gw+.035*W,.815*H);
+    c.textAlign='left';c.font=`700 ${fsS}px ${FONT}`;c.fillStyle='#86DCEB';c.fillText('정기',lx,ya);c.fillStyle='#8FD6A0';c.fillText('종신',lx,yb);
+    const w1=Math.max(4,wb*TERM.pt/TERM.pw*f),w2=Math.max(4,wb*f);
+    rr(c,gx,ya-bh/2,w1,bh,4);c.fillStyle='#86DCEB';c.fill();rr(c,gx,yb-bh/2,w2,bh,4);c.fillStyle='#8FD6A0';c.fill();
+    if(S.tp>.6){c.globalAlpha=clamp((S.tp-.6)*2.5);c.fillStyle='#EAF0F8';c.fillText(TERM.pt.toLocaleString('ko-KR')+'원',gx+w1+8,ya);c.fillText(TERM.pw.toLocaleString('ko-KR')+'원',gx+w2+8,yb);}
+    c.globalAlpha=1;}
+}
+
 function anchorPt(at,W,H,S){
   if(at[0]==='m')return [.5*W+at[1]*H,.5*H+at[2]*H];
   if(at[0]==='c')return [.64*W+at[1]*H,.48*H+at[2]*H];
@@ -1549,7 +1828,7 @@ function anchorPt(at,W,H,S){
   return [W/2-S.camX*iw*sc+at[1]*iw*sc,H/2-S.camY*ih*sc+at[2]*ih*sc];
 }
 function render(now){
-  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal,ion:drawIon,lens:drawLens,appx:drawAppx,bone:drawBone,grade:drawGrade,stay:drawStay,icu:drawIcu,care:drawCare})[seq.scene]||drawVessel;
+  const c=P.ctx,W=P.W,H=P.H,S=P.S,seq=P.seq,st=seq.steps[P.k],draw3=({cell:drawCell,beam:drawBeam,tissue:drawTissue,resect:drawResect,cal:drawCal,ion:drawIon,lens:drawLens,appx:drawAppx,bone:drawBone,grade:drawGrade,stay:drawStay,icu:drawIcu,care:drawCare,cause:drawCause,gap:drawGap,tree:drawTree,term:drawTerm})[seq.scene]||drawVessel;
   c.setTransform(P.dpr,0,0,P.dpr,0,0);
   if(S.view<.999){drawBody(c,W,H,S,seq,now);if(S.org>.003)drawOrgan(c,W,H,S,seq,S.org,now);}
   if(S.view>.003){const o=P.octx;o.setTransform(P.dpr,0,0,P.dpr,0,0);draw3(o,W,H,S,seq,now);
